@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import { subscribe, type SubscribeState } from "@/app/actions/subscribe";
 import { useDict } from "@/components/LocaleProvider";
 import TurnstileWidget from "@/components/TurnstileWidget";
+import PrivacyNotice from "@/components/PrivacyNotice";
 
 const initialState: SubscribeState = {};
 
@@ -88,6 +89,7 @@ export default function SubscribeForm() {
             >
               {pending ? dict.home.subscribing : dict.home.subscribe}
             </button>
+            <PrivacyNotice />
             {state.error && (
               <p className="text-sm text-red-600">{state.error}</p>
             )}

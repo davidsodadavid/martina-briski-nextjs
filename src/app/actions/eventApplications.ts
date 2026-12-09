@@ -48,10 +48,13 @@ export async function applyToEvent(
     },
   });
 
-  try {
-    await prisma.subscriber.create({ data: { email } });
-  } catch {
-    // Already subscribed — that's fine.
+  // GDPR: only add to the newsletter list if the visitor ticked the opt-in.
+  if (formData.get("newsletter") === "on") {
+    try {
+      await prisma.subscriber.create({ data: { email } });
+    } catch {
+      // Already subscribed — that's fine.
+    }
   }
 
   revalidatePath(`/admin/events/${eventId}/edit`);

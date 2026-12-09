@@ -110,7 +110,10 @@ export default async function ContactPage() {
           </section>
         </div>
       </main>
-      <MiniFooter backToTopLabel={dict.footer.backToTop} />
+      <MiniFooter
+        backToTopLabel={dict.footer.backToTop}
+        privacyLabel={dict.footer.privacy}
+      />
     </>
   );
 }

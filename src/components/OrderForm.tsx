@@ -2,6 +2,9 @@
 
 import { useActionState } from "react";
 import { submitOrder, type OrderFormState } from "@/app/actions/orders";
+import PrivacyNotice from "@/components/PrivacyNotice";
+import NewsletterOptIn from "@/components/NewsletterOptIn";
+import { useDict } from "@/components/LocaleProvider";
 
 const initialState: OrderFormState = {};
 
@@ -16,6 +19,7 @@ export default function OrderForm({
   productId: string;
   productName?: string;
 }) {
+  const t = useDict().forms;
   const boundSubmitOrder = submitOrder.bind(null, productId);
   const [state, formAction, pending] = useActionState(
     boundSubmitOrder,
@@ -29,10 +33,10 @@ export default function OrderForm({
           className="text-lg text-[#2C3A2C]"
           style={{ fontFamily: "var(--font-marcellus), serif" }}
         >
-          Hvala na narudžbi!
+          {t.order.successTitle}
         </div>
         <div className="text-sm leading-[1.6] text-[#2C3A2C]">
-          Javit ćemo ti se uskoro s detaljima plaćanja i dostave.
+          {t.order.successText}
         </div>
       </div>
     );
@@ -44,12 +48,12 @@ export default function OrderForm({
         className="text-base"
         style={{ fontFamily: "var(--font-marcellus), serif" }}
       >
-        {productName ? `Naruči: ${productName}` : "Naruči ovaj proizvod"}
+        {productName ? `${t.order.titleWithProduct} ${productName}` : t.order.title}
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <label className={labelClassName}>Ime</label>
+          <label className={labelClassName}>{t.name}</label>
           <input
             required
             name="name"
@@ -58,7 +62,7 @@ export default function OrderForm({
           />
         </div>
         <div>
-          <label className={labelClassName}>E-mail</label>
+          <label className={labelClassName}>{t.email}</label>
           <input
             required
             name="email"
@@ -70,11 +74,11 @@ export default function OrderForm({
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <label className={labelClassName}>Telefon (neobavezno)</label>
+          <label className={labelClassName}>{t.order.phoneOptional}</label>
           <input type="tel" name="phone" className={`w-full ${inputClassName}`} />
         </div>
         <div>
-          <label className={labelClassName}>Količina</label>
+          <label className={labelClassName}>{t.order.quantity}</label>
           <input
             type="number"
             name="quantity"
@@ -86,19 +90,19 @@ export default function OrderForm({
       </div>
 
       <div>
-        <label className={labelClassName}>Adresa za dostavu</label>
+        <label className={labelClassName}>{t.order.address}</label>
         <input
           required
           name="address"
           type="text"
-          placeholder="Ulica i kućni broj"
+          placeholder={t.order.addressPlaceholder}
           className={`w-full ${inputClassName}`}
         />
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1fr_1.2fr]">
         <div>
-          <label className={labelClassName}>Poštanski broj</label>
+          <label className={labelClassName}>{t.order.postalCode}</label>
           <input
             required
             name="postalCode"
@@ -107,7 +111,7 @@ export default function OrderForm({
           />
         </div>
         <div>
-          <label className={labelClassName}>Grad</label>
+          <label className={labelClassName}>{t.order.city}</label>
           <input
             required
             name="city"
@@ -116,22 +120,22 @@ export default function OrderForm({
           />
         </div>
         <div>
-          <label className={labelClassName}>Država</label>
+          <label className={labelClassName}>{t.order.country}</label>
           <input
             name="country"
             type="text"
-            defaultValue="Hrvatska"
+            defaultValue={t.order.countryDefault}
             className={`w-full ${inputClassName}`}
           />
         </div>
       </div>
 
       <div>
-        <label className={labelClassName}>Napomena (neobavezno)</label>
+        <label className={labelClassName}>{t.order.note}</label>
         <textarea
           name="message"
           rows={3}
-          placeholder="Npr. željena boja ili veličina"
+          placeholder={t.order.notePlaceholder}
           className={`w-full ${inputClassName}`}
         />
       </div>
@@ -143,11 +147,10 @@ export default function OrderForm({
           name="consent"
           className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--nav-highlight)]"
         />
-        <span>
-          Slažem se da se moji podaci pohrane i koriste isključivo za
-          obradu ove narudžbe.
-        </span>
+        <span>{t.order.consent}</span>
       </label>
+
+      <NewsletterOptIn className="text-[#3B443F]" />
 
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
 
@@ -156,8 +159,9 @@ export default function OrderForm({
         disabled={pending}
         className="self-start rounded-lg bg-[var(--nav-highlight)] px-[34px] py-4 text-[13px] font-medium tracking-[0.2em] text-[var(--nav-dark-text)] uppercase hover:bg-[var(--nav-highlight-dark)] disabled:opacity-50"
       >
-        {pending ? "Slanje…" : "Naruči"}
+        {pending ? t.sending : t.order.submit}
       </button>
+      <PrivacyNotice />
     </form>
   );
 }

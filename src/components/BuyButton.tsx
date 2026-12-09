@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import OrderForm from "@/components/OrderForm";
+import { useDict } from "@/components/LocaleProvider";
 
 export default function BuyButton({
   productId,
@@ -10,6 +11,7 @@ export default function BuyButton({
   productId: string;
   productName: string;
 }) {
+  const t = useDict().forms.order;
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -28,7 +30,7 @@ export default function BuyButton({
         onClick={() => setOpen(true)}
         className="mt-1.5 inline-flex w-fit items-center justify-center rounded-lg bg-[var(--nav-highlight)] px-[34px] py-4 text-[13px] font-medium tracking-[0.2em] text-[var(--nav-dark-text)] uppercase hover:bg-[var(--nav-highlight-dark)]"
       >
-        Kupi
+        {t.buy}
       </button>
 
       {open && (
@@ -43,7 +45,7 @@ export default function BuyButton({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Zatvori"
+              aria-label={t.close}
               className="absolute top-4 right-4 text-[var(--nav-dark-text)]"
             >
               <svg

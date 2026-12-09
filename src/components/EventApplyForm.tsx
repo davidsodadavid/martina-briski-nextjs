@@ -2,6 +2,9 @@
 
 import { useActionState } from "react";
 import { applyToEvent, type ApplyState } from "@/app/actions/eventApplications";
+import PrivacyNotice from "@/components/PrivacyNotice";
+import NewsletterOptIn from "@/components/NewsletterOptIn";
+import { useDict } from "@/components/LocaleProvider";
 
 const initialState: ApplyState = {};
 
@@ -11,6 +14,7 @@ const labelCapClassName =
   "text-[11px] font-medium tracking-[0.14em] text-[var(--nav-dark-text)]/60 uppercase";
 
 export default function EventApplyForm({ eventId }: { eventId: string }) {
+  const t = useDict().forms;
   const boundApply = applyToEvent.bind(null, eventId);
   const [state, formAction, pending] = useActionState(boundApply, initialState);
 
@@ -21,10 +25,10 @@ export default function EventApplyForm({ eventId }: { eventId: string }) {
           className="text-xl text-[#2C3A2C]"
           style={{ fontFamily: "var(--font-marcellus), serif" }}
         >
-          Hvala na prijavi!
+          {t.event.successTitle}
         </div>
         <div className="text-[14.5px] leading-[1.6] text-[#55605B]">
-          Javit ćemo ti se uskoro.
+          {t.event.successText}
         </div>
       </div>
     );
@@ -34,42 +38,44 @@ export default function EventApplyForm({ eventId }: { eventId: string }) {
     <form action={formAction} className="flex flex-col gap-[18px]">
       <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2">
         <label className="flex flex-col gap-2">
-          <span className={labelCapClassName}>Ime</span>
+          <span className={labelCapClassName}>{t.name}</span>
           <input
             required
             name="name"
             type="text"
-            placeholder="Tvoje ime"
+            placeholder={t.namePlaceholder}
             className={inputClassName}
           />
         </label>
         <label className="flex flex-col gap-2">
-          <span className={labelCapClassName}>E-mail</span>
+          <span className={labelCapClassName}>{t.email}</span>
           <input
             required
             name="email"
             type="email"
-            placeholder="tvoj@email.com"
+            placeholder={t.emailPlaceholder}
             className={inputClassName}
           />
         </label>
       </div>
 
       <label className="flex flex-col gap-2">
-        <span className={labelCapClassName}>Telefon</span>
+        <span className={labelCapClassName}>{t.phone}</span>
         <input required name="phone" type="tel" className={inputClassName} />
       </label>
 
       <label className="flex flex-col gap-2">
-        <span className={labelCapClassName}>Poruka</span>
+        <span className={labelCapClassName}>{t.message}</span>
         <textarea
           required
           name="message"
-          placeholder="Napiši svoju poruku..."
+          placeholder={t.messagePlaceholder}
           rows={4}
           className={`${inputClassName} resize-y`}
         />
       </label>
+
+      <NewsletterOptIn className="text-[#3B443F]" />
 
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
 
@@ -78,8 +84,9 @@ export default function EventApplyForm({ eventId }: { eventId: string }) {
         disabled={pending}
         className="mt-1.5 self-start rounded-lg bg-[var(--nav-highlight)] px-[30px] py-[15px] text-xs font-medium tracking-[0.2em] text-[var(--nav-dark-text)] uppercase hover:bg-[var(--nav-highlight-dark)] disabled:opacity-50"
       >
-        {pending ? "Slanje…" : "Prijavi se"}
+        {pending ? t.sending : t.event.submit}
       </button>
+      <PrivacyNotice />
     </form>
   );
 }

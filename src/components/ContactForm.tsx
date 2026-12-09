@@ -6,6 +6,9 @@ import {
   type ContactFormState,
 } from "@/app/actions/contact";
 import TurnstileWidget from "@/components/TurnstileWidget";
+import PrivacyNotice from "@/components/PrivacyNotice";
+import NewsletterOptIn from "@/components/NewsletterOptIn";
+import { useDict } from "@/components/LocaleProvider";
 
 const initialState: ContactFormState = {};
 
@@ -15,6 +18,7 @@ const labelCapClassName =
   "text-[11px] font-medium tracking-[0.14em] text-[var(--nav-highlight)] uppercase";
 
 export default function ContactForm() {
+  const t = useDict().forms;
   const [state, formAction, pending] = useActionState(
     submitContactMessage,
     initialState
@@ -27,10 +31,10 @@ export default function ContactForm() {
           className="text-xl"
           style={{ fontFamily: "var(--font-marcellus), serif" }}
         >
-          Hvala na poruci!
+          {t.contact.successTitle}
         </div>
         <div className="text-[14.5px] leading-[1.6] text-[#55605B]">
-          Javit ću se što prije mogu, obično u roku 1–2 dana.
+          {t.contact.successText}
         </div>
       </div>
     );
@@ -40,47 +44,50 @@ export default function ContactForm() {
     <form action={formAction} className="flex flex-col gap-[18px]">
       <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2">
         <label className="flex flex-col gap-2">
-          <span className={labelCapClassName}>Ime</span>
+          <span className={labelCapClassName}>{t.name}</span>
           <input
             required
             name="name"
             type="text"
-            placeholder="Tvoje ime"
+            placeholder={t.namePlaceholder}
             className={inputClassName}
           />
         </label>
         <label className="flex flex-col gap-2">
-          <span className={labelCapClassName}>E-mail</span>
+          <span className={labelCapClassName}>{t.email}</span>
           <input
             required
             name="email"
             type="email"
-            placeholder="tvoj@email.com"
+            placeholder={t.emailPlaceholder}
             className={inputClassName}
           />
         </label>
       </div>
 
       <label className="flex flex-col gap-2">
-        <span className={labelCapClassName}>Tema</span>
+        <span className={labelCapClassName}>{t.contact.topic}</span>
         <select name="topic" className={`${inputClassName} appearance-none`}>
-          <option>Opće pitanje</option>
-          <option>Programi i sati</option>
-          <option>Privatni mentorski</option>
-          <option>Suradnja</option>
+          {t.contact.topics.map((topic) => (
+            <option key={topic.value} value={topic.value}>
+              {topic.label}
+            </option>
+          ))}
         </select>
       </label>
 
       <label className="flex flex-col gap-2">
-        <span className={labelCapClassName}>Poruka</span>
+        <span className={labelCapClassName}>{t.message}</span>
         <textarea
           required
           name="message"
-          placeholder="Napiši svoju poruku..."
+          placeholder={t.messagePlaceholder}
           rows={6}
           className={`${inputClassName} resize-y`}
         />
       </label>
+
+      <NewsletterOptIn className="text-[var(--nav-overlay-text)]/85" />
 
       <TurnstileWidget resetKey={state} />
 
@@ -91,8 +98,9 @@ export default function ContactForm() {
         disabled={pending}
         className="mt-1.5 self-start rounded-lg bg-[var(--nav-highlight)] px-[30px] py-[15px] text-xs font-medium tracking-[0.2em] text-[var(--nav-dark-text)] uppercase hover:bg-[var(--nav-highlight-dark)] disabled:opacity-50"
       >
-        {pending ? "Slanje…" : "Pošalji poruku"}
+        {pending ? t.sending : t.contact.submit}
       </button>
+      <PrivacyNotice />
     </form>
   );
 }

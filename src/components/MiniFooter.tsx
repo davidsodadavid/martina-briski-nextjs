@@ -1,3 +1,4 @@
+import Link from "next/link";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import InstagramIcon from "@/components/InstagramIcon";
 import ContactLink from "@/components/ContactLink";
@@ -17,7 +18,13 @@ const WAVE_TILE_DATA_URL = `data:image/svg+xml;base64,${Buffer.from(WAVE_TILE_SV
 /** Just the bottom strip of SiteFooter (drifting wave line + social/lang
  * row + copyright/back-to-top) — for pages that don't need the full
  * programs/pages/practice footer. */
-export default function MiniFooter({ backToTopLabel }: { backToTopLabel: string }) {
+export default function MiniFooter({
+  backToTopLabel,
+  privacyLabel,
+}: {
+  backToTopLabel: string;
+  privacyLabel: string;
+}) {
   return (
     <footer
       className="relative overflow-hidden px-6 pt-16 pb-8 text-[var(--nav-overlay-text)] md:px-10"
@@ -49,6 +56,9 @@ export default function MiniFooter({ backToTopLabel }: { backToTopLabel: string 
         </div>
         <div className="flex items-center gap-5 text-xs tracking-[0.06em] opacity-70">
           <span>© Martina Briški {new Date().getFullYear()}</span>
+          <Link href="/privacy" className="hover:opacity-100">
+            {privacyLabel}
+          </Link>
           <a
             href="#top"
             className="uppercase tracking-widest hover:opacity-100"
