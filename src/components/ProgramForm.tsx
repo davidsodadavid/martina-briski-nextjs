@@ -2,6 +2,7 @@
 
 import { useActionState, useRef, useState } from "react";
 import ThumbnailPicker from "@/components/ThumbnailPicker";
+import SeoFields from "@/components/SeoFields";
 import GalleryPicker from "@/components/GalleryPicker";
 import type { ProgramFormState } from "@/app/actions/programs";
 import { PROGRAM_STEP_COUNT, type ProgramStep } from "@/lib/program";
@@ -17,6 +18,8 @@ type ProgramFormProps = {
   initialProgram?: {
     name: string;
     thumbnail: string | null;
+    metaDescription?: string | null;
+    ogImage?: string | null;
     description: string | null;
     tags: string[];
     galleryImages: string[];
@@ -212,6 +215,12 @@ export default function ProgramForm({
           );
         })}
       </div>
+
+      <SeoFields
+        initialMetaDescription={initialProgram?.metaDescription}
+        initialOgImage={initialProgram?.ogImage}
+        mediaLibrary={mediaLibrary}
+      />
 
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
 

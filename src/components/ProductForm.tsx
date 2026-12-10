@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import RichTextEditor from "@/components/RichTextEditor";
 import ThumbnailPicker from "@/components/ThumbnailPicker";
+import SeoFields from "@/components/SeoFields";
 import GalleryPicker from "@/components/GalleryPicker";
 import type { ProductFormState } from "@/app/actions/products";
 
@@ -17,6 +18,8 @@ type ProductFormProps = {
   initialProduct?: {
     name: string;
     thumbnail: string | null;
+    metaDescription?: string | null;
+    ogImage?: string | null;
     gallery: string[];
     description: string;
     price: number;
@@ -113,6 +116,12 @@ export default function ProductForm({
           initialContent={initialProduct?.description}
         />
       </div>
+
+      <SeoFields
+        initialMetaDescription={initialProduct?.metaDescription}
+        initialOgImage={initialProduct?.ogImage}
+        mediaLibrary={mediaLibrary}
+      />
 
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
 

@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
+import { staticPageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { PRACTICE_ID, parseItems } from "@/lib/practice";
 import PracticeSection from "@/components/PracticeSection";
+
+export function generateMetadata(): Promise<Metadata> {
+  return staticPageMetadata("practice", "/practice");
+}
 
 export default async function PracticePage() {
   const practice = await prisma.practice.findUnique({

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMetadata, toDescription } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -5,6 +7,22 @@ import { prisma } from "@/lib/prisma";
 import ProductGallery from "@/components/ProductGallery";
 import BuyButton from "@/components/BuyButton";
 import { getAltMap } from "@/lib/mediaAlt";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await prisma.product.findUnique({ where: { slug } });
+  if (!product || !product.published) return {};
+  return pageMetadata({
+    title: product.name,
+    description: product.metaDescription || toDescription(product.description),
+    path: `/shop/${slug}`,
+    image: product.ogImage || product.thumbnail,
+  });
+}
 
 export default async function ProductPage({
   params,
@@ -117,6 +135,7 @@ export default async function ProductPage({
                         src={prod.thumbnail}
                         alt={altMap[prod.thumbnail] ?? prod.name}
                         fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                         className="object-cover"
                       />
                     )}

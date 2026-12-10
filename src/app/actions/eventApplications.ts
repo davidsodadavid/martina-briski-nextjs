@@ -2,6 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { verifyTurnstile } from "@/lib/turnstile";
+import { getDictionary, getLocale } from "@/lib/i18n";
+import { subscribeToNewsletter } from "@/lib/newsletter";
 import { requireAdmin } from "@/lib/auth";
 
 export type ApplyState = { error?: string; success?: boolean };
@@ -13,6 +16,7 @@ export async function applyToEvent(
   _prevState: ApplyState,
   formData: FormData
 ): Promise<ApplyState> {
+  const t = getDictionary(await getLocale()).forms;
   const name = String(formData.get("name") || "").trim();
   const email = String(formData.get("email") || "")
     .trim()
@@ -21,21 +25,25 @@ export async function applyToEvent(
   const message = String(formData.get("message") || "").trim();
 
   if (!name) {
-    return { error: "Unesite svoje ime" };
+    return { error: t.enterName };
   }
   if (!EMAIL_RE.test(email)) {
-    return { error: "Unesite ispravnu email adresu" };
+    return { error: t.invalidEmail };
   }
   if (!phone) {
-    return { error: "Unesite broj telefona" };
+    return { error: t.enterPhone };
   }
   if (!message) {
-    return { error: "Unesite poruku" };
+    return { error: t.enterMessage };
+  }
+
+  if (!(await verifyTurnstile(formData.get("cf-turnstile-response")))) {
+    return { error: t.botCheckFailed };
   }
 
   const event = await prisma.event.findUnique({ where: { id: eventId } });
   if (!event || !event.published) {
-    return { error: "Ovo događanje više nije dostupno" };
+    return { error: t.eventUnavailable };
   }
 
   await prisma.eventApplication.create({
@@ -50,11 +58,7 @@ export async function applyToEvent(
 
   // GDPR: only add to the newsletter list if the visitor ticked the opt-in.
   if (formData.get("newsletter") === "on") {
-    try {
-      await prisma.subscriber.create({ data: { email } });
-    } catch {
-      // Already subscribed — that's fine.
-    }
+    await subscribeToNewsletter(email, name);
   }
 
   revalidatePath(`/admin/events/${eventId}/edit`);

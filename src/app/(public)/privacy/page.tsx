@@ -1,3 +1,4 @@
+import { pageMetadata, toDescription } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getLocale } from "@/lib/i18n";
 import {
@@ -7,7 +8,11 @@ import {
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = getPrivacyContent(await getLocale());
-  return { title: `${content.title} | Martina Briški` };
+  return pageMetadata({
+    title: content.title,
+    description: toDescription(content.intro),
+    path: "/privacy",
+  });
 }
 
 function formatDate(iso: string, locale: string) {

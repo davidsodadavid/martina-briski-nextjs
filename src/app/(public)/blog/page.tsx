@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { staticPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
@@ -7,6 +9,10 @@ import PostGrid from "@/components/PostGrid";
 import { getLocale, getDictionary } from "@/lib/i18n";
 import { BLOG_SETTINGS_ID } from "@/lib/blogSettings";
 import { getAltMap } from "@/lib/mediaAlt";
+
+export function generateMetadata(): Promise<Metadata> {
+  return staticPageMetadata("blog", "/blog");
+}
 
 export default async function HomePage({
   searchParams,
@@ -60,6 +66,7 @@ export default async function HomePage({
                 src={coverImage}
                 alt={altMap[coverImage] ?? ""}
                 fill
+                sizes="100vw"
                 priority
                 className="object-cover"
               />
@@ -166,6 +173,7 @@ export default async function HomePage({
                       src={featured.thumbnail}
                       alt={altMap[featured.thumbnail] ?? featured.title}
                       fill
+                      sizes="(min-width: 1347px) 1267px, 100vw"
                       className="object-cover grayscale"
                     />
                   )}

@@ -54,6 +54,17 @@ const en: Dictionary = {
     invalidEmail: "Enter a valid email address",
     nameRequired: "Please enter your first and last name",
     botCheckFailed: "Verification failed. Please try again.",
+    enterName: "Please enter your name",
+    enterFirstName: "Please enter your first name",
+    enterLastName: "Please enter your last name",
+    enterMessage: "Please enter a message",
+    enterPhone: "Please enter your phone number",
+    enterAddress: "Please enter a shipping address",
+    consentRequired:
+      "Please confirm you agree to your data being stored before placing the order",
+    productUnavailable: "This product is no longer available",
+    eventUnavailable: "This event is no longer available",
+    contentUnavailable: "This content is no longer available",
     sending: "Sending…",
     newsletterOptIn:
       "I'd like to receive the newsletter with news, programs and free content (unsubscribe anytime).",
@@ -108,6 +119,70 @@ const en: Dictionary = {
       submit: "Order",
       successTitle: "Thank you for your order!",
       successText: "We'll be in touch soon with payment and delivery details.",
+    },
+  },
+  map: {
+    title: "Studio location",
+    show: "Show map",
+    notice:
+      "The map is loaded from Google Maps, which may set cookies and process your IP address.",
+    openInMaps: "Open in Google Maps ↗",
+  },
+  seo: {
+    home: {
+      title: "Martina Briški — Ashtanga yoga, breath and mentoring",
+      description:
+        "Ashtanga yoga, breathwork and mentoring programs with Martina Briški. A practice that can exist in the middle of real life — in a Zagreb studio and online.",
+    },
+    about: {
+      title: "About",
+      description:
+        "Meet Martina Briški — Ashtanga yoga and breathwork teacher. Presence, breath and body awareness as the foundation of practice.",
+    },
+    blog: {
+      title: "Blog — notes on breath and practice",
+      description:
+        "Notes on how breath, the body's rhythm and practice change the inner state we live from. Practice in the middle of real life.",
+    },
+    events: {
+      title: "Events and workshops",
+      description:
+        "Ashtanga yoga and breathwork workshops, intensives and classes. Find the practice that suits you — all levels, including beginners.",
+    },
+    freeContent: {
+      title: "Free guides and materials",
+      description:
+        "Free PDF guides for your practice — Ashtanga yoga basics, breathing and self-practice. Download and get started.",
+    },
+    shop: {
+      title: "Shop",
+      description:
+        "Online mentoring packages and yoga practice props — chosen to support your everyday practice.",
+    },
+    practice: {
+      title: "Breathing exercises",
+      description:
+        "Free guided breathing exercises: an inhale-exhale rhythm for a calm mind and a breath-counted plank for strength and focus.",
+    },
+    contact: {
+      title: "Contact",
+      description:
+        "Have a question about programs, classes or collaboration? Write to Martina Briški — replies usually arrive within 72 hours.",
+    },
+    breathingCircle: {
+      title: "Breathing rhythm for a calm mind",
+      description:
+        "Guided breathing exercise: follow the circle and match your inhale and exhale. A few minutes for a calm mind — free, no sign-up.",
+    },
+    breathTimer: {
+      title: "Breath-counted plank",
+      description:
+        "A strength and focus exercise: hold a plank for 60 seconds while counting breaths. Free guided exercise.",
+    },
+    audioPractice: {
+      title: "Relaxation — guided practice (9 min)",
+      description:
+        "Nine minutes of guided relaxation (shavasana) with Martina Briški. Free audio practice for the end of the day or after training.",
     },
   },
   homepage: {

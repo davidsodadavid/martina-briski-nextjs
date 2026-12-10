@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
+import { staticPageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
+import ConsentMap from "@/components/ConsentMap";
 import MiniFooter from "@/components/MiniFooter";
 import { getLocale, getDictionary } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
@@ -16,6 +19,10 @@ const DEFAULT_NOTE =
   "Na poruke se trudim odgovoriti unutar 72 sata. Ako u tom periodu ne dobiješ odgovor, velike su šanse da nisam primila tvoju poruku ili e-mail i molim te da ga pošalješ ponovno.";
 const DEFAULT_EMAIL = "info@martina-briski.com";
 const DEFAULT_MAP_ADDRESS = "Ilica 42, Zagreb";
+
+export function generateMetadata(): Promise<Metadata> {
+  return staticPageMetadata("contact", "/contact");
+}
 
 export default async function ContactPage() {
   const [locale, settings] = await Promise.all([
@@ -42,6 +49,7 @@ export default async function ContactPage() {
             src={heroPhoto}
             alt={altMap[heroPhoto] ?? ""}
             fill
+            sizes="100vw"
             priority
             className="object-cover grayscale"
           />
@@ -94,18 +102,7 @@ export default async function ContactPage() {
           {/* Map */}
           <section className="pb-16 md:pb-24">
             <div className="relative ml-[calc(-1*(24px+max(0px,50vw_-_633.5px)))] h-[80vh] w-[calc(100%+48px+2*max(0px,50vw_-_633.5px))] overflow-hidden md:ml-[calc(-1*(40px+max(0px,50vw_-_633.5px)))] md:h-[440px] md:w-[calc(100%+80px+2*max(0px,50vw_-_633.5px))]">
-              <iframe
-                src={`https://www.google.com/maps?q=${encodeURIComponent(mapAddress)}&output=embed`}
-                title={`Lokacija studija — ${mapAddress}`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="absolute inset-0 h-full w-full grayscale"
-                style={{ border: 0 }}
-              />
-              <div
-                className="pointer-events-none absolute inset-0 bg-[var(--nav-bg)]"
-                style={{ mixBlendMode: "color" }}
-              />
+              <ConsentMap address={mapAddress} />
             </div>
           </section>
         </div>

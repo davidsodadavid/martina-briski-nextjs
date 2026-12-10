@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import RichTextEditor from "@/components/RichTextEditor";
 import ThumbnailPicker from "@/components/ThumbnailPicker";
+import SeoFields from "@/components/SeoFields";
 import type { EventFormState } from "@/app/actions/events";
 import { toDatetimeLocalValue } from "@/lib/eventTime";
 
@@ -17,6 +18,8 @@ type EventFormProps = {
   initialEvent?: {
     title: string;
     thumbnail: string | null;
+    metaDescription?: string | null;
+    ogImage?: string | null;
     date: Date;
     endTime: Date | null;
     location: string | null;
@@ -134,6 +137,12 @@ export default function EventForm({
           initialContent={initialEvent?.description}
         />
       </div>
+
+      <SeoFields
+        initialMetaDescription={initialEvent?.metaDescription}
+        initialOgImage={initialEvent?.ogImage}
+        mediaLibrary={mediaLibrary}
+      />
 
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
 

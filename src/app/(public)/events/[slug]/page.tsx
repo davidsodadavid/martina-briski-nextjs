@@ -1,3 +1,6 @@
+import { JsonLd, eventSchema } from "@/lib/structuredData";
+import type { Metadata } from "next";
+import { pageMetadata, toDescription } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -5,6 +8,22 @@ import { prisma } from "@/lib/prisma";
 import EventApplyForm from "@/components/EventApplyForm";
 import { formatEventTiming } from "@/lib/eventTime";
 import { getAltMap } from "@/lib/mediaAlt";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const event = await prisma.event.findUnique({ where: { slug } });
+  if (!event || !event.published) return {};
+  return pageMetadata({
+    title: event.title,
+    description: event.metaDescription || toDescription(event.description),
+    path: `/events/${slug}`,
+    image: event.ogImage || event.thumbnail,
+  });
+}
 
 export default async function EventPage({
   params,
@@ -22,6 +41,7 @@ export default async function EventPage({
 
   return (
     <main className="w-full flex-1 bg-[var(--nav-overlay-text)] text-[var(--nav-dark-text)]">
+      <JsonLd data={eventSchema(event)} />
       <div className="mx-auto max-w-[800px] px-6 py-14 md:px-10 md:py-20">
         <Link
           href="/events"
@@ -57,6 +77,7 @@ export default async function EventPage({
               src={event.thumbnail}
               alt={altMap[event.thumbnail] ?? event.title}
               fill
+              sizes="(min-width: 880px) 800px, 100vw"
               className="object-cover grayscale"
             />
           </div>

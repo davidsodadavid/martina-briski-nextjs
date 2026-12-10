@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Marcellus, Jost } from "next/font/google";
 import PageTransitionProvider from "@/components/PageTransitionProvider";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,9 +25,25 @@ const jost = Jost({
   subsets: ["latin"],
 });
 
+const DEFAULT_DESCRIPTION =
+  "Ashtanga joga, rad s dahom i mentorski programi s Martinom Briški. Praksa koja može postojati usred stvarnog života — u studiju u Zagrebu i online.";
+
 export const metadata: Metadata = {
-  title: "Martina Briški",
-  description: "Novosti, vodiči i mišljenja.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  openGraph: {
+    siteName: SITE_NAME,
+    locale: "hr_HR",
+    type: "website",
+    title: SITE_NAME,
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE] },
 };
 
 export default function RootLayout({

@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
+import { staticPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { FREE_CONTENT_SETTINGS_ID } from "@/lib/freeContentSettings";
 import { getAltMap } from "@/lib/mediaAlt";
+
+export function generateMetadata(): Promise<Metadata> {
+  return staticPageMetadata("freeContent", "/free-content");
+}
 
 export default async function FreeContentPage() {
   const [ebooks, settings] = await Promise.all([
@@ -32,6 +38,7 @@ export default async function FreeContentPage() {
               src={coverImage}
               alt={altMap[coverImage] ?? ""}
               fill
+              sizes="100vw"
               priority
               className="object-cover"
             />
@@ -108,6 +115,7 @@ export default async function FreeContentPage() {
                     src={ebook.thumbnail}
                     alt={altMap[ebook.thumbnail] ?? ebook.title}
                     fill
+                    sizes="(min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 ) : (

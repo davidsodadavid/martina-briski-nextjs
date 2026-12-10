@@ -30,6 +30,8 @@ export default async function EditProgramPage({
         initialProgram={{
           name: program.name,
           thumbnail: program.thumbnail,
+          metaDescription: program.metaDescription,
+          ogImage: program.ogImage,
           description: program.description,
           tags: program.tags,
           galleryImages: program.galleryImages,

@@ -1,5 +1,6 @@
 "use server";
 
+import { readSeoFields } from "@/lib/seoFields";
 import path from "path";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -108,6 +109,7 @@ export async function createProgram(
       name,
       slug,
       thumbnail: thumbnail || null,
+      ...readSeoFields(formData),
       description: description || null,
       tags,
       galleryImages,
@@ -173,6 +175,7 @@ export async function updateProgram(
       name,
       slug,
       thumbnail: thumbnail || null,
+      ...readSeoFields(formData),
       description: description || null,
       tags,
       galleryImages,

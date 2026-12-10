@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { staticPageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -5,6 +7,11 @@ import { prisma } from "@/lib/prisma";
 import { ABOUT_ID, parseSteps } from "@/lib/about";
 import AboutTestimonialsCarousel from "@/components/AboutTestimonialsCarousel";
 import { getAltMap } from "@/lib/mediaAlt";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const about = await prisma.about.findUnique({ where: { id: ABOUT_ID } });
+  return staticPageMetadata("about", "/about", { image: about?.thumbnail });
+}
 
 export default async function AboutPage() {
   const [about, programs, testimonials] = await Promise.all([
@@ -48,6 +55,7 @@ export default async function AboutPage() {
               src={about.thumbnail}
               alt={altMap[about.thumbnail] ?? ""}
               fill
+              sizes="100vw"
               priority
               className="object-cover"
               style={{ objectPosition: "center 30%" }}
@@ -127,7 +135,7 @@ export default async function AboutPage() {
         <div className="mx-auto grid max-w-[1267px] grid-cols-1 items-center gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-16">
           {intro.image && (
             <div className="relative aspect-4/5 overflow-hidden bg-[#D8D5C7]">
-              <Image src={intro.image} alt={altMap[intro.image] ?? ""} fill className="object-cover" />
+              <Image src={intro.image} alt={altMap[intro.image] ?? ""} fill sizes="(min-width: 1347px) 540px, (min-width: 768px) 42vw, 100vw" className="object-cover" />
             </div>
           )}
           <div>
@@ -248,6 +256,7 @@ export default async function AboutPage() {
                     src={program.thumbnail}
                     alt={altMap[program.thumbnail] ?? program.name}
                     fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
                     className="object-cover grayscale"
                   />
                 )}

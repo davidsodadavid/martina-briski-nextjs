@@ -54,6 +54,10 @@ model Program {
   name      String
   slug      String   @unique
   thumbnail String?
+  // Optional SEO overrides (admin "SEO" section). Empty → the page falls back
+  // to an excerpt of the description / the thumbnail.
+  metaDescription String?
+  ogImage         String?
   // Overall program blurb shown on the detail page, separate from step descriptions.
   description   String?
   // Short pill labels, e.g. "grupni sat", "studio", "srednja razina".
@@ -96,6 +100,10 @@ model Event {
   title        String
   slug         String             @unique
   thumbnail    String?
+  // Optional SEO overrides (admin "SEO" section). Empty → the page falls back
+  // to an excerpt of the description / the thumbnail.
+  metaDescription String?
+  ogImage         String?
   date         DateTime
   // Optional end date & time — may fall on a later day than `date` for
   // multi-day events.
@@ -126,6 +134,10 @@ model Product {
   name          String
   slug          String   @unique
   thumbnail     String?
+  // Optional SEO overrides (admin "SEO" section). Empty → the page falls back
+  // to an excerpt of the description / the thumbnail.
+  metaDescription String?
+  ogImage         String?
   // Array of image URLs picked from the media library.
   gallery       Json
   description   String
@@ -164,6 +176,10 @@ model Ebook {
   title       String
   slug        String   @unique
   thumbnail   String?
+  // Optional SEO overrides (admin "SEO" section). Empty → the page falls back
+  // to an excerpt of the description / the thumbnail.
+  metaDescription String?
+  ogImage         String?
   // Short blurb shown on the /free-content card.
   description String?
   // Longer write-up shown on the PDF's own detail page. Falls back to

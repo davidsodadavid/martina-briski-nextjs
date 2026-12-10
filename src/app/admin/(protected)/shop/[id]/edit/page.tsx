@@ -32,6 +32,8 @@ export default async function EditProductPage({
         initialProduct={{
           name: product.name,
           thumbnail: product.thumbnail,
+          metaDescription: product.metaDescription,
+          ogImage: product.ogImage,
           gallery,
           description: product.description,
           price: product.price,

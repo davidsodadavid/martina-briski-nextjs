@@ -1,9 +1,28 @@
+import type { Metadata } from "next";
+import { pageMetadata, toDescription } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import EbookDownloadForm from "@/components/EbookDownloadForm";
 import { getAltMap } from "@/lib/mediaAlt";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const ebook = await prisma.ebook.findUnique({ where: { slug } });
+  if (!ebook || !ebook.published) return {};
+  return pageMetadata({
+    title: ebook.title,
+    description:
+      ebook.metaDescription || toDescription(ebook.description || ebook.longDescription),
+    path: `/free-content/${slug}`,
+    image: ebook.ogImage || ebook.thumbnail,
+  });
+}
 
 export default async function EbookPage({
   params,
@@ -29,6 +48,7 @@ export default async function EbookPage({
             src={ebook.thumbnail}
             alt={altMap[ebook.thumbnail] ?? ebook.title}
             fill
+            sizes="100vw"
             priority
             className="object-cover"
           />

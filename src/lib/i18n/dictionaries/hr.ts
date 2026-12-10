@@ -52,6 +52,17 @@ const hr = {
     invalidEmail: "Unesite ispravnu email adresu",
     nameRequired: "Unesite ime i prezime",
     botCheckFailed: "Provjera nije uspjela. Pokušajte ponovno.",
+    enterName: "Unesite svoje ime",
+    enterFirstName: "Unesite ime",
+    enterLastName: "Unesite prezime",
+    enterMessage: "Unesite poruku",
+    enterPhone: "Unesite broj telefona",
+    enterAddress: "Unesite adresu za dostavu",
+    consentRequired:
+      "Molimo potvrdi suglasnost za pohranu podataka prije slanja narudžbe",
+    productUnavailable: "Ovaj proizvod više nije dostupan",
+    eventUnavailable: "Ovo događanje više nije dostupno",
+    contentUnavailable: "Sadržaj više nije dostupan",
     sending: "Slanje…",
     newsletterOptIn:
       "Želim primati newsletter s novostima, programima i besplatnim sadržajima (odjava u svakom trenutku).",
@@ -107,6 +118,70 @@ const hr = {
       submit: "Naruči",
       successTitle: "Hvala na narudžbi!",
       successText: "Javit ćemo ti se uskoro s detaljima plaćanja i dostave.",
+    },
+  },
+  map: {
+    title: "Lokacija studija",
+    show: "Prikaži kartu",
+    notice:
+      "Karta se učitava s Google Mapsa, koji pritom može postaviti kolačiće i obraditi tvoju IP adresu.",
+    openInMaps: "Otvori u Google Maps ↗",
+  },
+  seo: {
+    home: {
+      title: "Martina Briški — Ashtanga joga, dah i mentorstvo",
+      description:
+        "Ashtanga joga, rad s dahom i mentorski programi s Martinom Briški. Praksa koja može postojati usred stvarnog života — u studiju u Zagrebu i online.",
+    },
+    about: {
+      title: "O meni",
+      description:
+        "Upoznaj Martinu Briški — učiteljicu Ashtanga joge i rada s dahom. Prisutnost, dah i tjelesna svijest kao temelj prakse.",
+    },
+    blog: {
+      title: "Blog — zapisi o disanju i praksi",
+      description:
+        "Zapisi o tome kako dah, ritam tijela i praksa mijenjaju unutarnji ugođaj iz kojeg živimo. Praksa usred stvarnog života.",
+    },
+    events: {
+      title: "Događaji i radionice",
+      description:
+        "Radionice, intenzivi i satovi Ashtanga joge i rada s dahom. Pronađi praksu koja ti odgovara — za sve razine, uključujući početnike.",
+    },
+    freeContent: {
+      title: "Besplatni vodiči i materijali",
+      description:
+        "Besplatni PDF vodiči za tvoju praksu — osnove Ashtanga joge, disanje i samostalna praksa. Preuzmi i započni.",
+    },
+    shop: {
+      title: "Trgovina",
+      description:
+        "Online mentorski paketi i pomagala za praksu joge — odabrano za podršku tvojoj svakodnevnoj praksi.",
+    },
+    practice: {
+      title: "Vježbe disanja",
+      description:
+        "Besplatne vođene vježbe disanja: ritam udaha i izdaha za smireni um i plank s brojanjem udaha za snagu i fokus.",
+    },
+    contact: {
+      title: "Kontakt",
+      description:
+        "Imaš pitanje o programima, satovima ili suradnji? Piši Martini Briški — odgovor obično stiže unutar 72 sata.",
+    },
+    breathingCircle: {
+      title: "Ritam disanja za smireni um",
+      description:
+        "Vođena vježba disanja: prati krug i uskladi udah i izdah. Nekoliko minuta za smireni um — besplatno, bez prijave.",
+    },
+    breathTimer: {
+      title: "Plank s brojanjem udaha",
+      description:
+        "Vježba snage i fokusa: drži plank 60 sekundi uz brojanje udaha. Besplatna vođena vježba.",
+    },
+    audioPractice: {
+      title: "Opuštanje — vođena praksa (9 min)",
+      description:
+        "Devet minuta vođenog opuštanja (shavasana) s Martinom Briški. Besplatna audio praksa za kraj dana ili nakon vježbanja.",
     },
   },
   homepage: {

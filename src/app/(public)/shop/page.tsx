@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
+import { staticPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { stripHtml, truncate } from "@/lib/text";
 import { SHOP_SETTINGS_ID } from "@/lib/shopSettings";
 import { getAltMap } from "@/lib/mediaAlt";
+
+export function generateMetadata(): Promise<Metadata> {
+  return staticPageMetadata("shop", "/shop");
+}
 
 export default async function ShopPage() {
   const [products, settings] = await Promise.all([
@@ -61,6 +67,7 @@ export default async function ShopPage() {
                       src={product.thumbnail}
                       alt={altMap[product.thumbnail] ?? product.name}
                       fill
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                       className="object-cover"
                     />
                   )}

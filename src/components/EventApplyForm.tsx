@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { applyToEvent, type ApplyState } from "@/app/actions/eventApplications";
 import PrivacyNotice from "@/components/PrivacyNotice";
+import TurnstileWidget from "@/components/TurnstileWidget";
 import NewsletterOptIn from "@/components/NewsletterOptIn";
 import { useDict } from "@/components/LocaleProvider";
 
@@ -76,6 +77,8 @@ export default function EventApplyForm({ eventId }: { eventId: string }) {
       </label>
 
       <NewsletterOptIn className="text-[#3B443F]" />
+
+      <TurnstileWidget resetKey={state} />
 
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
 

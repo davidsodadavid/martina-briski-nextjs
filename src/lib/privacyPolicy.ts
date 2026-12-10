@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n/shared";
  * a form, cookie or third-party service is added or removed. */
 
 export const PRIVACY_CONTACT_EMAIL = "info@martina-briski.com";
-export const PRIVACY_LAST_UPDATED = "2026-12-09";
+export const PRIVACY_LAST_UPDATED = "2026-12-10";
 
 type Section = {
   heading: string;
@@ -37,6 +37,7 @@ const hr: PrivacyContent = {
       items: [
         "Kontakt forma: ime, e-mail adresa, tema i sadržaj poruke — kako bih ti mogla odgovoriti.",
         "Prijava na newsletter i preuzimanje besplatnih sadržaja: ime, prezime i e-mail adresa — kako bih ti slala newsletter i besplatne materijale.",
+        "Prijava na newsletter putem kontakt forme, narudžbe ili prijave na događaj: ako označiš kućicu „Želim primati newsletter“, tvoje ime i e-mail dodaju se na popis za newsletter. Kućica nije obavezna.",
         "Narudžbe iz trgovine: ime, e-mail, broj telefona, adresa za dostavu i napomena — kako bih obradila i dostavila narudžbu.",
         "Prijave na događaje: ime, e-mail, broj telefona i poruka — kako bih organizirala događaj i javila ti se.",
       ],
@@ -63,11 +64,11 @@ const hr: PrivacyContent = {
     {
       heading: "Vanjski servisi (izvršitelji obrade)",
       items: [
-        "MailerLite (MailerLite UAB, Litva, EU) — slanje newslettera.",
+        "MailerLite (MailerLite UAB, Litva, EU) — slanje newslettera, uključujući mail dobrodošlice nakon prijave.",
         "Cloudflare Turnstile (Cloudflare, Inc.) — zaštita formi od spama; prilikom provjere obrađuju se tehnički podaci o pregledniku i IP adresa.",
         "Cloudflare R2 (Cloudflare, Inc.) — pohrana slika i datoteka na stranici.",
-        "Google Maps (Google Ireland Ltd.) — karta na stranici Kontakt; prilikom učitavanja karte Google može postaviti vlastite kolačiće i obraditi tvoju IP adresu.",
-        "Pružatelj usluge hostinga i baze podataka na kojem se stranica nalazi.",
+        "Google Maps (Google Ireland Ltd.) — karta na stranici Kontakt. Karta se učitava tek kada klikneš „Prikaži kartu“; tada Google može postaviti vlastite kolačiće i obraditi tvoju IP adresu.",
+        "netcup GmbH (Karlsruhe, Njemačka, EU) — hosting web stranice i baze podataka u kojoj se čuvaju podaci iz formi.",
       ],
     },
     {
@@ -119,6 +120,7 @@ const en: PrivacyContent = {
       items: [
         "Contact form: name, email address, topic and message — so I can reply to you.",
         "Newsletter sign-up and free content downloads: first name, last name and email address — to send you the newsletter and free materials.",
+        "Newsletter sign-up via the contact, order or event form: if you tick the “I'd like to receive the newsletter” box, your name and email are added to the newsletter list. The box is optional.",
         "Shop orders: name, email, phone number, shipping address and note — to process and deliver your order.",
         "Event applications: name, email, phone number and message — to organise the event and get back to you.",
       ],
@@ -145,11 +147,11 @@ const en: PrivacyContent = {
     {
       heading: "Third-party services (processors)",
       items: [
-        "MailerLite (MailerLite UAB, Lithuania, EU) — sending the newsletter.",
+        "MailerLite (MailerLite UAB, Lithuania, EU) — sending the newsletter, including the welcome email after signing up.",
         "Cloudflare Turnstile (Cloudflare, Inc.) — protecting forms from spam; technical browser data and your IP address are processed during the check.",
         "Cloudflare R2 (Cloudflare, Inc.) — storing images and files shown on the site.",
-        "Google Maps (Google Ireland Ltd.) — the map on the Contact page; when the map loads, Google may set its own cookies and process your IP address.",
-        "The hosting and database provider the site runs on.",
+        "Google Maps (Google Ireland Ltd.) — the map on the Contact page. The map only loads when you click “Show map”; Google may then set its own cookies and process your IP address.",
+        "netcup GmbH (Karlsruhe, Germany, EU) — hosting of the website and the database where form submissions are stored.",
       ],
     },
     {

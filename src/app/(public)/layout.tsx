@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { getLocale, getDictionary } from "@/lib/i18n";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import HideOnRoutes from "@/components/HideOnRoutes";
+import { CONTACT_SETTINGS_ID } from "@/lib/contactSettings";
+import { JsonLd, siteGraph } from "@/lib/structuredData";
 
 // All public pages read from the database — render them per-request so new
 // content shows up without a rebuild (and `next build` needs no live DB).
@@ -14,13 +16,17 @@ export default async function PublicLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [programs, locale] = await Promise.all([
+  const [programs, locale, contactSettings] = await Promise.all([
     prisma.program.findMany({
       where: { published: true },
       orderBy: { createdAt: "desc" },
       select: { name: true, slug: true },
     }),
     getLocale(),
+    prisma.contactSettings.findUnique({
+      where: { id: CONTACT_SETTINGS_ID },
+      select: { email: true, mapAddress: true },
+    }),
   ]);
   const dict = getDictionary(locale);
 
@@ -29,6 +35,12 @@ export default async function PublicLayout({
       id="top"
       className="flex min-h-screen w-full flex-1 flex-col bg-[#5F6D6A]"
     >
+      <JsonLd
+        data={siteGraph({
+          email: contactSettings?.email,
+          studioAddress: contactSettings?.mapAddress,
+        })}
+      />
       <LocaleProvider locale={locale} dict={dict}>
         <SiteHeader programs={programs} />
         {children}

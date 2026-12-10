@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { staticPageMetadata } from "@/lib/seo";
 import { prisma } from "@/lib/prisma";
 import { stripHtml, truncate } from "@/lib/text";
 import EventsCalendar, { type EventItem } from "@/components/EventsCalendar";
@@ -5,6 +7,10 @@ import EventsCalendar, { type EventItem } from "@/components/EventsCalendar";
 function toDateStr(date: Date) {
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+export function generateMetadata(): Promise<Metadata> {
+  return staticPageMetadata("events", "/events");
 }
 
 export default async function EventsPage() {

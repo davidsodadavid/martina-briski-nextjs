@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMetadata, toDescription } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -6,6 +8,22 @@ import { parseSteps } from "@/lib/program";
 import ProgramPathSteps from "@/components/ProgramPathSteps";
 import ProgramGallerySlider from "@/components/ProgramGallerySlider";
 import { getAltMap } from "@/lib/mediaAlt";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const program = await prisma.program.findUnique({ where: { slug } });
+  if (!program || !program.published) return {};
+  return pageMetadata({
+    title: program.name,
+    description: program.metaDescription || toDescription(program.description),
+    path: `/programs/${slug}`,
+    image: program.ogImage || program.thumbnail,
+  });
+}
 
 export default async function ProgramPage({
   params,
@@ -34,6 +52,7 @@ export default async function ProgramPage({
             src={program.thumbnail}
             alt={altMap[program.thumbnail] ?? program.name}
             fill
+            sizes="100vw"
             priority
             className="object-cover grayscale"
           />

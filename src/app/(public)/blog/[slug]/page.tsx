@@ -1,15 +1,15 @@
+import { JsonLd, blogPostSchema } from "@/lib/structuredData";
+import { pageMetadata, toDescription } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { ABOUT_ID } from "@/lib/about";
-import { estimateReadTime, stripHtml, truncate } from "@/lib/text";
+import { estimateReadTime } from "@/lib/text";
 import { BLOG_SETTINGS_ID } from "@/lib/blogSettings";
 import { getLocale, getDictionary } from "@/lib/i18n";
 import { getAltMap } from "@/lib/mediaAlt";
-
-const META_DESCRIPTION_MAX = 160;
 
 export async function generateMetadata({
   params,
@@ -23,19 +23,13 @@ export async function generateMetadata({
     return {};
   }
 
-  const description =
-    post.metaDescription ||
-    truncate(stripHtml(post.content), META_DESCRIPTION_MAX);
-
-  return {
-    title: `${post.title} — Martina Briški`,
-    description,
-    openGraph: {
-      title: post.title,
-      description,
-      images: post.thumbnail ? [post.thumbnail] : undefined,
-    },
-  };
+  return pageMetadata({
+    title: post.title,
+    description: post.metaDescription || toDescription(post.content),
+    path: `/blog/${slug}`,
+    image: post.thumbnail,
+    type: "article",
+  });
 }
 
 export default async function BlogPostPage({
@@ -87,6 +81,7 @@ export default async function BlogPostPage({
 
   return (
     <main className="w-full flex-1 bg-[var(--nav-overlay-text)] text-[var(--nav-dark-text)]">
+      <JsonLd data={blogPostSchema(post)} />
       <div className="mx-auto max-w-[1267px] px-6 md:px-10">
         {/* Back link */}
         <section className="pt-8">
@@ -128,6 +123,7 @@ export default async function BlogPostPage({
                   src={about.thumbnail}
                   alt={altMap[about.thumbnail] ?? "Martina Briški"}
                   fill
+                  sizes="40px"
                   className="object-cover"
                 />
               )}
@@ -163,6 +159,7 @@ export default async function BlogPostPage({
               src={post.thumbnail}
               alt={altMap[post.thumbnail] ?? post.title}
               fill
+              sizes="(min-width: 1347px) 1267px, 100vw"
               className="object-cover grayscale"
             />
           </div>
@@ -200,6 +197,7 @@ export default async function BlogPostPage({
                         src={rel.thumbnail}
                         alt={altMap[rel.thumbnail] ?? rel.title}
                         fill
+                        sizes="76px"
                         className="object-cover grayscale"
                       />
                     )}

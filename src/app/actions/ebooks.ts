@@ -1,10 +1,13 @@
 "use server";
 
+import { readSeoFields } from "@/lib/seoFields";
 import path from "path";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import slugify from "slugify";
 import { prisma } from "@/lib/prisma";
+import { verifyTurnstile } from "@/lib/turnstile";
+import { getDictionary, getLocale } from "@/lib/i18n";
 import { requireAdmin } from "@/lib/auth";
 import { ALLOWED_PDF_TYPE, MAX_PDF_BYTES, MAX_PDF_MB } from "@/lib/uploads";
 import { uploadToR2, deleteFromR2 } from "@/lib/r2";
@@ -26,6 +29,7 @@ export async function requestEbookDownload(
   _prevState: EbookDownloadState,
   formData: FormData
 ): Promise<EbookDownloadState> {
+  const t = getDictionary(await getLocale()).forms;
   const firstName = String(formData.get("firstName") || "").trim();
   const lastName = String(formData.get("lastName") || "").trim();
   const email = String(formData.get("email") || "")
@@ -33,18 +37,22 @@ export async function requestEbookDownload(
     .toLowerCase();
 
   if (!firstName) {
-    return { error: "Unesite ime" };
+    return { error: t.enterFirstName };
   }
   if (!lastName) {
-    return { error: "Unesite prezime" };
+    return { error: t.enterLastName };
   }
   if (!EMAIL_RE.test(email)) {
-    return { error: "Unesite ispravnu email adresu" };
+    return { error: t.invalidEmail };
+  }
+
+  if (!(await verifyTurnstile(formData.get("cf-turnstile-response")))) {
+    return { error: t.botCheckFailed };
   }
 
   const ebook = await prisma.ebook.findUnique({ where: { id: ebookId } });
   if (!ebook || !ebook.published) {
-    return { error: "Sadržaj više nije dostupan" };
+    return { error: t.contentUnavailable };
   }
 
   try {
@@ -124,6 +132,7 @@ export async function createEbook(
       title,
       slug,
       thumbnail: thumbnail || null,
+      ...readSeoFields(formData),
       description: description || null,
       longDescription: longDescription || null,
       pdfUrl,
@@ -183,6 +192,7 @@ export async function updateEbook(
       title,
       slug,
       thumbnail: thumbnail || null,
+      ...readSeoFields(formData),
       description: description || null,
       longDescription: longDescription || null,
       pdfUrl,

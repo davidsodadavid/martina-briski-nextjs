@@ -34,6 +34,7 @@ export default function ProgramGallerySlider({
           src={src}
           alt={altMap[src] ?? fallbackAlt}
           fill
+          sizes="100vw"
           priority={i === 0}
           className="object-cover grayscale transition-opacity duration-1000 ease-in-out"
           style={{ opacity: i === active ? 1 : 0 }}

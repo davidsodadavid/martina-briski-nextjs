@@ -2,6 +2,7 @@
 
 import { useActionState, useRef, useState } from "react";
 import ThumbnailPicker from "@/components/ThumbnailPicker";
+import SeoFields from "@/components/SeoFields";
 import type { EbookFormState } from "@/app/actions/ebooks";
 
 type MediaItem = { id: string; url: string; filename: string; alt: string | null };
@@ -15,6 +16,8 @@ type EbookFormProps = {
   initialEbook?: {
     title: string;
     thumbnail: string | null;
+    metaDescription?: string | null;
+    ogImage?: string | null;
     description: string | null;
     longDescription: string | null;
     pdfFilename: string;
@@ -128,6 +131,12 @@ export default function EbookForm({
           </p>
         )}
       </div>
+
+      <SeoFields
+        initialMetaDescription={initialEbook?.metaDescription}
+        initialOgImage={initialEbook?.ogImage}
+        mediaLibrary={mediaLibrary}
+      />
 
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
 

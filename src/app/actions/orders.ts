@@ -2,6 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { verifyTurnstile } from "@/lib/turnstile";
+import { getDictionary, getLocale } from "@/lib/i18n";
+import { subscribeToNewsletter } from "@/lib/newsletter";
 import { requireAdmin } from "@/lib/auth";
 
 export type OrderFormState = { error?: string; success?: boolean };
@@ -13,6 +16,7 @@ export async function submitOrder(
   _prevState: OrderFormState,
   formData: FormData
 ): Promise<OrderFormState> {
+  const t = getDictionary(await getLocale()).forms;
   const name = String(formData.get("name") || "").trim();
   const email = String(formData.get("email") || "")
     .trim()
@@ -30,23 +34,27 @@ export async function submitOrder(
   );
 
   if (!name) {
-    return { error: "Unesite svoje ime" };
+    return { error: t.enterName };
   }
   if (!EMAIL_RE.test(email)) {
-    return { error: "Unesite ispravnu email adresu" };
+    return { error: t.invalidEmail };
   }
   if (!address || !city || !postalCode) {
-    return { error: "Unesite adresu za dostavu" };
+    return { error: t.enterAddress };
   }
   if (!consent) {
     return {
-      error: "Molimo potvrdi suglasnost za pohranu podataka prije slanja narudžbe",
+      error: t.consentRequired,
     };
+  }
+
+  if (!(await verifyTurnstile(formData.get("cf-turnstile-response")))) {
+    return { error: t.botCheckFailed };
   }
 
   const product = await prisma.product.findUnique({ where: { id: productId } });
   if (!product || !product.published) {
-    return { error: "Ovaj proizvod više nije dostupan" };
+    return { error: t.productUnavailable };
   }
 
   await prisma.order.create({
@@ -68,11 +76,7 @@ export async function submitOrder(
 
   // GDPR: only add to the newsletter list if the visitor ticked the opt-in.
   if (formData.get("newsletter") === "on") {
-    try {
-      await prisma.subscriber.create({ data: { email } });
-    } catch {
-      // Already subscribed — that's fine.
-    }
+    await subscribeToNewsletter(email, name);
   }
 
   revalidatePath("/admin/orders");

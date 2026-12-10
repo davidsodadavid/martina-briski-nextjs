@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { login, type LoginState } from "@/app/actions/auth";
+import TurnstileWidget from "@/components/TurnstileWidget";
 
 const initialState: LoginState = {};
 
@@ -21,6 +22,7 @@ export default function AdminLoginPage() {
             placeholder="Password"
             className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
           />
+          <TurnstileWidget resetKey={state} />
           {state.error && (
             <p className="text-sm text-red-600">{state.error}</p>
           )}

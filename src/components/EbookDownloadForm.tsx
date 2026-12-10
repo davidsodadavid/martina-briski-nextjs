@@ -6,6 +6,7 @@ import {
   type EbookDownloadState,
 } from "@/app/actions/ebooks";
 import PrivacyNotice from "@/components/PrivacyNotice";
+import TurnstileWidget from "@/components/TurnstileWidget";
 import { useDict } from "@/components/LocaleProvider";
 
 const initialState: EbookDownloadState = {};
@@ -58,6 +59,7 @@ export default function EbookDownloadForm({ ebookId }: { ebookId: string }) {
         placeholder={t.emailPlaceholder}
         className="border border-[#D5D2C4] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[#2E332F] focus:border-[var(--nav-bg)] focus:outline-none"
       />
+      <TurnstileWidget resetKey={state} />
       <button
         type="submit"
         disabled={pending}

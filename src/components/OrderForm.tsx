@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { submitOrder, type OrderFormState } from "@/app/actions/orders";
 import PrivacyNotice from "@/components/PrivacyNotice";
+import TurnstileWidget from "@/components/TurnstileWidget";
 import NewsletterOptIn from "@/components/NewsletterOptIn";
 import { useDict } from "@/components/LocaleProvider";
 
@@ -151,6 +152,8 @@ export default function OrderForm({
       </label>
 
       <NewsletterOptIn className="text-[#3B443F]" />
+
+      <TurnstileWidget resetKey={state} />
 
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
 

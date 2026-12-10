@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createSessionToken, SESSION_COOKIE } from "@/lib/session";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 export type LoginState = { error?: string };
 
@@ -16,6 +17,10 @@ export async function login(
 
   if (!hash) {
     return { error: "Server is misconfigured: ADMIN_PASSWORD_HASH is not set" };
+  }
+
+  if (!(await verifyTurnstile(formData.get("cf-turnstile-response")))) {
+    return { error: "Verification failed. Please try again." };
   }
 
   const valid = await bcrypt.compare(password, hash);

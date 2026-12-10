@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { getDictionary, getLocale } from "@/lib/i18n";
+import { subscribeToNewsletter } from "@/lib/newsletter";
 import { requireAdmin } from "@/lib/auth";
 import { verifyTurnstile } from "@/lib/turnstile";
 
@@ -13,6 +15,7 @@ export async function submitContactMessage(
   _prevState: ContactFormState,
   formData: FormData
 ): Promise<ContactFormState> {
+  const t = getDictionary(await getLocale()).forms;
   const name = String(formData.get("name") || "").trim();
   const email = String(formData.get("email") || "")
     .trim()
@@ -21,16 +24,16 @@ export async function submitContactMessage(
   const message = String(formData.get("message") || "").trim();
 
   if (!name) {
-    return { error: "Unesite svoje ime" };
+    return { error: t.enterName };
   }
   if (!EMAIL_RE.test(email)) {
-    return { error: "Unesite ispravnu email adresu" };
+    return { error: t.invalidEmail };
   }
   if (!message) {
-    return { error: "Unesite poruku" };
+    return { error: t.enterMessage };
   }
   if (!(await verifyTurnstile(formData.get("cf-turnstile-response")))) {
-    return { error: "Provjera nije uspjela. Pokušajte ponovno." };
+    return { error: t.botCheckFailed };
   }
 
   await prisma.contactMessage.create({
@@ -39,11 +42,7 @@ export async function submitContactMessage(
 
   // GDPR: only add to the newsletter list if the visitor ticked the opt-in.
   if (formData.get("newsletter") === "on") {
-    try {
-      await prisma.subscriber.create({ data: { email } });
-    } catch {
-      // Already subscribed — that's fine.
-    }
+    await subscribeToNewsletter(email, name);
   }
 
   revalidatePath("/admin/messages");

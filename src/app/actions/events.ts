@@ -1,5 +1,6 @@
 "use server";
 
+import { readSeoFields } from "@/lib/seoFields";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import slugify from "slugify";
@@ -60,6 +61,7 @@ export async function createEvent(
       title,
       slug,
       thumbnail: thumbnail || null,
+      ...readSeoFields(formData),
       date: parsedDate,
       endTime: parsedEndTime,
       location: location || null,
@@ -108,6 +110,7 @@ export async function updateEvent(
       title,
       slug,
       thumbnail: thumbnail || null,
+      ...readSeoFields(formData),
       date: parsedDate,
       endTime: parsedEndTime,
       location: location || null,

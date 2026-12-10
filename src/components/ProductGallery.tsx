@@ -27,6 +27,7 @@ export default function ProductGallery({
           src={images[activeIdx]}
           alt={altMap[images[activeIdx]] ?? fallbackAlt}
           fill
+          sizes="(min-width: 1347px) 680px, (min-width: 768px) 52vw, 100vw"
           className="object-cover"
         />
       </div>
@@ -42,7 +43,7 @@ export default function ProductGallery({
                 border: `2px solid ${i === activeIdx ? "var(--accent-clay)" : "transparent"}`,
               }}
             >
-              <Image src={img} alt="" fill className="object-cover" />
+              <Image src={img} alt="" fill sizes="68px" className="object-cover" />
             </button>
           ))}
         </div>
