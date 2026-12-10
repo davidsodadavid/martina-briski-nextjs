@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { ABOUT_ID, parseSteps } from "@/lib/about";
 import AboutTestimonialsCarousel from "@/components/AboutTestimonialsCarousel";
 import { getAltMap } from "@/lib/mediaAlt";
+import GatedPdfDownload from "@/components/GatedPdfDownload";
 
 export async function generateMetadata(): Promise<Metadata> {
   const about = await prisma.about.findUnique({ where: { id: ABOUT_ID } });
@@ -154,15 +155,13 @@ export default async function AboutPage() {
               </p>
             )}
             {about.pdfUrl && (
-              <a
-                href={about.pdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-block text-sm font-medium tracking-[0.06em] text-[var(--nav-bg)] underline underline-offset-4 hover:opacity-70"
+              <GatedPdfDownload
+                source={{ kind: "about" }}
+                label="Pročitaj više"
+                title="Pročitaj cijelu priču"
+                className="mt-5 inline-block cursor-pointer text-sm font-medium tracking-[0.06em] text-[var(--nav-bg)] underline underline-offset-4 hover:opacity-70"
                 style={{ fontFamily: "var(--font-jost), sans-serif" }}
-              >
-                Pročitaj više
-              </a>
+              />
             )}
           </div>
         </div>
@@ -302,15 +301,13 @@ export default async function AboutPage() {
             >
               Pročitaj cijelu priču i saznaj što stoji iza prakse.
             </h2>
-            <a
-              href={about.pdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block rounded-lg bg-[var(--nav-highlight)] px-[26px] py-3.5 text-xs font-medium tracking-[0.24em] text-[var(--nav-dark-text)] uppercase transition-colors duration-[250ms] hover:bg-[var(--nav-highlight-dark)]"
+            <GatedPdfDownload
+              source={{ kind: "about" }}
+              label="Pročitaj više"
+              title="Pročitaj cijelu priču"
+              className="inline-block cursor-pointer rounded-lg bg-[var(--nav-highlight)] px-[26px] py-3.5 text-xs font-medium tracking-[0.24em] text-[var(--nav-dark-text)] uppercase transition-colors duration-[250ms] hover:bg-[var(--nav-highlight-dark)]"
               style={{ fontFamily: "var(--font-jost), sans-serif" }}
-            >
-              Pročitaj više
-            </a>
+            />
           </div>
         </section>
       )}

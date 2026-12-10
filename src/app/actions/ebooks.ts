@@ -6,12 +6,13 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import slugify from "slugify";
 import { prisma } from "@/lib/prisma";
+import { notifyAdmin, newsletterLine } from "@/lib/adminMessage";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { requireAdmin } from "@/lib/auth";
 import { ALLOWED_PDF_TYPE, MAX_PDF_BYTES, MAX_PDF_MB } from "@/lib/uploads";
 import { uploadToR2, deleteFromR2 } from "@/lib/r2";
-import { addMailerliteSubscriber } from "@/lib/mailerlite";
+import { subscribeToNewsletter } from "@/lib/newsletter";
 
 export type EbookFormState = { error?: string };
 
@@ -55,19 +56,28 @@ export async function requestEbookDownload(
     return { error: t.contentUnavailable };
   }
 
-  try {
-    await prisma.subscriber.create({ data: { firstName, lastName, email } });
-  } catch {
-    // Unique constraint (already subscribed) — fine, continue to unlock.
-  }
-
   await prisma.ebookDownload.create({
     data: { ebookId, firstName, lastName, email },
   });
 
-  await addMailerliteSubscriber(email, { firstName, lastName });
+  const name = `${firstName} ${lastName}`;
+  const newsletter = formData.get("newsletter") === "on";
+  await notifyAdmin({
+    name,
+    email,
+    topic: `Besplatni sadržaj: ${ebook.title}`,
+    lines: [`Preuzeo/la besplatni PDF „${ebook.title}“.`, newsletterLine(newsletter)],
+  });
+
+  // GDPR: only add to the newsletter list if the visitor ticked the opt-in
+  // (previously every download was subscribed automatically).
+  if (newsletter) {
+    await subscribeToNewsletter(email, name);
+  }
 
   revalidatePath("/admin/ebooks/downloads");
+  revalidatePath("/admin/messages");
+  revalidatePath("/admin/subscribers");
 
   return { success: true, pdfUrl: ebook.pdfUrl, pdfFilename: ebook.pdfFilename };
 }

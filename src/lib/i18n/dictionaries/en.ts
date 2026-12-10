@@ -87,6 +87,15 @@ const en: Dictionary = {
       successTitle: "Thank you for your message!",
       successText: "I'll get back to you as soon as I can, usually within 1–2 days.",
     },
+    programPdf: {
+      button: "Download PDF ↓",
+      title: "Download the program guide",
+      intro: "Enter your details and get the PDF right away.",
+      submit: "Download PDF",
+      ready: "Thank you! Your PDF is ready.",
+      download: "Download PDF ↓",
+      close: "Close",
+    },
     ebook: {
       intro: "Enter your details to download",
       firstName: "First name",

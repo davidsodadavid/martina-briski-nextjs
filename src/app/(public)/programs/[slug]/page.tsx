@@ -8,6 +8,7 @@ import { parseSteps } from "@/lib/program";
 import ProgramPathSteps from "@/components/ProgramPathSteps";
 import ProgramGallerySlider from "@/components/ProgramGallerySlider";
 import { getAltMap } from "@/lib/mediaAlt";
+import GatedPdfDownload from "@/components/GatedPdfDownload";
 
 export async function generateMetadata({
   params,
@@ -142,13 +143,7 @@ export default async function ProgramPage({
                   prvi dolazak.
                 </div>
               </div>
-              <a
-                href={program.pdfUrl}
-                download={program.pdfFilename ?? undefined}
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[var(--nav-highlight)] px-6 py-3.5 text-xs font-medium tracking-[0.18em] text-[var(--nav-dark-text)] uppercase hover:bg-[var(--nav-highlight-dark)]"
-              >
-                Preuzmi PDF ↓
-              </a>
+              <GatedPdfDownload source={{ kind: "program", id: program.id }} />
             </div>
           </section>
         )}
@@ -162,7 +157,7 @@ export default async function ProgramPage({
             Zainteresirani ste za ovaj program?
           </h2>
           <Link
-            href="/contact"
+            href={`/contact?program=${encodeURIComponent(program.slug)}`}
             className="inline-flex items-center gap-2 rounded-lg bg-[var(--nav-highlight)] px-[30px] py-[15px] text-xs font-medium tracking-[0.2em] text-[var(--nav-dark-text)] uppercase hover:bg-[var(--nav-highlight-dark)]"
           >
             Javi se

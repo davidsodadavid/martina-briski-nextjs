@@ -86,6 +86,15 @@ const hr = {
       successTitle: "Hvala na poruci!",
       successText: "Javit ću se što prije mogu, obično u roku 1–2 dana.",
     },
+    programPdf: {
+      button: "Preuzmi PDF ↓",
+      title: "Preuzmi vodič kroz program",
+      intro: "Unesi svoje podatke i odmah dobivaš PDF.",
+      submit: "Preuzmi PDF",
+      ready: "Hvala! Tvoj PDF je spreman.",
+      download: "Preuzmi PDF ↓",
+      close: "Zatvori",
+    },
     ebook: {
       intro: "Unesi podatke za preuzimanje",
       firstName: "Ime",

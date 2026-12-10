@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { notifyAdmin, newsletterLine } from "@/lib/adminMessage";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { subscribeToNewsletter } from "@/lib/newsletter";
@@ -56,12 +57,26 @@ export async function applyToEvent(
     },
   });
 
+  const newsletter = formData.get("newsletter") === "on";
+  await notifyAdmin({
+    name,
+    email,
+    topic: `Događaj: ${event.title}`,
+    lines: [
+      "Nova prijava na događaj.",
+      `Telefon: ${phone}`,
+      `Poruka: ${message}`,
+      newsletterLine(newsletter),
+    ],
+  });
+
   // GDPR: only add to the newsletter list if the visitor ticked the opt-in.
-  if (formData.get("newsletter") === "on") {
+  if (newsletter) {
     await subscribeToNewsletter(email, name);
   }
 
   revalidatePath(`/admin/events/${eventId}/edit`);
+  revalidatePath("/admin/messages");
   revalidatePath("/admin/participants");
   revalidatePath("/admin/subscribers");
 

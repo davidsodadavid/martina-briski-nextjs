@@ -7,6 +7,7 @@ import {
 } from "@/app/actions/ebooks";
 import PrivacyNotice from "@/components/PrivacyNotice";
 import TurnstileWidget from "@/components/TurnstileWidget";
+import NewsletterOptIn from "@/components/NewsletterOptIn";
 import { useDict } from "@/components/LocaleProvider";
 
 const initialState: EbookDownloadState = {};
@@ -59,6 +60,7 @@ export default function EbookDownloadForm({ ebookId }: { ebookId: string }) {
         placeholder={t.emailPlaceholder}
         className="border border-[#D5D2C4] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[#2E332F] focus:border-[var(--nav-bg)] focus:outline-none"
       />
+      <NewsletterOptIn className="mt-1.5 text-[#55605B]" />
       <TurnstileWidget resetKey={state} />
       <button
         type="submit"

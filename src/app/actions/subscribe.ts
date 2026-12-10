@@ -35,6 +35,16 @@ export async function subscribe(
 
   try {
     await prisma.subscriber.create({ data: { firstName, lastName, email } });
+    // Let Martina know in Admin → Messages — only for genuinely new
+    // subscribers, so re-submitting the same email doesn't spam the inbox.
+    await prisma.contactMessage.create({
+      data: {
+        name: `${firstName} ${lastName}`,
+        email,
+        topic: "Newsletter",
+        message: "Nova prijava na newsletter (blog).",
+      },
+    });
   } catch {
     // Unique constraint (already subscribed) — update the name in case it
     // was missing/different, and treat as success so we don't leak which
@@ -47,6 +57,7 @@ export async function subscribe(
   await addMailerliteSubscriber(email, { firstName, lastName });
 
   revalidatePath("/admin/subscribers");
+  revalidatePath("/admin/messages");
   return { success: true };
 }
 

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { notifyAdmin, newsletterLine } from "@/lib/adminMessage";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { subscribeToNewsletter } from "@/lib/newsletter";
@@ -57,11 +58,12 @@ export async function submitOrder(
     return { error: t.productUnavailable };
   }
 
+  const price = product.discountPrice ?? product.price;
   await prisma.order.create({
     data: {
       productId,
       productName: product.name,
-      price: product.discountPrice ?? product.price,
+      price,
       quantity,
       name,
       email,
@@ -74,12 +76,28 @@ export async function submitOrder(
     },
   });
 
+  const newsletter = formData.get("newsletter") === "on";
+  await notifyAdmin({
+    name,
+    email,
+    topic: `Narudžba: ${product.name}`,
+    lines: [
+      `Nova narudžba (detalji u Orders).`,
+      `Količina: ${quantity} × ${price.toFixed(2)} €`,
+      phone && `Telefon: ${phone}`,
+      `Adresa: ${address}, ${postalCode} ${city}${country ? `, ${country}` : ""}`,
+      message && `Poruka: ${message}`,
+      newsletterLine(newsletter),
+    ],
+  });
+
   // GDPR: only add to the newsletter list if the visitor ticked the opt-in.
-  if (formData.get("newsletter") === "on") {
+  if (newsletter) {
     await subscribeToNewsletter(email, name);
   }
 
   revalidatePath("/admin/orders");
+  revalidatePath("/admin/messages");
   revalidatePath("/admin/subscribers");
 
   return { success: true };

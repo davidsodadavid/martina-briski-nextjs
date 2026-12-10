@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { newsletterLine } from "@/lib/adminMessage";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { subscribeToNewsletter } from "@/lib/newsletter";
 import { requireAdmin } from "@/lib/auth";
@@ -36,12 +37,28 @@ export async function submitContactMessage(
     return { error: t.botCheckFailed };
   }
 
+  // Came from a program's "Javi se" button: the topic is the program's name,
+  // looked up here rather than trusting text sent by the browser.
+  const programSlug = String(formData.get("program") || "").trim();
+  const program = programSlug
+    ? await prisma.program.findFirst({
+        where: { slug: programSlug, published: true },
+        select: { name: true },
+      })
+    : null;
+
+  const newsletter = formData.get("newsletter") === "on";
   await prisma.contactMessage.create({
-    data: { name, email, topic: topic || "Opće pitanje", message },
+    data: {
+      name,
+      email,
+      topic: program ? `Program: ${program.name}` : topic || "Opće pitanje",
+      message: `${message}\n\n${newsletterLine(newsletter)}`,
+    },
   });
 
   // GDPR: only add to the newsletter list if the visitor ticked the opt-in.
-  if (formData.get("newsletter") === "on") {
+  if (newsletter) {
     await subscribeToNewsletter(email, name);
   }
 

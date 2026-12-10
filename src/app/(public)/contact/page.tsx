@@ -24,10 +24,24 @@ export function generateMetadata(): Promise<Metadata> {
   return staticPageMetadata("contact", "/contact");
 }
 
-export default async function ContactPage() {
-  const [locale, settings] = await Promise.all([
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ program?: string | string[] }>;
+}) {
+  const { program: programParam } = await searchParams;
+  const programSlug = typeof programParam === "string" ? programParam : null;
+  const [locale, settings, program] = await Promise.all([
     getLocale(),
     prisma.contactSettings.findUnique({ where: { id: CONTACT_SETTINGS_ID } }),
+    // "Javi se" on a program page links here with ?program=<slug>, so the
+    // message topic is prefilled with that program.
+    programSlug
+      ? prisma.program.findFirst({
+          where: { slug: programSlug, published: true },
+          select: { slug: true, name: true },
+        })
+      : null,
   ]);
   const dict = getDictionary(locale);
 
@@ -96,7 +110,7 @@ export default async function ContactPage() {
 
           {/* Form */}
           <section className="flex flex-col gap-8 py-16 md:gap-14 md:py-24">
-            <ContactForm />
+            <ContactForm program={program} />
           </section>
 
           {/* Map */}

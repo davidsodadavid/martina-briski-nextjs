@@ -17,7 +17,12 @@ const inputClassName =
 const labelCapClassName =
   "text-[11px] font-medium tracking-[0.14em] text-[var(--nav-highlight)] uppercase";
 
-export default function ContactForm() {
+export default function ContactForm({
+  program = null,
+}: {
+  /** Set when the visitor came from a program's "Javi se" button. */
+  program?: { slug: string; name: string } | null;
+}) {
   const t = useDict().forms;
   const [state, formAction, pending] = useActionState(
     submitContactMessage,
@@ -67,13 +72,24 @@ export default function ContactForm() {
 
       <label className="flex flex-col gap-2">
         <span className={labelCapClassName}>{t.contact.topic}</span>
-        <select name="topic" className={`${inputClassName} appearance-none`}>
-          {t.contact.topics.map((topic) => (
-            <option key={topic.value} value={topic.value}>
-              {topic.label}
-            </option>
-          ))}
-        </select>
+        {program ? (
+          <>
+            <input type="hidden" name="program" value={program.slug} />
+            <input
+              readOnly
+              value={`Program: ${program.name}`}
+              className={`${inputClassName} cursor-default`}
+            />
+          </>
+        ) : (
+          <select name="topic" className={`${inputClassName} appearance-none`}>
+            {t.contact.topics.map((topic) => (
+              <option key={topic.value} value={topic.value}>
+                {topic.label}
+              </option>
+            ))}
+          </select>
+        )}
       </label>
 
       <label className="flex flex-col gap-2">
