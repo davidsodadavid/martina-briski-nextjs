@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { stripHtml, truncate } from "@/lib/text";
 import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
+import { prisma } from "@/lib/prisma";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://martina-briski.com"
@@ -64,14 +65,31 @@ export function pageMetadata({
 
 type StaticSeoKey = keyof Dictionary["seo"];
 
-/** Metadata for a fixed page (home, about, blog…) using the localized
- * title/description from the dictionaries' `seo` section. */
+/** Metadata for a fixed page (home, about, blog…). Title, description and
+ * share image entered in Admin → SEO win; empty fields fall back to the
+ * dictionaries' `seo` defaults (and `image`, e.g. the About photo). */
 export async function staticPageMetadata(
   key: StaticSeoKey,
   path: string,
   { image, absoluteTitle = false }: { image?: string | null; absoluteTitle?: boolean } = {}
 ): Promise<Metadata> {
-  const { title, description } = getDictionary(await getLocale()).seo[key];
-  const meta = pageMetadata({ title, description, path, image });
+  const locale = await getLocale();
+  const defaults = getDictionary(locale).seo[key];
+  const override = await prisma.pageSeo
+    .findUnique({ where: { key } })
+    .catch(() => null);
+
+  const title =
+    (locale === "en" ? override?.titleEn : override?.title) || defaults.title;
+  const description =
+    (locale === "en" ? override?.descriptionEn : override?.description) ||
+    defaults.description;
+
+  const meta = pageMetadata({
+    title,
+    description,
+    path,
+    image: override?.ogImage || image,
+  });
   return absoluteTitle ? { ...meta, title: { absolute: title } } : meta;
 }

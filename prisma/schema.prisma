@@ -298,3 +298,16 @@ model ContactMessage {
   message   String
   createdAt DateTime @default(now())
 }
+
+// Admin-editable SEO overrides for the fixed pages (home, about, blog…),
+// one row per page key (see src/lib/pageSeo.ts). Empty fields fall back to
+// the defaults in the i18n dictionaries' `seo` section.
+model PageSeo {
+  key           String   @id
+  title         String?
+  description   String?
+  titleEn       String?
+  descriptionEn String?
+  ogImage       String?
+  updatedAt     DateTime @updatedAt
+}
