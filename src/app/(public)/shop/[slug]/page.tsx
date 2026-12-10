@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import ProductGallery from "@/components/ProductGallery";
 import BuyButton from "@/components/BuyButton";
 import { getAltMap } from "@/lib/mediaAlt";
+import { canonicalizeLinks } from "@/lib/links";
 
 export async function generateMetadata({
   params,
@@ -106,7 +107,7 @@ export default async function ProductPage({
 
             <div
               className="blog-article prose prose-neutral max-w-[46ch]"
-              dangerouslySetInnerHTML={{ __html: product.description }}
+              dangerouslySetInnerHTML={{ __html: canonicalizeLinks(product.description) }}
             />
 
             <BuyButton productId={product.id} productName={product.name} />

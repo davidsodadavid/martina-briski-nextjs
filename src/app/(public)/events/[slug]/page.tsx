@@ -8,6 +8,7 @@ import { prisma } from "@/lib/prisma";
 import EventApplyForm from "@/components/EventApplyForm";
 import { formatEventTiming } from "@/lib/eventTime";
 import { getAltMap } from "@/lib/mediaAlt";
+import { canonicalizeLinks } from "@/lib/links";
 
 export async function generateMetadata({
   params,
@@ -85,7 +86,7 @@ export default async function EventPage({
 
         <div
           className="blog-article prose prose-neutral mt-8 max-w-none"
-          dangerouslySetInnerHTML={{ __html: event.description }}
+          dangerouslySetInnerHTML={{ __html: canonicalizeLinks(event.description) }}
         />
 
         <div className="mt-14 border border-[#D5D2C4] bg-[var(--nav-overlay-text)] p-7 md:p-8">

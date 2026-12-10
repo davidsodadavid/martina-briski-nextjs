@@ -10,6 +10,7 @@ import { estimateReadTime } from "@/lib/text";
 import { BLOG_SETTINGS_ID } from "@/lib/blogSettings";
 import { getLocale, getDictionary } from "@/lib/i18n";
 import { getAltMap } from "@/lib/mediaAlt";
+import { canonicalizeLinks } from "@/lib/links";
 
 export async function generateMetadata({
   params,
@@ -172,7 +173,7 @@ export default async function BlogPostPage({
           <article className="max-w-[720px]">
             <div
               className="blog-article prose prose-neutral max-w-none"
-              dangerouslySetInnerHTML={{ __html: post.content }}
+              dangerouslySetInnerHTML={{ __html: canonicalizeLinks(post.content) }}
             />
           </article>
 
