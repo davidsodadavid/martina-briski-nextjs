@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { newsletterLine } from "@/lib/adminMessage";
+import { queueNotificationEmail } from "@/lib/notifyEmail";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { subscribeToNewsletter } from "@/lib/newsletter";
 import { requireAdmin } from "@/lib/auth";
@@ -48,14 +49,23 @@ export async function submitContactMessage(
     : null;
 
   const newsletter = formData.get("newsletter") === "on";
-  await prisma.contactMessage.create({
-    data: {
-      name,
-      email,
-      topic: program ? `Program: ${program.name}` : topic || "Opće pitanje",
-      message: `${message}\n\n${newsletterLine(newsletter)}`,
-    },
-  });
+  // Only accept the dropdown's own topics, so the stored topic (and the
+  // notification email subject) can't be arbitrary text.
+  const topics: readonly string[] = getDictionary("hr").forms.contact.topics.map(
+    (t) => t.value
+  );
+  const data = {
+    name,
+    email,
+    topic: program
+      ? `Program: ${program.name}`
+      : topics.includes(topic)
+        ? topic
+        : "Opće pitanje",
+    message: `${message}\n\n${newsletterLine(newsletter)}`,
+  };
+  await prisma.contactMessage.create({ data });
+  queueNotificationEmail(data);
 
   // GDPR: only add to the newsletter list if the visitor ticked the opt-in.
   if (newsletter) {
