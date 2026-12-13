@@ -3,12 +3,14 @@ import { staticPageMetadata } from "@/lib/seo";
 import BreathingCircle from "@/components/BreathingCircle";
 import HomePracticeCta from "@/components/HomePracticeCta";
 import HomeCursor from "@/components/HomeCursor";
+import { getSiteTheme } from "@/lib/siteThemeServer";
 
 export function generateMetadata(): Promise<Metadata> {
   return staticPageMetadata("home", "/", { absoluteTitle: true });
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const theme = await getSiteTheme();
   return (
     <main className="relative w-full flex-1">
       {/* The homepage is purely visual; this heading is for search engines
@@ -27,6 +29,9 @@ export default function HomePage() {
           holdSeconds={3}
           restSeconds={3}
           mobileAlign="top"
+          background={theme.green}
+          ink={theme.light}
+          accent={theme.accent}
         />
       </HomeCursor>
       <HomePracticeCta />

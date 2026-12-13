@@ -47,7 +47,7 @@ export default async function ProgramPage({
   return (
     <main className="w-full flex-1 bg-[var(--nav-overlay-text)] text-[var(--nav-dark-text)]">
       {/* ===================== HERO: full-bleed photo, fills navbar+screen ===================== */}
-      <section className="relative h-[calc(100vh-72px)] w-full overflow-hidden bg-[#D8D5C7]">
+      <section className="relative h-[calc(100vh-72px)] w-full overflow-hidden bg-[var(--placeholder)]">
         {program.thumbnail && (
           <Image
             src={program.thumbnail}
@@ -59,7 +59,7 @@ export default async function ProgramPage({
           />
         )}
         <div
-          className="absolute top-6 left-6 flex items-center gap-2 text-[#F7F5EF] md:top-8 md:left-10"
+          className="absolute top-6 left-6 flex items-center gap-2 text-[var(--light-soft)] md:top-8 md:left-10"
           style={{ textShadow: "0 2px 12px rgba(0,0,0,0.5)" }}
         >
           <span className="text-[16px] font-light">[</span>
@@ -99,7 +99,7 @@ export default async function ProgramPage({
                 {program.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="bg-[#E7E3D4] px-3.5 py-1.5 text-xs text-[#3B443F]"
+                    className="bg-[var(--chip)] px-3.5 py-1.5 text-xs text-[var(--text-body)]"
                   >
                     {tag}
                   </span>
@@ -130,7 +130,7 @@ export default async function ProgramPage({
         {/* ===================== PDF DOWNLOAD ===================== */}
         {program.pdfUrl && (
           <section className="px-6 pt-14 md:px-10 md:pt-20">
-            <div className="flex flex-wrap items-center justify-between gap-5 border border-[#D5D2C4] bg-[var(--nav-overlay-text)] p-6 md:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-5 border border-[var(--line)] bg-[var(--nav-overlay-text)] p-6 md:p-8">
               <div>
                 <div
                   className="text-[clamp(19px,2vw,22px)]"
@@ -138,7 +138,7 @@ export default async function ProgramPage({
                 >
                   Vodič kroz program
                 </div>
-                <div className="mt-1.5 max-w-[52ch] text-sm leading-[1.6] text-[#55605B]">
+                <div className="mt-1.5 max-w-[52ch] text-sm leading-[1.6] text-[var(--text-muted)]">
                   Pregled struktura sati, što ponijeti i kako se pripremiti za
                   prvi dolazak.
                 </div>

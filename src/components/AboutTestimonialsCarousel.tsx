@@ -91,7 +91,7 @@ export default function AboutTestimonialsCarousel({
                 background:
                   d === i
                     ? "var(--nav-highlight)"
-                    : "rgba(237,235,227,0.3)",
+                    : "color-mix(in srgb, var(--nav-overlay-text) 30%, transparent)",
                 transform: d === i ? "scale(1.3)" : "scale(1)",
               }}
             />

@@ -10,7 +10,7 @@ import { useDict } from "@/components/LocaleProvider";
 const initialState: ApplyState = {};
 
 const inputClassName =
-  "border border-[#D5D2C4] bg-[var(--nav-overlay-text)] px-4 py-3.5 text-[15px] text-[#2E332F] focus:border-[var(--nav-bg)] focus:outline-none";
+  "border border-[var(--line)] bg-[var(--nav-overlay-text)] px-4 py-3.5 text-[15px] text-[var(--text-strong)] focus:border-[var(--nav-bg)] focus:outline-none";
 const labelCapClassName =
   "text-[11px] font-medium tracking-[0.14em] text-[var(--nav-dark-text)]/60 uppercase";
 
@@ -23,12 +23,12 @@ export default function EventApplyForm({ eventId }: { eventId: string }) {
     return (
       <div className="flex flex-col gap-2 border border-[var(--nav-highlight)] bg-[var(--nav-highlight)]/25 p-7">
         <div
-          className="text-xl text-[#2C3A2C]"
+          className="text-xl text-[var(--nav-dark-text)]"
           style={{ fontFamily: "var(--font-marcellus), serif" }}
         >
           {t.event.successTitle}
         </div>
-        <div className="text-[14.5px] leading-[1.6] text-[#55605B]">
+        <div className="text-[14.5px] leading-[1.6] text-[var(--text-muted)]">
           {t.event.successText}
         </div>
       </div>
@@ -76,7 +76,7 @@ export default function EventApplyForm({ eventId }: { eventId: string }) {
         />
       </label>
 
-      <NewsletterOptIn className="text-[#3B443F]" />
+      <NewsletterOptIn className="text-[var(--text-body)]" />
 
       <TurnstileWidget resetKey={state} />
 

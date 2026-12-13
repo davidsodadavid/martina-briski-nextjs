@@ -38,19 +38,19 @@ export default function SubscribeForm() {
           {dict.home.newsletterLabel}
         </div>
         <div
-          className="max-w-[20ch] text-[clamp(26px,3.2vw,40px)] leading-[1.2] text-[#2E332F]"
+          className="max-w-[20ch] text-[clamp(26px,3.2vw,40px)] leading-[1.2] text-[var(--text-strong)]"
           style={{ fontFamily: "var(--font-marcellus), serif" }}
         >
           {dict.home.newsletterTitle}
         </div>
-        <p className="m-0 max-w-[40ch] text-base leading-[1.6] text-[#55605B]">
+        <p className="m-0 max-w-[40ch] text-base leading-[1.6] text-[var(--text-muted)]">
           {dict.home.newsletterText}
         </p>
 
         {state.success ? (
           <div className="mt-2 flex w-full items-center gap-2.5 border border-[var(--nav-highlight)] bg-[var(--nav-highlight)]/25 px-[18px] py-3.5">
-            <span className="text-[15px] text-[#2C3A2C]">✓</span>
-            <span className="text-[13.5px] text-[#2C3A2C]">
+            <span className="text-[15px] text-[var(--nav-dark-text)]">✓</span>
+            <span className="text-[13.5px] text-[var(--nav-dark-text)]">
               {dict.home.subscribed}
             </span>
           </div>
@@ -65,14 +65,14 @@ export default function SubscribeForm() {
                 name="firstName"
                 type="text"
                 placeholder={dict.home.firstNamePlaceholder}
-                className="border border-[#D5D2C4] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[#2E332F] focus:border-[var(--nav-bg)] focus:outline-none"
+                className="border border-[var(--line)] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[var(--text-strong)] focus:border-[var(--nav-bg)] focus:outline-none"
               />
               <input
                 required
                 name="lastName"
                 type="text"
                 placeholder={dict.home.lastNamePlaceholder}
-                className="border border-[#D5D2C4] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[#2E332F] focus:border-[var(--nav-bg)] focus:outline-none"
+                className="border border-[var(--line)] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[var(--text-strong)] focus:border-[var(--nav-bg)] focus:outline-none"
               />
             </div>
             <input
@@ -80,7 +80,7 @@ export default function SubscribeForm() {
               name="email"
               type="email"
               placeholder={dict.home.emailPlaceholder}
-              className="border border-[#D5D2C4] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[#2E332F] focus:border-[var(--nav-bg)] focus:outline-none"
+              className="border border-[var(--line)] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[var(--text-strong)] focus:border-[var(--nav-bg)] focus:outline-none"
             />
             <TurnstileWidget resetKey={state} />
             <button

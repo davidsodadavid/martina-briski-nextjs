@@ -56,11 +56,11 @@ export default async function ShopPage() {
             {products.map((product) => (
               <div
                 key={product.id}
-                className="flex flex-col overflow-hidden border border-[#D5D2C4] bg-[var(--nav-overlay-text)]"
+                className="flex flex-col overflow-hidden border border-[var(--line)] bg-[var(--nav-overlay-text)]"
               >
                 <Link
                   href={`/shop/${product.slug}`}
-                  className="relative block aspect-4/5 w-full overflow-hidden bg-[#D8D5C7]"
+                  className="relative block aspect-4/5 w-full overflow-hidden bg-[var(--placeholder)]"
                 >
                   {product.thumbnail && (
                     <Image
@@ -80,7 +80,7 @@ export default async function ShopPage() {
                   >
                     {product.name}
                   </Link>
-                  <div className="text-[13px] leading-[1.5] text-[#55605B]">
+                  <div className="text-[13px] leading-[1.5] text-[var(--text-muted)]">
                     {truncate(stripHtml(product.description), 90)}
                   </div>
                   <div className="mt-auto flex items-center justify-between pt-2.5">
@@ -90,7 +90,7 @@ export default async function ShopPage() {
                     >
                       {product.discountPrice != null ? (
                         <>
-                          <span className="mr-2 text-sm text-[#3B443F]/50 line-through">
+                          <span className="mr-2 text-sm text-[var(--text-body)]/50 line-through">
                             {product.price.toFixed(2)}
                           </span>
                           {product.discountPrice.toFixed(2)} €

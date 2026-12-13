@@ -13,7 +13,7 @@ import { useDict } from "@/components/LocaleProvider";
 const initialState: ContactFormState = {};
 
 const inputClassName =
-  "border border-[var(--nav-overlay-text)] bg-[var(--nav-overlay-text)] px-4 py-3.5 text-[15px] text-[#2E332F] focus:border-[var(--nav-bg)] focus:outline-none";
+  "border border-[var(--nav-overlay-text)] bg-[var(--nav-overlay-text)] px-4 py-3.5 text-[15px] text-[var(--text-strong)] focus:border-[var(--nav-bg)] focus:outline-none";
 const labelCapClassName =
   "text-[11px] font-medium tracking-[0.14em] text-[var(--nav-highlight)] uppercase";
 
@@ -38,7 +38,7 @@ export default function ContactForm({
         >
           {t.contact.successTitle}
         </div>
-        <div className="text-[14.5px] leading-[1.6] text-[#55605B]">
+        <div className="text-[14.5px] leading-[1.6] text-[var(--text-muted)]">
           {t.contact.successText}
         </div>
       </div>

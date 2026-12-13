@@ -291,7 +291,7 @@ export default function AudioPractice({
             transition: 'opacity .5s ease',
           }}
         >
-          <div style={{ fontFamily: "'Marcellus', serif", fontSize: 20, color: '#F1F1F1' }}>{title}</div>
+          <div style={{ fontFamily: "'Marcellus', serif", fontSize: 20, color: 'var(--nav-overlay-text)' }}>{title}</div>
         </div>
 
         <button
@@ -300,9 +300,9 @@ export default function AudioPractice({
             width: 64,
             height: 64,
             borderRadius: '50%',
-            border: '1px solid rgba(237,235,227,0.45)',
+            border: '1px solid color-mix(in srgb, var(--nav-overlay-text) 45%, transparent)',
             background: 'none',
-            color: '#F1F1F1',
+            color: 'var(--nav-overlay-text)',
             cursor: 'pointer',
             fontSize: 17,
             display: 'flex',
@@ -314,14 +314,14 @@ export default function AudioPractice({
         </button>
 
         <div style={{ width: 260 }}>
-          <div style={{ height: 2, background: 'rgba(237,235,227,0.22)', borderRadius: 2, overflow: 'hidden' }}>
+          <div style={{ height: 2, background: 'color-mix(in srgb, var(--nav-overlay-text) 22%, transparent)', borderRadius: 2, overflow: 'hidden' }}>
             <div style={{ height: '100%', width: `${progressPct}%`, background: accent }} />
           </div>
           <div
             style={{
               fontSize: 12,
               letterSpacing: '0.06em',
-              color: 'rgba(237,235,227,0.7)',
+              color: 'color-mix(in srgb, var(--nav-overlay-text) 70%, transparent)',
               marginTop: 10,
               textAlign: 'center',
             }}

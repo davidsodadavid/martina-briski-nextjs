@@ -42,7 +42,7 @@ export default async function EbookPage({
   return (
     <main className="w-full flex-1 bg-[var(--nav-overlay-text)] text-[var(--nav-dark-text)]">
       {/* ===================== HERO: full-bleed photo, fills navbar+screen ===================== */}
-      <section className="relative h-[80vh] w-full overflow-hidden bg-[#D8D5C7] md:h-[calc(100vh-72px)]">
+      <section className="relative h-[80vh] w-full overflow-hidden bg-[var(--placeholder)] md:h-[calc(100vh-72px)]">
         {ebook.thumbnail && (
           <Image
             src={ebook.thumbnail}
@@ -60,7 +60,7 @@ export default async function EbookPage({
           ← Sav besplatan sadržaj
         </Link>
         <div
-          className="absolute top-6 left-6 flex items-center gap-2 text-[#F7F5EF] md:top-8 md:left-10"
+          className="absolute top-6 left-6 flex items-center gap-2 text-[var(--light-soft)] md:top-8 md:left-10"
           style={{ textShadow: "0 2px 12px rgba(0,0,0,0.5)" }}
         >
           <span className="text-[16px] font-light">[</span>
@@ -83,7 +83,7 @@ export default async function EbookPage({
         </h1>
 
         {description && (
-          <p className="max-w-[65ch] text-[15px] leading-[1.75] whitespace-pre-wrap text-[#3B443F]">
+          <p className="max-w-[65ch] text-[15px] leading-[1.75] whitespace-pre-wrap text-[var(--text-body)]">
             {description}
           </p>
         )}

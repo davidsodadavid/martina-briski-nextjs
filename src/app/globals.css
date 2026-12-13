@@ -18,6 +18,21 @@
   --nav-overlay-text: #f1f1f1;
   --nav-dark-text: #2c3a2c;
   --accent-clay: #b4643e;
+
+  /* Secondary shades. Defaults are the original hard-coded colours; when
+     Martina changes Text / Light background in Admin → Colors they are
+     re-derived from those (see themeStyle in src/lib/siteTheme.ts). */
+  --text-body: #3b443f;
+  --text-strong: #2e332f;
+  --text-muted: #55605b;
+  --text-meta: #8a8371;
+  --text-meta-dark: #6b6458;
+  --light-soft: #f7f5ef;
+  --line: #d5d2c4;
+  --placeholder: #d8d5c7;
+  --chip: #e7e3d4;
+  --chip-hover: #dcd8c6;
+  --dot: #c3bca9;
 }
 
 @theme inline {
@@ -142,7 +157,7 @@ button:disabled {
 }
 
 .blog-article p {
-  color: #3b443f;
+  color: var(--text-body);
   line-height: 1.8;
 }
 

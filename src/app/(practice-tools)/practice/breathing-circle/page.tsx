@@ -2,6 +2,7 @@ import { getDictionary, getLocale } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { staticPageMetadata } from "@/lib/seo";
 import BreathingCircle from "@/components/BreathingCircle";
+import { getSiteTheme } from "@/lib/siteThemeServer";
 
 export function generateMetadata(): Promise<Metadata> {
   return staticPageMetadata("breathingCircle", "/practice/breathing-circle");
@@ -9,6 +10,7 @@ export function generateMetadata(): Promise<Metadata> {
 
 export default async function BreathingCirclePage() {
   const { title } = getDictionary(await getLocale()).seo.breathingCircle;
+  const theme = await getSiteTheme();
   return (
     <main className="relative w-full flex-1">
       <h1 className="sr-only">{title}</h1>
@@ -23,6 +25,9 @@ export default async function BreathingCirclePage() {
         holdSeconds={3}
         restSeconds={3}
         showIntro={false}
+        background={theme.green}
+        ink={theme.light}
+        accent={theme.accent}
       />
     </main>
   );

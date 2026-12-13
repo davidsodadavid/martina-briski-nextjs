@@ -98,16 +98,16 @@ export default async function BlogPostPage({
         <section className="max-w-[800px] pt-7">
           <div className="mb-[18px] flex flex-wrap items-center gap-3">
             <span
-              className="bg-[#E7E3D4] px-3 py-1.5 text-[11px] font-medium tracking-[0.16em] text-[var(--nav-dark-text)] uppercase"
+              className="bg-[var(--chip)] px-3 py-1.5 text-[11px] font-medium tracking-[0.16em] text-[var(--nav-dark-text)] uppercase"
               style={{ fontFamily: "var(--font-jost), sans-serif" }}
             >
               {post.category?.label ?? "Ostalo"}
             </span>
-            <span className="text-[13px] text-[#8A8371]">
+            <span className="text-[13px] text-[var(--text-meta)]">
               {post.createdAt.toLocaleDateString("hr-HR")}
             </span>
-            <span className="h-[3px] w-[3px] rounded-full bg-[#C3BCA9]" />
-            <span className="text-[13px] text-[#8A8371]">
+            <span className="h-[3px] w-[3px] rounded-full bg-[var(--dot)]" />
+            <span className="text-[13px] text-[var(--text-meta)]">
               {estimateReadTime(post.content)}
             </span>
           </div>
@@ -118,7 +118,7 @@ export default async function BlogPostPage({
             {post.title}
           </h1>
           <div className="flex items-center gap-3">
-            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[#D8D5C7]">
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[var(--placeholder)]">
               {about?.thumbnail && (
                 <Image
                   src={about.thumbnail}
@@ -136,14 +136,14 @@ export default async function BlogPostPage({
               >
                 Martina Briški
               </div>
-              <div className="text-[12.5px] text-[#8A8371]">
+              <div className="text-[12.5px] text-[var(--text-meta)]">
                 Instruktorica joge i disanja
               </div>
             </div>
           </div>
           {post.thumbnail && (
             <p
-              className="mt-5 text-[13px] italic text-[#8A8371]"
+              className="mt-5 text-[13px] italic text-[var(--text-meta)]"
               style={{ fontFamily: "var(--font-jost), sans-serif" }}
             >
               {photoCredit}
@@ -181,7 +181,7 @@ export default async function BlogPostPage({
           {related.length > 0 && (
             <aside className="flex flex-col gap-5">
               <div
-                className="text-[11px] font-medium tracking-[0.18em] text-[#6B6458] uppercase"
+                className="text-[11px] font-medium tracking-[0.18em] text-[var(--text-meta-dark)] uppercase"
                 style={{ fontFamily: "var(--font-jost), sans-serif" }}
               >
                 Još za pročitati
@@ -192,7 +192,7 @@ export default async function BlogPostPage({
                   href={`/blog/${rel.slug}`}
                   className="grid grid-cols-[76px_1fr] items-center gap-3.5"
                 >
-                  <div className="relative h-[76px] w-[76px] overflow-hidden bg-[#D8D5C7]">
+                  <div className="relative h-[76px] w-[76px] overflow-hidden bg-[var(--placeholder)]">
                     {rel.thumbnail && (
                       <Image
                         src={rel.thumbnail}
@@ -210,7 +210,7 @@ export default async function BlogPostPage({
                     >
                       {rel.title}
                     </div>
-                    <div className="mt-1 text-[11.5px] text-[#8A8371]">
+                    <div className="mt-1 text-[11.5px] text-[var(--text-meta)]">
                       {rel.createdAt.toLocaleDateString("hr-HR")}
                     </div>
                   </div>

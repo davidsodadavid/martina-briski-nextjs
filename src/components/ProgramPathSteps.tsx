@@ -20,14 +20,14 @@ export default function ProgramPathSteps({ steps }: { steps: ProgramStep[] }) {
   const dotStyle = (i: number) => ({
     fontFamily: "var(--font-marcellus), serif",
     borderRadius: "50%",
-    background: i <= active ? "var(--nav-highlight)" : "#E7E3D4",
+    background: i <= active ? "var(--nav-highlight)" : "var(--chip)",
     color: "var(--nav-dark-text)",
     opacity: i <= active ? 1 : 0.5,
     transform: i === active ? "scale(1.15)" : "scale(1)",
   });
 
   return (
-    <div className="border border-[#D5D2C4] bg-[var(--nav-overlay-text)] px-6 pt-12 pb-10 md:px-12 md:pt-14 md:pb-12">
+    <div className="border border-[var(--line)] bg-[var(--nav-overlay-text)] px-6 pt-12 pb-10 md:px-12 md:pt-14 md:pb-12">
       <h2
         className="mb-10 text-[clamp(24px,3vw,30px)] font-normal"
         style={{ fontFamily: "var(--font-marcellus), serif" }}
@@ -46,10 +46,9 @@ export default function ProgramPathSteps({ steps }: { steps: ProgramStep[] }) {
         >
           <path
             d="M20,14 L980,14"
-            stroke="#D5D2C4"
             strokeWidth={1.4}
             fill="none"
-            style={{ animation: "programLineFloat 4s ease-in-out infinite" }}
+            style={{ stroke: "var(--line)", animation: "programLineFloat 4s ease-in-out infinite" }}
           />
           <path
             d="M20,14 L980,14"
@@ -87,7 +86,7 @@ export default function ProgramPathSteps({ steps }: { steps: ProgramStep[] }) {
       {/* Mobile: vertical stack */}
       <div className="relative flex flex-col gap-7 md:hidden">
         <div
-          className="absolute top-4 bottom-4 left-4 w-[1.4px] -translate-x-1/2 bg-[#D5D2C4]"
+          className="absolute top-4 bottom-4 left-4 w-[1.4px] -translate-x-1/2 bg-[var(--line)]"
           style={{ animation: "programLineFloatVertical 4s ease-in-out infinite" }}
         />
         <div
@@ -136,7 +135,7 @@ export default function ProgramPathSteps({ steps }: { steps: ProgramStep[] }) {
             {activeDesc && (
               <div
                 key={`d${active}`}
-                className="max-w-[640px] animate-[programStepFade_.35s_ease_.05s_both] text-[14.5px] leading-[1.7] text-[#55605B]"
+                className="max-w-[640px] animate-[programStepFade_.35s_ease_.05s_both] text-[14.5px] leading-[1.7] text-[var(--text-muted)]"
               >
                 {activeDesc}
               </div>

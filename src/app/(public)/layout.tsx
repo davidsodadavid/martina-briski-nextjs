@@ -1,6 +1,7 @@
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { prisma } from "@/lib/prisma";
+import { getSiteThemeStyle } from "@/lib/siteThemeServer";
 import { getLocale, getDictionary } from "@/lib/i18n";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import HideOnRoutes from "@/components/HideOnRoutes";
@@ -16,7 +17,7 @@ export default async function PublicLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [programs, locale, contactSettings] = await Promise.all([
+  const [programs, locale, contactSettings, themeStyle] = await Promise.all([
     prisma.program.findMany({
       where: { published: true },
       orderBy: { createdAt: "desc" },
@@ -27,13 +28,15 @@ export default async function PublicLayout({
       where: { id: CONTACT_SETTINGS_ID },
       select: { email: true, mapAddress: true },
     }),
+    getSiteThemeStyle(),
   ]);
   const dict = getDictionary(locale);
 
   return (
     <div
       id="top"
-      className="flex min-h-screen w-full flex-1 flex-col bg-[#5F6D6A]"
+      className="flex min-h-screen w-full flex-1 flex-col bg-[var(--nav-bg)]"
+      style={themeStyle}
     >
       <JsonLd
         data={siteGraph({

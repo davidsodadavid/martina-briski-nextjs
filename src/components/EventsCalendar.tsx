@@ -304,7 +304,7 @@ export default function EventsCalendar({
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
                 color: "var(--nav-dark-text)",
-                border: "1px solid #D5D2C4",
+                border: "1px solid var(--line)",
                 padding: "10px 18px",
               }}
             >
@@ -323,7 +323,7 @@ export default function EventsCalendar({
                 gap: "clamp(14px,2.4vw,28px)",
                 alignItems: "center",
                 padding: "clamp(20px,2.6vw,28px)",
-                border: "1px solid #D5D2C4",
+                border: "1px solid var(--line)",
                 background: "var(--nav-overlay-text)",
               }}
             >
@@ -355,7 +355,7 @@ export default function EventsCalendar({
                       fontWeight: 500,
                       fontSize: 10,
                       letterSpacing: "0.06em",
-                      color: "#55605B",
+                      color: "var(--text-muted)",
                       marginTop: 4,
                       whiteSpace: "nowrap",
                     }}
@@ -383,7 +383,7 @@ export default function EventsCalendar({
                   style={{
                     fontSize: 14.5,
                     lineHeight: 1.6,
-                    color: "#55605B",
+                    color: "var(--text-muted)",
                     marginTop: 6,
                     maxWidth: "52ch",
                   }}
@@ -402,8 +402,8 @@ export default function EventsCalendar({
                     style={{
                       fontSize: 12,
                       letterSpacing: "0.06em",
-                      color: "#3B443F",
-                      background: "#E7E3D4",
+                      color: "var(--text-body)",
+                      background: "var(--chip)",
                       padding: "5px 12px",
                     }}
                   >
@@ -414,8 +414,8 @@ export default function EventsCalendar({
                       style={{
                         fontSize: 12,
                         letterSpacing: "0.06em",
-                        color: "#3B443F",
-                        background: "#E7E3D4",
+                        color: "var(--text-body)",
+                        background: "var(--chip)",
                         padding: "5px 12px",
                       }}
                     >
@@ -427,8 +427,8 @@ export default function EventsCalendar({
                       style={{
                         fontSize: 12,
                         letterSpacing: "0.06em",
-                        color: "#3B443F",
-                        background: "#E7E3D4",
+                        color: "var(--text-body)",
+                        background: "var(--chip)",
                         padding: "5px 12px",
                       }}
                     >
@@ -481,8 +481,8 @@ export default function EventsCalendar({
               style={{
                 padding: 40,
                 textAlign: "center",
-                border: "1px dashed #D5D2C4",
-                color: "#55605B",
+                border: "1px dashed var(--line)",
+                color: "var(--text-muted)",
                 fontSize: 15,
               }}
             >
@@ -502,7 +502,7 @@ export default function EventsCalendar({
                 textTransform: "uppercase",
                 color: "var(--nav-dark-text)",
                 background: "none",
-                border: "1px solid #D5D2C4",
+                border: "1px solid var(--line)",
                 padding: "13px 28px",
                 cursor: "pointer",
               }}
@@ -545,7 +545,7 @@ export default function EventsCalendar({
               style={{
                 width: 44,
                 height: 44,
-                border: "1px solid #D5D2C4",
+                border: "1px solid var(--line)",
                 background: "none",
                 color: "var(--nav-dark-text)",
                 fontSize: 17,
@@ -563,7 +563,7 @@ export default function EventsCalendar({
               style={{
                 width: 44,
                 height: 44,
-                border: "1px solid #D5D2C4",
+                border: "1px solid var(--line)",
                 background: "none",
                 color: "var(--nav-dark-text)",
                 fontSize: 17,
@@ -583,8 +583,8 @@ export default function EventsCalendar({
             display: "grid",
             gridTemplateColumns: "repeat(7, 1fr)",
             gap: 1,
-            background: "#D5D2C4",
-            border: "1px solid #D5D2C4",
+            background: "var(--line)",
+            border: "1px solid var(--line)",
             overflow: "hidden",
           }}
         >
@@ -592,14 +592,14 @@ export default function EventsCalendar({
             <div
               key={wd}
               style={{
-                background: "#E7E3D4",
+                background: "var(--chip)",
                 padding: "12px 0",
                 textAlign: "center",
                 fontWeight: 500,
                 fontSize: 11,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "#55605B",
+                color: "var(--text-muted)",
               }}
             >
               {wd}

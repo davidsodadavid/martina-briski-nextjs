@@ -14,7 +14,7 @@ import { useDict } from "@/components/LocaleProvider";
 const initialState: PdfDownloadState = {};
 
 const inputClassName =
-  "border border-[#D5D2C4] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[#2E332F] focus:border-[var(--nav-bg)] focus:outline-none";
+  "border border-[var(--line)] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[var(--text-strong)] focus:border-[var(--nav-bg)] focus:outline-none";
 const buttonClassName =
   "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--nav-highlight)] px-6 py-3.5 text-xs font-medium tracking-[0.18em] text-[var(--nav-dark-text)] uppercase hover:bg-[var(--nav-highlight-dark)] disabled:opacity-50";
 
@@ -70,7 +70,7 @@ export default function GatedPdfDownload({
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label={t.programPdf.close}
-            className="absolute top-3 right-4 text-2xl leading-none text-[#55605B] hover:text-[var(--nav-dark-text)]"
+            className="absolute top-3 right-4 text-2xl leading-none text-[var(--text-muted)] hover:text-[var(--nav-dark-text)]"
           >
             ×
           </button>
@@ -85,7 +85,7 @@ export default function GatedPdfDownload({
 
           {state.success && state.pdfUrl ? (
             <div className="mt-5 flex flex-col items-start gap-5">
-              <p className="text-sm leading-[1.6] text-[#55605B]">
+              <p className="text-sm leading-[1.6] text-[var(--text-muted)]">
                 {t.programPdf.ready}
               </p>
               <a
@@ -100,7 +100,7 @@ export default function GatedPdfDownload({
             </div>
           ) : (
             <form action={formAction} className="mt-5 flex flex-col gap-2.5">
-              <p className="mb-1.5 text-sm leading-[1.6] text-[#55605B]">
+              <p className="mb-1.5 text-sm leading-[1.6] text-[var(--text-muted)]">
                 {t.programPdf.intro}
               </p>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -129,7 +129,7 @@ export default function GatedPdfDownload({
                 placeholder={t.emailPlaceholder}
                 className={inputClassName}
               />
-              <NewsletterOptIn className="mt-1.5 text-[#55605B]" />
+              <NewsletterOptIn className="mt-1.5 text-[var(--text-muted)]" />
               <TurnstileWidget resetKey={state} />
               <button type="submit" disabled={pending} className={buttonClassName}>
                 {pending ? t.sending : t.programPdf.submit}

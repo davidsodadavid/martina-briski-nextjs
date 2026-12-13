@@ -71,7 +71,7 @@ export default async function HomePage({
                 className="object-cover"
               />
               <div
-                className="absolute top-6 left-6 flex items-center gap-2 text-[#F7F5EF] md:top-8 md:left-10"
+                className="absolute top-6 left-6 flex items-center gap-2 text-[var(--light-soft)] md:top-8 md:left-10"
                 style={{ textShadow: "0 2px 12px rgba(0,0,0,0.5)" }}
               >
                 <span className="text-[16px] font-light">[</span>
@@ -100,7 +100,7 @@ export default async function HomePage({
                 </p>
               )}
               <p
-                className="mt-4 text-[13px] italic text-[#8A8371]"
+                className="mt-4 text-[13px] italic text-[var(--text-meta)]"
                 style={{ fontFamily: "var(--font-jost), sans-serif" }}
               >
                 {photoCredit}
@@ -130,7 +130,7 @@ export default async function HomePage({
               </p>
             )}
             <p
-              className="mt-4 text-[13px] italic text-[#8A8371]"
+              className="mt-4 text-[13px] italic text-[var(--text-meta)]"
               style={{ fontFamily: "var(--font-jost), sans-serif" }}
             >
               {photoCredit}
@@ -147,7 +147,7 @@ export default async function HomePage({
               className={`px-3.5 py-1.5 text-sm font-medium ${
                 activeCategory === f.value
                   ? "bg-[var(--nav-highlight)] text-[var(--nav-dark-text)]"
-                  : "bg-[#E7E3D4] text-[#3B443F] hover:bg-[#DCD8C6]"
+                  : "bg-[var(--chip)] text-[var(--text-body)] hover:bg-[var(--chip-hover)]"
               }`}
             >
               {f.label}
@@ -167,7 +167,7 @@ export default async function HomePage({
                 href={`/blog/${featured.slug}`}
                 className="relative block aspect-4/5 overflow-hidden sm:aspect-21/9"
               >
-                <div className="absolute inset-0 bg-[#D8D5C7]">
+                <div className="absolute inset-0 bg-[var(--placeholder)]">
                   {featured.thumbnail && (
                     <Image
                       src={featured.thumbnail}
@@ -193,17 +193,17 @@ export default async function HomePage({
                     >
                       {featured.category?.label ?? "Ostalo"}
                     </span>
-                    <span className="text-xs text-[#F7F5EF]/70">
+                    <span className="text-xs text-[var(--light-soft)]/70">
                       {featured.createdAt.toLocaleDateString(dateLocale)}
                     </span>
                   </div>
                   <div
-                    className="max-w-[32ch] text-[clamp(24px,3vw,34px)] leading-[1.15] text-[#F7F5EF]"
+                    className="max-w-[32ch] text-[clamp(24px,3vw,34px)] leading-[1.15] text-[var(--light-soft)]"
                     style={{ fontFamily: "var(--font-marcellus), serif" }}
                   >
                     {featured.title}
                   </div>
-                  <div className="max-w-[56ch] text-[14.5px] leading-[1.6] text-[#F7F5EF]/82">
+                  <div className="max-w-[56ch] text-[14.5px] leading-[1.6] text-[var(--light-soft)]/82">
                     {truncate(stripHtml(featured.content), 160)}
                   </div>
                 </div>

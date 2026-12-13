@@ -95,7 +95,7 @@ export default async function ProductPage({
             >
               {product.discountPrice != null ? (
                 <>
-                  <span className="mr-3 text-lg text-[#8A8371] line-through">
+                  <span className="mr-3 text-lg text-[var(--text-meta)] line-through">
                     {product.price.toFixed(2)} €
                   </span>
                   {product.discountPrice.toFixed(2)} €
@@ -128,9 +128,9 @@ export default async function ProductPage({
                 <Link
                   key={prod.id}
                   href={`/shop/${prod.slug}`}
-                  className="flex flex-col overflow-hidden border border-[#D5D2C4] bg-[var(--nav-overlay-text)]"
+                  className="flex flex-col overflow-hidden border border-[var(--line)] bg-[var(--nav-overlay-text)]"
                 >
-                  <div className="relative aspect-4/5 w-full overflow-hidden bg-[#D8D5C7]">
+                  <div className="relative aspect-4/5 w-full overflow-hidden bg-[var(--placeholder)]">
                     {prod.thumbnail && (
                       <Image
                         src={prod.thumbnail}

@@ -13,6 +13,8 @@ export interface BreathTimerProps {
   duration?: number; // seconds
   /** Field color. Default dark green. */
   fillTo?: string;
+  /** Colour the rising lines pulse towards. Default lime accent. */
+  pulseColor?: string;
   /** 1 or 2 rising lines. */
   lines?: 1 | 2;
   /** Where "sljedeći korak" points once the timer finishes. */
@@ -28,6 +30,7 @@ const hexToRgb = (hex: string): [number, number, number] => {
 export default function BreathTimer({
   duration = 30,
   fillTo = '#243027',
+  pulseColor = '#D3F9B5',
   lines = 2,
   nextHref = '/calendar',
   label = 'plank',
@@ -46,7 +49,7 @@ export default function BreathTimer({
   const RESTING = 0.08;
   const fillRgb = hexToRgb(fillTo);
   const LINE_WHITE: [number, number, number] = [255, 255, 255];
-  const LINE_PULSE: [number, number, number] = [211, 249, 181]; // #D3F9B5
+  const LINE_PULSE = hexToRgb(pulseColor);
   const PULSE_PERIOD_MS = 3500;
 
   const onStart = () => {
@@ -176,7 +179,7 @@ export default function BreathTimer({
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [running, done, duration, lines, fillTo]);
+  }, [running, done, duration, lines, fillTo, pulseColor]);
 
   return (
     <div style={{ position: 'absolute', inset: 0, background: fillTo, overflow: 'hidden', fontFamily: "'Jost', system-ui, sans-serif" }}>
@@ -201,7 +204,7 @@ export default function BreathTimer({
           {' '}
           &middot; {label}
         </span>
-        <span style={{ fontWeight: 500, fontSize: 12, letterSpacing: '0.34em', textTransform: 'uppercase', color: '#D3F9B5' }}>
+        <span style={{ fontWeight: 500, fontSize: 12, letterSpacing: '0.34em', textTransform: 'uppercase', color: 'var(--nav-highlight)' }}>
           {' '}
           &middot; {duration} sekundi
         </span>
@@ -225,7 +228,7 @@ export default function BreathTimer({
           style={{
             fontFamily: "'Marcellus', serif",
             fontSize: 20,
-            color: '#F1F1F1',
+            color: 'var(--nav-overlay-text)',
             lineHeight: 1,
           }}
         >
@@ -243,8 +246,8 @@ export default function BreathTimer({
               fontSize: 12,
               letterSpacing: '0.24em',
               textTransform: 'uppercase',
-              color: '#2C3A2C',
-              background: '#D3F9B5',
+              color: 'var(--nav-dark-text)',
+              background: 'var(--nav-highlight)',
               border: 'none',
               padding: '15px 34px',
               borderRadius: 100,
@@ -264,9 +267,9 @@ export default function BreathTimer({
               fontSize: 12,
               letterSpacing: '0.24em',
               textTransform: 'uppercase',
-              color: '#F1F1F1',
+              color: 'var(--nav-overlay-text)',
               background: 'none',
-              border: '1px solid rgba(237,235,227,0.55)',
+              border: '1px solid color-mix(in srgb, var(--nav-overlay-text) 55%, transparent)',
               padding: done ? '15px 34px' : '0px',
               borderRadius: 100,
               cursor: 'pointer',

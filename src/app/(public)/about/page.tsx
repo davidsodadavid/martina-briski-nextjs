@@ -63,7 +63,7 @@ export default async function AboutPage() {
             />
             {intro.title && (
               <div
-                className="absolute top-6 left-6 flex items-center gap-2 text-[#F7F5EF] md:top-8 md:left-10"
+                className="absolute top-6 left-6 flex items-center gap-2 text-[var(--light-soft)] md:top-8 md:left-10"
                 style={{ textShadow: "0 2px 12px rgba(0,0,0,0.5)" }}
               >
                 <span className="text-[16px] font-light">[</span>
@@ -135,7 +135,7 @@ export default async function AboutPage() {
         <section className="px-6 pb-4 md:px-10">
         <div className="mx-auto grid max-w-[1267px] grid-cols-1 items-center gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-16">
           {intro.image && (
-            <div className="relative aspect-4/5 overflow-hidden bg-[#D8D5C7]">
+            <div className="relative aspect-4/5 overflow-hidden bg-[var(--placeholder)]">
               <Image src={intro.image} alt={altMap[intro.image] ?? ""} fill sizes="(min-width: 1347px) 540px, (min-width: 768px) 42vw, 100vw" className="object-cover" />
             </div>
           )}
@@ -248,7 +248,7 @@ export default async function AboutPage() {
               <Link
                 key={program.id}
                 href={`/programs/${program.slug}`}
-                className="relative flex min-h-[200px] flex-col justify-between overflow-hidden border border-[#D5D2C4] bg-[#D8D5C7] p-[26px] transition-colors hover:border-[var(--nav-bg)]"
+                className="relative flex min-h-[200px] flex-col justify-between overflow-hidden border border-[var(--line)] bg-[var(--placeholder)] p-[26px] transition-colors hover:border-[var(--nav-bg)]"
               >
                 {program.thumbnail && (
                   <Image
@@ -273,7 +273,7 @@ export default async function AboutPage() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className="relative z-10 text-[clamp(19px,2vw,22px)] leading-[1.2] text-[#F7F5EF]"
+                  className="relative z-10 text-[clamp(19px,2vw,22px)] leading-[1.2] text-[var(--light-soft)]"
                   style={{ fontFamily: "var(--font-marcellus), serif" }}
                 >
                   {program.name}

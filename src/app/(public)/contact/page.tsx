@@ -68,7 +68,7 @@ export default async function ContactPage({
             className="object-cover grayscale"
           />
           <div
-            className="absolute top-6 left-6 flex items-center gap-2 text-[#F7F5EF] md:top-8 md:left-10"
+            className="absolute top-6 left-6 flex items-center gap-2 text-[var(--light-soft)] md:top-8 md:left-10"
             style={{ textShadow: "0 2px 12px rgba(0,0,0,0.5)" }}
           >
             <span className="text-[16px] font-light">[</span>

@@ -58,7 +58,7 @@ export default async function EventPage({
           >
             {event.title}
           </h1>
-          <p className="text-[13px] text-[#8A8371]">
+          <p className="text-[13px] text-[var(--text-meta)]">
             {formatEventTiming(event.date, event.endTime)}
             {event.location ? ` · ${event.location}` : ""}
           </p>
@@ -89,7 +89,7 @@ export default async function EventPage({
           dangerouslySetInnerHTML={{ __html: canonicalizeLinks(event.description) }}
         />
 
-        <div className="mt-14 border border-[#D5D2C4] bg-[var(--nav-overlay-text)] p-7 md:p-8">
+        <div className="mt-14 border border-[var(--line)] bg-[var(--nav-overlay-text)] p-7 md:p-8">
           <h2
             className="mb-5 text-xl"
             style={{ fontFamily: "var(--font-marcellus), serif" }}

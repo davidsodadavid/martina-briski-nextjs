@@ -10,8 +10,8 @@ import { useDict } from "@/components/LocaleProvider";
 const initialState: OrderFormState = {};
 
 const inputClassName =
-  "border border-[#D5D2C4] bg-[var(--nav-overlay-text)] px-3 py-2 text-sm text-[#2E332F] focus:border-[var(--nav-bg)] focus:outline-none";
-const labelClassName = "mb-1 block text-sm font-medium text-[#3B443F]";
+  "border border-[var(--line)] bg-[var(--nav-overlay-text)] px-3 py-2 text-sm text-[var(--text-strong)] focus:border-[var(--nav-bg)] focus:outline-none";
+const labelClassName = "mb-1 block text-sm font-medium text-[var(--text-body)]";
 
 export default function OrderForm({
   productId,
@@ -31,12 +31,12 @@ export default function OrderForm({
     return (
       <div className="flex flex-col gap-2 border border-[var(--nav-highlight)] bg-[var(--nav-highlight)]/25 p-6">
         <div
-          className="text-lg text-[#2C3A2C]"
+          className="text-lg text-[var(--nav-dark-text)]"
           style={{ fontFamily: "var(--font-marcellus), serif" }}
         >
           {t.order.successTitle}
         </div>
-        <div className="text-sm leading-[1.6] text-[#2C3A2C]">
+        <div className="text-sm leading-[1.6] text-[var(--nav-dark-text)]">
           {t.order.successText}
         </div>
       </div>
@@ -141,7 +141,7 @@ export default function OrderForm({
         />
       </div>
 
-      <label className="flex items-start gap-2.5 text-sm text-[#3B443F]">
+      <label className="flex items-start gap-2.5 text-sm text-[var(--text-body)]">
         <input
           required
           type="checkbox"
@@ -151,7 +151,7 @@ export default function OrderForm({
         <span>{t.order.consent}</span>
       </label>
 
-      <NewsletterOptIn className="text-[#3B443F]" />
+      <NewsletterOptIn className="text-[var(--text-body)]" />
 
       <TurnstileWidget resetKey={state} />
 

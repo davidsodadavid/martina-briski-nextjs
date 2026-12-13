@@ -43,7 +43,7 @@ export default async function FreeContentPage() {
               className="object-cover"
             />
             <div
-              className="absolute top-6 left-6 flex items-center gap-2 text-[#F7F5EF] md:top-8 md:left-10"
+              className="absolute top-6 left-6 flex items-center gap-2 text-[var(--light-soft)] md:top-8 md:left-10"
               style={{ textShadow: "0 2px 12px rgba(0,0,0,0.5)" }}
             >
               <span className="text-[16px] font-light">[</span>
@@ -119,7 +119,7 @@ export default async function FreeContentPage() {
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 ) : (
-                  <div className="absolute inset-0 bg-[#D8D5C7]" />
+                  <div className="absolute inset-0 bg-[var(--placeholder)]" />
                 )}
                 <div
                   className="absolute inset-0"
@@ -131,13 +131,13 @@ export default async function FreeContentPage() {
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3.5 p-[18px] md:p-6">
                   <div>
                     <div
-                      className="text-[clamp(19px,2vw,22px)] leading-[1.25] text-[#F7F5EF]"
+                      className="text-[clamp(19px,2vw,22px)] leading-[1.25] text-[var(--light-soft)]"
                       style={{ fontFamily: "var(--font-marcellus), serif" }}
                     >
                       {ebook.title}
                     </div>
                     {ebook.description && (
-                      <div className="mt-2 max-w-[30ch] text-[13px] leading-relaxed text-[#F7F5EF]/80">
+                      <div className="mt-2 max-w-[30ch] text-[13px] leading-relaxed text-[var(--light-soft)]/80">
                         {ebook.description}
                       </div>
                     )}

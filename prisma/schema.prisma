@@ -311,3 +311,14 @@ model PageSeo {
   ogImage       String?
   updatedAt     DateTime @updatedAt
 }
+
+// Admin-editable site colours (Admin → Colors). Single row, id "default".
+// Empty fields fall back to the defaults in src/lib/siteTheme.ts.
+model SiteTheme {
+  id        String   @id @default("default")
+  light     String?
+  text      String?
+  green     String?
+  accent    String?
+  updatedAt DateTime @updatedAt
+}

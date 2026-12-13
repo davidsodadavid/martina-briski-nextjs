@@ -43,14 +43,14 @@ export default function EbookDownloadForm({ ebookId }: { ebookId: string }) {
           name="firstName"
           type="text"
           placeholder={t.ebook.firstName}
-          className="border border-[#D5D2C4] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[#2E332F] focus:border-[var(--nav-bg)] focus:outline-none"
+          className="border border-[var(--line)] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[var(--text-strong)] focus:border-[var(--nav-bg)] focus:outline-none"
         />
         <input
           required
           name="lastName"
           type="text"
           placeholder={t.ebook.lastName}
-          className="border border-[#D5D2C4] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[#2E332F] focus:border-[var(--nav-bg)] focus:outline-none"
+          className="border border-[var(--line)] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[var(--text-strong)] focus:border-[var(--nav-bg)] focus:outline-none"
         />
       </div>
       <input
@@ -58,9 +58,9 @@ export default function EbookDownloadForm({ ebookId }: { ebookId: string }) {
         name="email"
         type="email"
         placeholder={t.emailPlaceholder}
-        className="border border-[#D5D2C4] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[#2E332F] focus:border-[var(--nav-bg)] focus:outline-none"
+        className="border border-[var(--line)] bg-[var(--nav-overlay-text)] px-[18px] py-3.5 text-[14.5px] text-[var(--text-strong)] focus:border-[var(--nav-bg)] focus:outline-none"
       />
-      <NewsletterOptIn className="mt-1.5 text-[#55605B]" />
+      <NewsletterOptIn className="mt-1.5 text-[var(--text-muted)]" />
       <TurnstileWidget resetKey={state} />
       <button
         type="submit"

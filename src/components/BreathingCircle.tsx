@@ -51,6 +51,8 @@ export interface BreathingCircleProps {
   background?: string;
   /** Circle / text color. Default cream. */
   ink?: string;
+  /** Circle colour during the hold pause. Default lime accent. */
+  accent?: string;
   /** Top-left label, e.g. "disanje". */
   label?: string;
   /** Whether to show the top label ("disanje · Xs udah / Xs izdah"). Default true. */
@@ -84,6 +86,7 @@ export default function BreathingCircle({
   exhaleSeconds = 6,
   background = "#5F6D6A",
   ink = "#F1F1F1",
+  accent = "#D3F9B5",
   label = "disanje",
   showLabel = true,
   labelRevealDelayMs = 0,
@@ -124,7 +127,7 @@ export default function BreathingCircle({
     const NUM_POINTS = 128;
     const TEXT_FADE_MS = 1400;
     const COLOR_FADE_MS = 400;
-    const PAUSE_COLOR = "#D3F9B5";
+    const PAUSE_COLOR = accent;
     const inhaleMs = inhaleSeconds * 1000;
     const holdMs = holdSeconds * 1000;
     const exhaleMs = exhaleSeconds * 1000;
@@ -319,6 +322,7 @@ export default function BreathingCircle({
     holdSeconds,
     restSeconds,
     ink,
+    accent,
     phaseFontSize,
     showIntro,
   ]);
@@ -381,7 +385,7 @@ export default function BreathingCircle({
               fontSize: 12,
               letterSpacing: "0.34em",
               textTransform: "uppercase",
-              color: "#D3F9B5",
+              color: "var(--nav-highlight)",
             }}
           >
             {" "}

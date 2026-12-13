@@ -39,9 +39,9 @@ export default function PostGrid({
           <Link
             key={post.id}
             href={`/blog/${post.slug}`}
-            className="flex flex-col overflow-hidden border border-[#D5D2C4] bg-[var(--nav-overlay-text)]"
+            className="flex flex-col overflow-hidden border border-[var(--line)] bg-[var(--nav-overlay-text)]"
           >
-            <div className="relative aspect-4/3 w-full overflow-hidden bg-[#D8D5C7]">
+            <div className="relative aspect-4/3 w-full overflow-hidden bg-[var(--placeholder)]">
               {post.thumbnail && (
                 <Image
                   src={post.thumbnail}
@@ -60,8 +60,8 @@ export default function PostGrid({
                 >
                   {post.category?.label ?? "Ostalo"}
                 </span>
-                <span className="h-[3px] w-[3px] rounded-full bg-[#C3BCA9]" />
-                <span className="text-xs text-[#8A8371]">
+                <span className="h-[3px] w-[3px] rounded-full bg-[var(--dot)]" />
+                <span className="text-xs text-[var(--text-meta)]">
                   {post.createdAt.toLocaleDateString(dateLocale)}
                 </span>
               </div>
@@ -71,7 +71,7 @@ export default function PostGrid({
               >
                 {post.title}
               </div>
-              <div className="text-[13.5px] leading-[1.55] text-[#55605B]">
+              <div className="text-[13.5px] leading-[1.55] text-[var(--text-muted)]">
                 {truncate(stripHtml(post.content), 110)}
               </div>
               <span
