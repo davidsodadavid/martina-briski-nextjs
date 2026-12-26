@@ -19,7 +19,18 @@ export async function createSessionToken() {
     .sign(getSecretKey());
 }
 
+/** Local development only: with ADMIN_NO_LOGIN=1 in .env, `next dev` treats
+ * every request as logged in. Ignored in production builds (NODE_ENV is
+ * "production" there), whatever the env says. */
+function loginDisabledLocally() {
+  return (
+    process.env.NODE_ENV === "development" &&
+    process.env.ADMIN_NO_LOGIN === "1"
+  );
+}
+
 export async function verifySessionToken(token: string | undefined) {
+  if (loginDisabledLocally()) return true;
   if (!token) return false;
   try {
     const { payload } = await jwtVerify(token, getSecretKey());
