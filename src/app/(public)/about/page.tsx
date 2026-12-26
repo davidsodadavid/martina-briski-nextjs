@@ -7,7 +7,6 @@ import { prisma } from "@/lib/prisma";
 import { ABOUT_ID, parseSteps } from "@/lib/about";
 import AboutTestimonialsCarousel from "@/components/AboutTestimonialsCarousel";
 import { getAltMap } from "@/lib/mediaAlt";
-import GatedPdfDownload from "@/components/GatedPdfDownload";
 
 export async function generateMetadata(): Promise<Metadata> {
   const about = await prisma.about.findUnique({ where: { id: ABOUT_ID } });
@@ -155,13 +154,15 @@ export default async function AboutPage() {
               </p>
             )}
             {about.pdfUrl && (
-              <GatedPdfDownload
-                source={{ kind: "about" }}
-                label="Pročitaj više"
-                title="Pročitaj cijelu priču"
-                className="mt-5 inline-block cursor-pointer text-sm font-medium tracking-[0.06em] text-[var(--nav-bg)] underline underline-offset-4 hover:opacity-70"
+              <a
+                href={about.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-block text-sm font-medium tracking-[0.06em] text-[var(--nav-bg)] underline underline-offset-4 hover:opacity-70"
                 style={{ fontFamily: "var(--font-jost), sans-serif" }}
-              />
+              >
+                Moj pristup i stručni put
+              </a>
             )}
           </div>
         </div>
@@ -293,21 +294,24 @@ export default async function AboutPage() {
               className="mb-4 text-xs tracking-[0.28em] uppercase opacity-70"
               style={{ fontFamily: "var(--font-jost), sans-serif" }}
             >
-              Želiš znati više?
+              Želiš upoznati moj put podučavanja?
             </div>
             <h2
               className="mb-8 text-[clamp(24px,3vw,34px)] leading-[1.2] font-normal"
               style={{ fontFamily: "var(--font-marcellus), serif" }}
             >
-              Pročitaj cijelu priču i saznaj što stoji iza prakse.
+              Ovdje možeš vidjeti edukacije, učitelje i iskustva koji su
+              oblikovali moj pristup praksi i podučavanju.
             </h2>
-            <GatedPdfDownload
-              source={{ kind: "about" }}
-              label="Pročitaj više"
-              title="Pročitaj cijelu priču"
-              className="inline-block cursor-pointer rounded-lg bg-[var(--nav-highlight)] px-[26px] py-3.5 text-xs font-medium tracking-[0.24em] text-[var(--nav-dark-text)] uppercase transition-colors duration-[250ms] hover:bg-[var(--nav-highlight-dark)]"
+            <a
+              href={about.pdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-lg bg-[var(--nav-highlight)] px-[26px] py-3.5 text-xs font-medium tracking-[0.24em] text-[var(--nav-dark-text)] uppercase transition-colors duration-[250ms] hover:bg-[var(--nav-highlight-dark)]"
               style={{ fontFamily: "var(--font-jost), sans-serif" }}
-            />
+            >
+              Upoznaj moj stručni put
+            </a>
           </div>
         </section>
       )}

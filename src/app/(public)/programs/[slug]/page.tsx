@@ -8,7 +8,6 @@ import { parseSteps } from "@/lib/program";
 import ProgramPathSteps from "@/components/ProgramPathSteps";
 import ProgramGallerySlider from "@/components/ProgramGallerySlider";
 import { getAltMap } from "@/lib/mediaAlt";
-import GatedPdfDownload from "@/components/GatedPdfDownload";
 
 export async function generateMetadata({
   params,
@@ -127,35 +126,18 @@ export default async function ProgramPage({
           </section>
         )}
 
-        {/* ===================== PDF DOWNLOAD ===================== */}
-        {program.pdfUrl && (
-          <section className="px-6 pt-14 md:px-10 md:pt-20">
-            <div className="flex flex-wrap items-center justify-between gap-5 border border-[var(--line)] bg-[var(--nav-overlay-text)] p-6 md:p-8">
-              <div>
-                <div
-                  className="text-[clamp(19px,2vw,22px)]"
-                  style={{ fontFamily: "var(--font-marcellus), serif" }}
-                >
-                  Vodič kroz program
-                </div>
-                <div className="mt-1.5 max-w-[52ch] text-sm leading-[1.6] text-[var(--text-muted)]">
-                  Pregled struktura sati, što ponijeti i kako se pripremiti za
-                  prvi dolazak.
-                </div>
-              </div>
-              <GatedPdfDownload source={{ kind: "program", id: program.id }} />
-            </div>
-          </section>
-        )}
-
         {/* ===================== CTA ===================== */}
         <section className="px-6 pt-14 pb-[clamp(70px,8vw,110px)] text-center md:px-10 md:pt-20">
           <h2
-            className="mx-auto mb-[22px] max-w-[24ch] text-[clamp(24px,3vw,34px)] font-normal"
+            className="mx-auto mb-4 max-w-[24ch] text-[clamp(24px,3vw,34px)] font-normal"
             style={{ fontFamily: "var(--font-marcellus), serif" }}
           >
-            Zainteresirani ste za ovaj program?
+            Zanima te ovaj program?
           </h2>
+          <p className="mx-auto mb-8 max-w-[52ch] text-[15px] leading-[1.7] text-[var(--text-muted)]">
+            Javi mi se ako imaš pitanje, želiš se prijaviti ili saznati više
+            detalja o održavanju programa.
+          </p>
           <Link
             href={`/contact?program=${encodeURIComponent(program.slug)}`}
             className="inline-flex items-center gap-2 rounded-lg bg-[var(--nav-highlight)] px-[30px] py-[15px] text-xs font-medium tracking-[0.2em] text-[var(--nav-dark-text)] uppercase hover:bg-[var(--nav-highlight-dark)]"
