@@ -26,7 +26,7 @@ export default function HomePracticeCta() {
         pointerEvents: visible ? "auto" : "none",
       }}
     >
-      <div className="flex w-full flex-col gap-3 md:flex-row md:justify-between">
+      <div className="flex w-full gap-3 md:justify-between">
         {[
           { href: "/practice", label: dict.homepage.goToPractice },
           { href: "/events", label: dict.homepage.viewEvents },
@@ -38,7 +38,7 @@ export default function HomePracticeCta() {
               e.preventDefault();
               navigate(href);
             }}
-            className="block w-full rounded-lg bg-[var(--nav-highlight)] px-[26px] py-3.5 text-center text-xs font-medium tracking-[0.24em] text-[var(--nav-dark-text)] uppercase transition-colors duration-[250ms] hover:bg-[var(--nav-highlight-dark)] md:w-auto"
+            className="flex flex-1 items-center justify-center rounded-lg bg-[var(--nav-highlight)] px-2 py-3 text-center text-[10px] leading-tight font-medium tracking-[0.12em] text-[var(--nav-dark-text)] uppercase transition-colors duration-[250ms] hover:bg-[var(--nav-highlight-dark)] md:flex-none md:px-[26px] md:py-3.5 md:text-xs md:tracking-[0.24em]"
             style={{ fontFamily: "var(--font-jost), sans-serif" }}
           >
             {label}

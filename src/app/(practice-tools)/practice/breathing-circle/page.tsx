@@ -1,4 +1,4 @@
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDefaultDictionary, getLocale } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { staticPageMetadata } from "@/lib/seo";
 import BreathingCircle from "@/components/BreathingCircle";
@@ -9,7 +9,7 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BreathingCirclePage() {
-  const { title } = getDictionary(await getLocale()).seo.breathingCircle;
+  const { title } = getDefaultDictionary(await getLocale()).seo.breathingCircle;
   const theme = await getSiteTheme();
   return (
     <main className="relative w-full flex-1">

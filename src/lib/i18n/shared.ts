@@ -12,7 +12,10 @@ export function isLocale(value: string | undefined | null): value is Locale {
   return value === "hr" || value === "en";
 }
 
-export function getDictionary(locale: Locale): Dictionary {
+/** The built-in texts from the dictionary files, without the admin's
+ * overrides (Admin → Site texts). Server code that renders the site should
+ * use the async `getDictionary` from "@/lib/i18n" instead. */
+export function getDefaultDictionary(locale: Locale): Dictionary {
   return dictionaries[locale];
 }
 

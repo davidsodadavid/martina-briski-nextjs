@@ -1,5 +1,7 @@
 "use server";
 
+import { optionalText } from "@/lib/localized";
+import { readStepTexts } from "@/lib/stepTexts";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
@@ -8,11 +10,9 @@ import { PRACTICE_ID, PRACTICE_ITEM_COUNT, type PracticeItem } from "@/lib/pract
 export type PracticeFormState = { error?: string; success?: boolean };
 
 function readItems(formData: FormData): PracticeItem[] {
-  return Array.from({ length: PRACTICE_ITEM_COUNT }, (_, i) => ({
-    title: String(formData.get(`item-${i}-title`) || "").trim(),
-    subtitle: String(formData.get(`item-${i}-subtitle`) || "").trim(),
-    description: String(formData.get(`item-${i}-description`) || "").trim(),
-  }));
+  return Array.from({ length: PRACTICE_ITEM_COUNT }, (_, i) =>
+    readStepTexts(formData, `item-${i}`)
+  );
 }
 
 export async function savePractice(
@@ -33,8 +33,8 @@ export async function savePractice(
 
   await prisma.practice.upsert({
     where: { id: PRACTICE_ID },
-    create: { id: PRACTICE_ID, name, items },
-    update: { name, items },
+    create: { id: PRACTICE_ID, name, nameEn: optionalText(formData, "nameEn"), items },
+    update: { name, nameEn: optionalText(formData, "nameEn"), items },
   });
 
   revalidatePath("/admin/practice");

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { stripHtml, truncate } from "@/lib/text";
-import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
+import { getDefaultDictionary, getLocale, type Dictionary } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
 
 export const SITE_URL = (
@@ -74,7 +74,7 @@ export async function staticPageMetadata(
   { image, absoluteTitle = false }: { image?: string | null; absoluteTitle?: boolean } = {}
 ): Promise<Metadata> {
   const locale = await getLocale();
-  const defaults = getDictionary(locale).seo[key];
+  const defaults = getDefaultDictionary(locale).seo[key];
   const override = await prisma.pageSeo
     .findUnique({ where: { key } })
     .catch(() => null);

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { canonicalizeLinks } from "@/lib/links";
+import { useDict } from "@/components/LocaleProvider";
 
 type PracticeItem = {
   title: string;
@@ -10,27 +11,18 @@ type PracticeItem = {
   description: string;
 };
 
-const TOOLS = [
-  {
-    label: "Ritam disanja za smireni um",
-    href: "/practice/breathing-circle",
-  },
-  {
-    label: "Plank",
-    href: "/practice/breath-timer",
-  },
-];
-
-const DEFAULT_TITLE =
-  "Pronađi svoj ritam i osjeti kako dah oblikuje tvoju snagu i prisutnost.";
-const DEFAULT_TEXT =
-  "Dvije vježbe disanja stoje pred tobom. Prva vježba te vodi kroz ritam udaha i izdaha uz animaciju koja ti pomaže da se sinkroniziraš. Druga vježba plank s brojanjem udaha gradi tvoju snagu i fokus. Odaberi svoju vježbu i započni.";
 
 export default function PracticeSection({
   items,
 }: {
   items: PracticeItem[];
 }) {
+  const dict = useDict();
+  const t = dict.pages.practice;
+  const TOOLS = [
+    { label: dict.nav.practiceItems.breathingCircle, href: "/practice/breathing-circle" },
+    { label: dict.nav.practiceItems.breathTimer, href: "/practice/breath-timer" },
+  ];
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const active = activeIndex !== null ? items[activeIndex] : null;
 
@@ -70,7 +62,7 @@ export default function PracticeSection({
                 onClick={() => setActiveIndex(null)}
                 className="mt-5 text-xs font-medium tracking-[0.14em] text-[var(--nav-overlay-text)]/70 uppercase hover:text-[var(--nav-highlight)]"
               >
-                ← Natrag na uvod
+                {t.backToIntro}
               </button>
             </>
           ) : (
@@ -79,10 +71,10 @@ export default function PracticeSection({
                 className="text-[clamp(22px,2.8vw,34px)] leading-[1.3] font-bold italic"
                 style={{ fontFamily: "var(--font-marcellus), serif" }}
               >
-                {DEFAULT_TITLE}
+                {t.title}
               </h1>
               <p className="mx-auto mt-4 max-w-[70ch] text-[14px] leading-[1.7] text-[var(--nav-overlay-text)]/85">
-                {DEFAULT_TEXT}
+                {t.text}
               </p>
             </>
           )}
@@ -109,7 +101,7 @@ export default function PracticeSection({
                     setActiveIndex(i);
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
-                  aria-label={`Info o vježbi: ${tool.label}`}
+                  aria-label={`${t.infoAbout} ${tool.label}`}
                   className="absolute top-4 right-4 z-20 flex h-7 w-7 items-center justify-center rounded-full border border-[var(--nav-overlay-text)]/40 text-xs text-[var(--nav-overlay-text)] hover:border-[var(--nav-highlight)] hover:text-[var(--nav-highlight)]"
                   style={{ fontFamily: "var(--font-marcellus), serif" }}
                 >

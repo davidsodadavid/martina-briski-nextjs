@@ -1,5 +1,6 @@
 "use server";
 
+import { readEnglishFields } from "@/lib/localized";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
@@ -19,11 +20,13 @@ export async function saveShopSettings(
   await prisma.shopSettings.upsert({
     where: { id: SHOP_SETTINGS_ID },
     create: {
+      ...readEnglishFields(formData, ["title", "description"]),
       id: SHOP_SETTINGS_ID,
       title: title || null,
       description: description || null,
     },
     update: {
+      ...readEnglishFields(formData, ["title", "description"]),
       title: title || null,
       description: description || null,
     },

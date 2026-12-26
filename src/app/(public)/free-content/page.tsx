@@ -1,3 +1,5 @@
+import { getDictionary, getLocale } from "@/lib/i18n";
+import { localize } from "@/lib/localized";
 import type { Metadata } from "next";
 import { staticPageMetadata } from "@/lib/seo";
 import Link from "next/link";
@@ -11,7 +13,9 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function FreeContentPage() {
-  const [ebooks, settings] = await Promise.all([
+  const locale = await getLocale();
+  const t = (await getDictionary(locale)).pages.freeContent;
+  const [rawEbooks, rawSettings] = await Promise.all([
     prisma.ebook.findMany({
       where: { published: true },
       orderBy: { createdAt: "desc" },
@@ -20,9 +24,12 @@ export default async function FreeContentPage() {
       where: { id: FREE_CONTENT_SETTINGS_ID },
     }),
   ]);
+  const ebooks = rawEbooks.map((e) => localize(e, locale, ["title", "description"]));
+  const settings =
+    rawSettings && localize(rawSettings, locale, ["label", "description"]);
   const coverImage = settings?.coverImage ?? null;
   const description = settings?.description ?? null;
-  const label = settings?.label || "Besplatan sadržaj";
+  const label = settings?.label || t.label;
   const altMap = await getAltMap([
     coverImage,
     ...ebooks.map((e) => e.thumbnail),
@@ -62,14 +69,14 @@ export default async function FreeContentPage() {
                 className="max-w-[20ch] text-[clamp(32px,4.6vw,60px)] leading-[1.1] font-normal"
                 style={{ fontFamily: "var(--font-marcellus), serif" }}
               >
-                Vodiči i materijali za tvoju praksu
+                {t.title}
               </h1>
               <p
                 className="mt-4 max-w-[62ch] text-base leading-relaxed whitespace-pre-wrap text-[var(--nav-dark-text)]/70"
                 style={{ fontFamily: "var(--font-jost), sans-serif" }}
               >
                 {description ||
-                  "Preuzmi besplatne PDF vodiče — za disanje, praksu kod kuće i početak s jogom."}
+                  t.defaultText}
               </p>
             </section>
           </div>
@@ -87,11 +94,11 @@ export default async function FreeContentPage() {
               className="max-w-[20ch] text-[clamp(32px,4.6vw,60px)] leading-[1.1] font-normal"
               style={{ fontFamily: "var(--font-marcellus), serif" }}
             >
-              Vodiči i materijali za tvoju praksu
+              {t.title}
             </h1>
             <p className="mt-4 max-w-[56ch] text-base leading-relaxed whitespace-pre-wrap text-[var(--nav-dark-text)]/70">
               {description ||
-                "Preuzmi besplatne PDF vodiče — za disanje, praksu kod kuće i početak s jogom."}
+                t.defaultText}
             </p>
           </section>
         </div>
@@ -100,7 +107,7 @@ export default async function FreeContentPage() {
       <div className="mx-auto max-w-[1267px]">
         {ebooks.length === 0 ? (
           <div className="py-16 text-center text-[var(--nav-dark-text)]/70">
-            Trenutno nema dostupnog sadržaja.
+            {t.empty}
           </div>
         ) : (
           <section className="grid grid-cols-1 gap-[18px] py-16 sm:grid-cols-2 md:py-24">
@@ -146,7 +153,7 @@ export default async function FreeContentPage() {
                     className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[var(--nav-highlight)] px-[18px] py-3 text-[11.5px] font-medium tracking-[0.14em] text-[var(--nav-dark-text)] uppercase"
                     style={{ fontFamily: "var(--font-jost), sans-serif" }}
                   >
-                    Saznaj više →
+                    {t.more} →
                   </span>
                 </div>
               </Link>

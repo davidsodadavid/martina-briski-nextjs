@@ -1,3 +1,5 @@
+import { getDictionary, getLocale } from "@/lib/i18n";
+import { localize } from "@/lib/localized";
 import type { Metadata } from "next";
 import { pageMetadata, toDescription } from "@/lib/seo";
 import Link from "next/link";
@@ -13,8 +15,14 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const ebook = await prisma.ebook.findUnique({ where: { slug } });
-  if (!ebook || !ebook.published) return {};
+  const raw = await prisma.ebook.findUnique({ where: { slug } });
+  if (!raw || !raw.published) return {};
+  const ebook = localize(raw, await getLocale(), [
+    "title",
+    "description",
+    "longDescription",
+    "metaDescription",
+  ]);
   return pageMetadata({
     title: ebook.title,
     description:
@@ -30,14 +38,22 @@ export default async function EbookPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const ebook = await prisma.ebook.findUnique({ where: { slug } });
+  const raw = await prisma.ebook.findUnique({ where: { slug } });
 
-  if (!ebook || !ebook.published) {
+  if (!raw || !raw.published) {
     notFound();
   }
 
-  const description = ebook.longDescription || ebook.description;
+  const locale = await getLocale();
+  const ebook = localize(raw, locale, ["title"]);
+  // On the English site prefer any English text (long, then short) before
+  // falling back to the Croatian long/short description.
+  const description =
+    (locale === "en" && (raw.longDescriptionEn || raw.descriptionEn)) ||
+    raw.longDescription ||
+    raw.description;
   const altMap = await getAltMap([ebook.thumbnail]);
+  const t = (await getDictionary(await getLocale())).pages.freeContent;
 
   return (
     <main className="w-full flex-1 bg-[var(--nav-overlay-text)] text-[var(--nav-dark-text)]">
@@ -57,7 +73,7 @@ export default async function EbookPage({
           href="/free-content"
           className="absolute top-6 right-6 text-sm text-white/80 hover:text-white md:top-8 md:right-10"
         >
-          ← Sav besplatan sadržaj
+          ← {t.back}
         </Link>
         <div
           className="absolute top-6 left-6 flex items-center gap-2 text-[var(--light-soft)] md:top-8 md:left-10"
@@ -68,7 +84,7 @@ export default async function EbookPage({
             className="text-[13px] font-black tracking-[0.25em] uppercase"
             style={{ fontFamily: "var(--font-jost), sans-serif" }}
           >
-            Besplatan sadržaj
+            {t.label}
           </span>
           <span className="text-[16px] font-light">]</span>
         </div>

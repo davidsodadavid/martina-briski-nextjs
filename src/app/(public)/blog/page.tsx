@@ -3,6 +3,7 @@ import { staticPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
+import { localize } from "@/lib/localized";
 import { stripHtml, truncate } from "@/lib/text";
 import SubscribeForm from "@/components/SubscribeForm";
 import PostGrid from "@/components/PostGrid";
@@ -21,25 +22,34 @@ export default async function HomePage({
 }) {
   const { category } = await searchParams;
 
-  const [categories, locale, blogSettings] = await Promise.all([
+  const [rawCategories, locale, rawBlogSettings] = await Promise.all([
     prisma.category.findMany({ orderBy: [{ createdAt: "asc" }, { id: "asc" }] }),
     getLocale(),
     prisma.blogSettings.findUnique({ where: { id: BLOG_SETTINGS_ID } }),
   ]);
+  const categories = rawCategories.map((c) => localize(c, locale, ["label"]));
+  const blogSettings =
+    rawBlogSettings &&
+    localize(rawBlogSettings, locale, ["label", "description", "photoCredit"]);
   const activeCategory =
     category && categories.some((c) => c.id === category) ? category : "ALL";
 
-  const posts = await prisma.post.findMany({
-    where: {
-      published: true,
-      ...(activeCategory === "ALL" ? {} : { categoryId: activeCategory }),
-    },
-    orderBy: { createdAt: "desc" },
-    include: { category: true },
-  });
+  const posts = (
+    await prisma.post.findMany({
+      where: {
+        published: true,
+        ...(activeCategory === "ALL" ? {} : { categoryId: activeCategory }),
+      },
+      orderBy: { createdAt: "desc" },
+      include: { category: true },
+    })
+  ).map((p) => ({
+    ...localize(p, locale, ["title", "content"]),
+    category: p.category && localize(p.category, locale, ["label"]),
+  }));
   const coverImage = blogSettings?.coverImage ?? null;
   const description = blogSettings?.description ?? null;
-  const dict = getDictionary(locale);
+  const dict = await getDictionary(locale);
   const photoCredit = blogSettings?.photoCredit || dict.home.photoCredit;
   const label = blogSettings?.label || dict.home.label;
   const dateLocale = locale === "en" ? "en-GB" : "hr-HR";

@@ -23,7 +23,9 @@ export default async function AdminShopSettingsPage() {
       </h1>
       <ShopSettingsForm
         initialTitle={settings?.title ?? null}
+        initialTitleEn={settings?.titleEn ?? null}
         initialDescription={settings?.description ?? null}
+        initialDescriptionEn={settings?.descriptionEn ?? null}
       />
     </>
   );

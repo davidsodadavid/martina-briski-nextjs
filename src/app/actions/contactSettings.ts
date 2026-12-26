@@ -1,5 +1,6 @@
 "use server";
 
+import { readEnglishFields } from "@/lib/localized";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
@@ -22,6 +23,7 @@ export async function saveContactSettings(
   const mapAddress = String(formData.get("mapAddress") || "").trim();
 
   const data = {
+    ...readEnglishFields(formData, ["label", "heading", "text", "note"]),
     heroPhoto: heroPhoto || null,
     label: label || null,
     heading: heading || null,

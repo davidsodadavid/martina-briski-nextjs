@@ -17,7 +17,7 @@ export async function applyToEvent(
   _prevState: ApplyState,
   formData: FormData
 ): Promise<ApplyState> {
-  const t = getDictionary(await getLocale()).forms;
+  const t = (await getDictionary(await getLocale())).forms;
   const name = String(formData.get("name") || "").trim();
   const email = String(formData.get("email") || "")
     .trim()

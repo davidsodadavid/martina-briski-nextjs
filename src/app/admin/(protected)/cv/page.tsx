@@ -25,8 +25,11 @@ export default async function AdminCvPage() {
       </p>
       <CvForm
         initialTitle={cv?.title ?? "Martina Briški"}
+        initialTitleEn={cv?.titleEn ?? null}
         initialSubtitle={cv?.subtitle ?? null}
+        initialSubtitleEn={cv?.subtitleEn ?? null}
         initialDescription={cv?.description ?? null}
+        initialDescriptionEn={cv?.descriptionEn ?? null}
       />
     </>
   );

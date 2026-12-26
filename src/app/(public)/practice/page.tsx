@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { localizeStepTexts } from "@/lib/stepTexts";
+import { getLocale } from "@/lib/i18n";
 import { staticPageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -18,7 +20,7 @@ export default async function PracticePage() {
     notFound();
   }
 
-  const items = parseItems(practice.items);
+  const items = localizeStepTexts(parseItems(practice.items), await getLocale());
 
   return (
     <main className="flex w-full flex-1 flex-col bg-[var(--nav-bg)] text-[var(--nav-overlay-text)] md:h-[calc(100vh-60px)]">

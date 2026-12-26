@@ -1,5 +1,6 @@
 "use server";
 
+import { optionalText, optionalHtml } from "@/lib/localized";
 import { readSeoFields } from "@/lib/seoFields";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -83,6 +84,8 @@ export async function createProduct(
       ...readSeoFields(formData),
       gallery,
       description,
+      nameEn: optionalText(formData, "nameEn"),
+      descriptionEn: optionalHtml(formData, "descriptionEn"),
       price,
       discountPrice,
     },
@@ -140,6 +143,8 @@ export async function updateProduct(
       ...readSeoFields(formData),
       gallery,
       description,
+      nameEn: optionalText(formData, "nameEn"),
+      descriptionEn: optionalHtml(formData, "descriptionEn"),
       price,
       discountPrice,
     },

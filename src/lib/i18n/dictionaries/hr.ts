@@ -193,6 +193,107 @@ const hr = {
         "Devet minuta vođenog opuštanja (shavasana) s Martinom Briški. Besplatna audio praksa za kraj dana ili nakon vježbanja.",
     },
   },
+  pages: {
+    practice: {
+      title:
+        "Pronađi svoj ritam i osjeti kako dah oblikuje tvoju snagu i prisutnost.",
+      text: "Dvije vježbe disanja stoje pred tobom. Prva vježba te vodi kroz ritam udaha i izdaha uz animaciju koja ti pomaže da se sinkroniziraš. Druga vježba plank s brojanjem udaha gradi tvoju snagu i fokus. Odaberi svoju vježbu i započni.",
+      backToIntro: "← Natrag na uvod",
+      infoAbout: "Info o vježbi:",
+    },
+    breathingCircle: {
+      practice: "vježbe",
+      label: "disanje",
+      inhale: "udah",
+      exhale: "izdah",
+      introLine1: "TVOJ DAH",
+      introLine2: "TVOJ RITAM",
+      introLine3: "TVOJ PROSTOR",
+    },
+    breathTimer: {
+      practice: "vježbe",
+      label: "plank",
+      seconds: "sekundi",
+      start: "započni",
+      again: "ponovi",
+      done: "bravo!",
+      next: "sljedeći korak",
+    },
+    audioPractice: {
+      title: "Opuštanje",
+      subtitle: "9 min · vođena praksa",
+    },
+    events: {
+      label: "Događanja i termini",
+      title: "Pronađi praksu koja ti odgovara",
+      empty: "Trenutno nema događanja.",
+      viewCalendar: "Pogledaj kalendar",
+      showAll: "Prikaži sve",
+      apply: "Prijavi se",
+      noEventsOnDate: "Nema događanja na ovaj datum.",
+      loadMore: "Učitaj više",
+      days: "dana",
+      prevMonth: "prethodni mjesec",
+      nextMonth: "sljedeći mjesec",
+      months:
+        "Siječanj, Veljača, Ožujak, Travanj, Svibanj, Lipanj, Srpanj, Kolovoz, Rujan, Listopad, Studeni, Prosinac",
+      weekdays: "Pon, Uto, Sri, Čet, Pet, Sub, Ned",
+      allEvents: "Sva događanja",
+      applyTitle: "Prijavi se na ovo događanje",
+    },
+    program: {
+      stepsTitle: "Kako izgleda program",
+      ctaTitle: "Zanima te ovaj program?",
+      ctaText:
+        "Javi mi se ako imaš pitanje, želiš se prijaviti ili saznati više detalja o održavanju programa.",
+      ctaButton: "Javi se",
+    },
+    about: {
+      approachLink: "Moj pristup i stručni put",
+      programsLabel: "Istraži programe",
+      programsTitle:
+        "Saznaj više o programima i odaberi ono što ti najviše odgovara.",
+      cvLabel: "Želiš upoznati moj put podučavanja?",
+      cvTitle:
+        "Ovdje možeš vidjeti edukacije, učitelje i iskustva koji su oblikovali moj pristup praksi i podučavanju.",
+      cvButton: "Upoznaj moj stručni put",
+    },
+    testimonials: {
+      title: "Iskustva polaznika",
+      subtitle: "ono što ljudi kažu",
+      previous: "Prethodno",
+      next: "Sljedeće",
+    },
+    blogPost: {
+      back: "Sve objave",
+      authorRole: "Instruktorica joge i disanja",
+      related: "Još za pročitati",
+    },
+    shop: {
+      label: "Trgovina",
+      defaultTitle: "Oprema za tvoju praksu",
+      empty: "Trenutno nema proizvoda.",
+      view: "Pogledaj",
+      back: "Natrag u trgovinu",
+      fromShop: "Iz trgovine",
+      related: "Moglo bi ti se svidjeti",
+    },
+    contact: {
+      label: "Kontakt",
+      heading: "Piši mi!",
+      text: "Ako imaš pitanje, želiš više detalja o programima ili te zanima suradnja — ispuni formu ili piši direktno na",
+      note: "Na poruke se trudim odgovoriti unutar 72 sata. Ako u tom periodu ne dobiješ odgovor, velike su šanse da nisam primila tvoju poruku ili e-mail i molim te da ga pošalješ ponovno.",
+    },
+    freeContent: {
+      label: "Besplatan sadržaj",
+      title: "Vodiči i materijali za tvoju praksu",
+      defaultText:
+        "Preuzmi besplatne PDF vodiče — za disanje, praksu kod kuće i početak s jogom.",
+      empty: "Trenutno nema dostupnog sadržaja.",
+      more: "Saznaj više",
+      back: "Sav besplatan sadržaj",
+    },
+  },
   homepage: {
     goToPractice: "Isprobaj vježbu",
     viewEvents: "Pogledaj događanja",

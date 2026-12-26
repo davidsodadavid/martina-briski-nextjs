@@ -1,5 +1,6 @@
 import SiteHeader from "@/components/SiteHeader";
 import { prisma } from "@/lib/prisma";
+import { programName } from "@/lib/program";
 import { getSiteThemeStyle } from "@/lib/siteThemeServer";
 import { getLocale, getDictionary } from "@/lib/i18n";
 import { LocaleProvider } from "@/components/LocaleProvider";
@@ -17,12 +18,12 @@ export default async function PracticeToolsLayout({
     prisma.program.findMany({
       where: { published: true },
       orderBy: { createdAt: "desc" },
-      select: { name: true, slug: true },
+      select: { name: true, nameEn: true, slug: true },
     }),
     getLocale(),
     getSiteThemeStyle(),
   ]);
-  const dict = getDictionary(locale);
+  const dict = await getDictionary(locale);
 
   return (
     <div
@@ -30,7 +31,9 @@ export default async function PracticeToolsLayout({
       style={themeStyle}
     >
       <LocaleProvider locale={locale} dict={dict}>
-        <SiteHeader programs={programs} />
+        <SiteHeader
+          programs={programs.map((p) => ({ slug: p.slug, name: programName(p, locale) }))}
+        />
         {children}
       </LocaleProvider>
     </div>

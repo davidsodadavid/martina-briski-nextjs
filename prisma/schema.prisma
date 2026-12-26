@@ -15,22 +15,28 @@ model Category {
   label     String
   createdAt DateTime @default(now())
   posts     Post[]
+  // English versions — empty → the Croatian text shows on the English site.
+  labelEn   String?
 }
 
 model Post {
-  id         String    @id @default(cuid())
-  title      String
-  slug       String    @unique
-  thumbnail  String?
-  content    String
-  categoryId String?
-  category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  id                String    @id @default(cuid())
+  title             String
+  slug              String    @unique
+  thumbnail         String?
+  content           String
+  categoryId        String?
+  category          Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   // SEO meta description (~160 chars), used as the <meta name="description">
   // on the post's page. Falls back to a truncated excerpt of content when empty.
-  metaDescription String?
-  published Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  metaDescription   String?
+  published         Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  // English versions — empty → the Croatian text shows on the English site.
+  titleEn           String?
+  contentEn         String?
+  metaDescriptionEn String?
 }
 
 model Subscriber {
@@ -50,30 +56,36 @@ model Media {
 }
 
 model Program {
-  id        String   @id @default(cuid())
-  name      String
-  slug      String   @unique
-  thumbnail String?
+  id                String   @id @default(cuid())
+  name              String
+  slug              String   @unique
+  thumbnail         String?
   // Optional SEO overrides (admin "SEO" section). Empty → the page falls back
   // to an excerpt of the description / the thumbnail.
-  metaDescription String?
-  ogImage         String?
+  metaDescription   String?
+  ogImage           String?
   // Overall program blurb shown on the detail page, separate from step descriptions.
-  description   String?
+  description       String?
   // Short pill labels, e.g. "grupni sat", "studio", "srednja razina".
-  tags          String[] @default([])
+  tags              String[] @default([])
   // Full-bleed auto-advancing photo slideshow for the detail page's gallery
   // section.
-  galleryImages String[] @default([])
+  galleryImages     String[] @default([])
   // Optional downloadable program guide PDF.
-  pdfUrl        String?
-  pdfFilename   String?
-  // Always exactly 5 entries: { title: string; subtitle: string; description: string; image: string }
-  // (subtitle/description/image may be empty strings — only title is required).
-  steps     Json
-  published Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  pdfUrl            String?
+  pdfFilename       String?
+  // Always exactly 5 entries: { title, subtitle, description, image, titleEn,
+  // subtitleEn, descriptionEn } (all strings; only title is required — the
+  // *En ones fall back to the Croatian text on the English site when empty).
+  steps             Json
+  // English versions (Admin → Programs → EN). Empty → the Croatian text shows.
+  nameEn            String?
+  descriptionEn     String?
+  tagsEn            String[] @default([])
+  metaDescriptionEn String?
+  published         Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 }
 
 // Singleton "About" page — every row is created with id "about" so there is
@@ -93,29 +105,37 @@ model About {
   published   Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  // English versions — empty → the Croatian text shows on the English site.
+  nameEn      String?
 }
 
 model Event {
-  id           String             @id @default(cuid())
-  title        String
-  slug         String             @unique
-  thumbnail    String?
+  id                String             @id @default(cuid())
+  title             String
+  slug              String             @unique
+  thumbnail         String?
   // Optional SEO overrides (admin "SEO" section). Empty → the page falls back
   // to an excerpt of the description / the thumbnail.
-  metaDescription String?
-  ogImage         String?
-  date         DateTime
+  metaDescription   String?
+  ogImage           String?
+  date              DateTime
   // Optional end date & time — may fall on a later day than `date` for
   // multi-day events.
-  endTime      DateTime?
-  location     String?
-  description  String
+  endTime           DateTime?
+  location          String?
+  description       String
   // Free-text so admins can write "15 €", "Free", "60 EUR", etc.
-  price        String?
-  published    Boolean            @default(true)
-  createdAt    DateTime           @default(now())
-  updatedAt    DateTime           @updatedAt
-  applications EventApplication[]
+  price             String?
+  published         Boolean            @default(true)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  applications      EventApplication[]
+  // English versions — empty → the Croatian text shows on the English site.
+  titleEn           String?
+  descriptionEn     String?
+  locationEn        String?
+  priceEn           String?
+  metaDescriptionEn String?
 }
 
 model EventApplication {
@@ -130,23 +150,27 @@ model EventApplication {
 }
 
 model Product {
-  id            String   @id @default(cuid())
-  name          String
-  slug          String   @unique
-  thumbnail     String?
+  id                String   @id @default(cuid())
+  name              String
+  slug              String   @unique
+  thumbnail         String?
   // Optional SEO overrides (admin "SEO" section). Empty → the page falls back
   // to an excerpt of the description / the thumbnail.
-  metaDescription String?
-  ogImage         String?
+  metaDescription   String?
+  ogImage           String?
   // Array of image URLs picked from the media library.
-  gallery       Json
-  description   String
-  price         Float
-  discountPrice Float?
-  published     Boolean  @default(true)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  orders        Order[]
+  gallery           Json
+  description       String
+  price             Float
+  discountPrice     Float?
+  published         Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  orders            Order[]
+  // English versions — empty → the Croatian text shows on the English site.
+  nameEn            String?
+  descriptionEn     String?
+  metaDescriptionEn String?
 }
 
 model Order {
@@ -172,25 +196,30 @@ model Order {
 
 // Free downloadable PDFs ("Free content" in the admin sidebar).
 model Ebook {
-  id          String   @id @default(cuid())
-  title       String
-  slug        String   @unique
-  thumbnail   String?
+  id                String          @id @default(cuid())
+  title             String
+  slug              String          @unique
+  thumbnail         String?
   // Optional SEO overrides (admin "SEO" section). Empty → the page falls back
   // to an excerpt of the description / the thumbnail.
-  metaDescription String?
-  ogImage         String?
+  metaDescription   String?
+  ogImage           String?
   // Short blurb shown on the /free-content card.
-  description String?
+  description       String?
   // Longer write-up shown on the PDF's own detail page. Falls back to
   // `description` when empty.
-  longDescription String?
-  pdfUrl      String
-  pdfFilename String
-  published   Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  downloads   EbookDownload[]
+  longDescription   String?
+  pdfUrl            String
+  pdfFilename       String
+  published         Boolean         @default(true)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  downloads         EbookDownload[]
+  // English versions — empty → the Croatian text shows on the English site.
+  titleEn           String?
+  descriptionEn     String?
+  longDescriptionEn String?
+  metaDescriptionEn String?
 }
 
 // One row per person who unlocked a PDF download on the /free-content pages.
@@ -214,80 +243,104 @@ model Practice {
   published Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  // English versions — empty → the Croatian text shows on the English site.
+  nameEn    String?
 }
 
 // Singleton settings for the public blog list page — same id-default
 // pattern as About/Practice.
 model BlogSettings {
-  id          String   @id @default("blog")
-  coverImage  String?
-  description String?
+  id            String   @id @default("blog")
+  coverImage    String?
+  description   String?
   // Small credit line shown under the description, e.g. crediting the
   // photographer(s) behind the cover photo.
-  photoCredit String?
+  photoCredit   String?
   // Small bracketed label shown over the hero image, e.g. "Blog".
-  label       String?
-  updatedAt   DateTime @updatedAt
+  label         String?
+  updatedAt     DateTime @updatedAt
+  // English versions — empty → the Croatian text shows on the English site.
+  labelEn       String?
+  descriptionEn String?
+  photoCreditEn String?
 }
 
 // Singleton settings for the public free-content list page — same
 // id-default pattern as BlogSettings.
 model FreeContentSettings {
-  id          String   @id @default("free-content")
-  coverImage  String?
-  description String?
+  id            String   @id @default("free-content")
+  coverImage    String?
+  description   String?
   // Small bracketed label shown over the hero image, e.g. "Besplatan sadržaj".
-  label       String?
-  updatedAt   DateTime @updatedAt
+  label         String?
+  updatedAt     DateTime @updatedAt
+  // English versions — empty → the Croatian text shows on the English site.
+  labelEn       String?
+  descriptionEn String?
 }
 
 // Singleton settings for the public shop list page — same id-default
 // pattern as FreeContentSettings/BlogSettings.
 model ShopSettings {
-  id          String   @id @default("shop")
-  title       String?
-  description String?
-  updatedAt   DateTime @updatedAt
+  id            String   @id @default("shop")
+  title         String?
+  description   String?
+  updatedAt     DateTime @updatedAt
+  // English versions — empty → the Croatian text shows on the English site.
+  titleEn       String?
+  descriptionEn String?
 }
 
 // Singleton settings for the public contact page — same id-default
 // pattern as FreeContentSettings/ShopSettings.
 model ContactSettings {
-  id          String   @id @default("contact")
-  heroPhoto   String?
+  id         String   @id @default("contact")
+  heroPhoto  String?
   // Small bracketed label shown over the hero image, e.g. "Kontakt".
-  label       String?
-  heading     String?
+  label      String?
+  heading    String?
   // Intro paragraph shown above the form; the email address is appended
   // to it separately as a clickable mailto link.
-  text        String?
+  text       String?
   // Secondary note shown under the intro paragraph, e.g. expected reply time.
-  note        String?
-  email       String?
-  mapAddress  String?
-  updatedAt   DateTime @updatedAt
+  note       String?
+  email      String?
+  mapAddress String?
+  updatedAt  DateTime @updatedAt
+  // English versions — empty → the Croatian text shows on the English site.
+  labelEn    String?
+  headingEn  String?
+  textEn     String?
+  noteEn     String?
 }
 
 // Singleton CV page — a simple, unlinked page (no nav/footer entry) meant
 // to be shared directly with clients as a shareable resume link.
 model Cv {
-  id          String   @id @default("cv")
-  title       String   @default("Martina Briški")
-  subtitle    String?
+  id            String   @id @default("cv")
+  title         String   @default("Martina Briški")
+  subtitle      String?
   // Rich text HTML from the editor — holds the whole CV body (experience,
   // education, skills, etc).
-  description String?
-  updatedAt   DateTime @updatedAt
+  description   String?
+  updatedAt     DateTime @updatedAt
+  // English versions — empty → the Croatian text shows on the English site.
+  titleEn       String?
+  subtitleEn    String?
+  descriptionEn String?
 }
 
 model Testimonial {
-  id          String   @id @default(cuid())
-  authorName  String
-  title       String?
-  description String
-  published   Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id            String   @id @default(cuid())
+  authorName    String
+  title         String?
+  description   String
+  published     Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  // English versions — empty → the Croatian text shows on the English site.
+  titleEn       String?
+  descriptionEn String?
 }
 
 model ContactMessage {
@@ -320,5 +373,15 @@ model SiteTheme {
   text      String?
   green     String?
   accent    String?
+  updatedAt DateTime @updatedAt
+}
+
+// Admin-editable overrides for the fixed UI texts (Admin → Site texts), one
+// row per dictionary path, e.g. "forms.ebook.submit". Empty fields fall back
+// to the defaults in src/lib/i18n/dictionaries.
+model SiteText {
+  key       String   @id
+  hr        String?
+  en        String?
   updatedAt DateTime @updatedAt
 }

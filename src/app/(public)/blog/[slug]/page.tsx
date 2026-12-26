@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { localize } from "@/lib/localized";
 import { ABOUT_ID } from "@/lib/about";
 import { estimateReadTime } from "@/lib/text";
 import { BLOG_SETTINGS_ID } from "@/lib/blogSettings";
@@ -18,11 +19,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await prisma.post.findUnique({ where: { slug } });
+  const raw = await prisma.post.findUnique({ where: { slug } });
 
-  if (!post || !post.published) {
+  if (!raw || !raw.published) {
     return {};
   }
+  const post = localize(raw, await getLocale(), ["title", "content", "metaDescription"]);
 
   return pageMetadata({
     title: post.title,
@@ -39,28 +41,28 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await prisma.post.findUnique({
+  const rawPost = await prisma.post.findUnique({
     where: { slug },
     include: { category: true },
   });
 
-  if (!post || !post.published) {
+  if (!rawPost || !rawPost.published) {
     notFound();
   }
 
-  const [about, sameType, others, blogSettings, locale] = await Promise.all([
+  const [about, sameType, others, rawBlogSettings, locale] = await Promise.all([
     prisma.about.findUnique({ where: { id: ABOUT_ID } }),
     prisma.post.findMany({
       where: {
         published: true,
-        categoryId: post.categoryId,
-        id: { not: post.id },
+        categoryId: rawPost.categoryId,
+        id: { not: rawPost.id },
       },
       orderBy: { createdAt: "desc" },
       take: 3,
     }),
     prisma.post.findMany({
-      where: { published: true, id: { not: post.id } },
+      where: { published: true, id: { not: rawPost.id } },
       orderBy: { createdAt: "desc" },
       take: 3,
     }),
@@ -68,11 +70,19 @@ export default async function BlogPostPage({
     getLocale(),
   ]);
 
+  const post = {
+    ...localize(rawPost, locale, ["title", "content"]),
+    category: rawPost.category && localize(rawPost.category, locale, ["label"]),
+  };
+  const blogSettings =
+    rawBlogSettings && localize(rawBlogSettings, locale, ["photoCredit"]);
   const related = [...sameType, ...others]
     .filter((p, i, arr) => arr.findIndex((x) => x.id === p.id) === i)
-    .slice(0, 3);
+    .slice(0, 3)
+    .map((p) => localize(p, locale, ["title", "content"]));
 
-  const dict = getDictionary(locale);
+  const dict = await getDictionary(locale);
+  const t = dict.pages.blogPost;
   const photoCredit = blogSettings?.photoCredit || dict.home.photoCredit;
   const altMap = await getAltMap([
     about?.thumbnail,
@@ -90,7 +100,7 @@ export default async function BlogPostPage({
             href="/blog"
             className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-[var(--nav-bg)] uppercase hover:underline"
           >
-            ← Sve objave
+            ← {t.back}
           </Link>
         </section>
 
@@ -137,7 +147,7 @@ export default async function BlogPostPage({
                 Martina Briški
               </div>
               <div className="text-[12.5px] text-[var(--text-meta)]">
-                Instruktorica joge i disanja
+                {t.authorRole}
               </div>
             </div>
           </div>
@@ -184,7 +194,7 @@ export default async function BlogPostPage({
                 className="text-[11px] font-medium tracking-[0.18em] text-[var(--text-meta-dark)] uppercase"
                 style={{ fontFamily: "var(--font-jost), sans-serif" }}
               >
-                Još za pročitati
+                {t.related}
               </div>
               {related.map((rel) => (
                 <Link

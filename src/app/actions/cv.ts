@@ -1,5 +1,6 @@
 "use server";
 
+import { readEnglishFields, optionalHtml } from "@/lib/localized";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
@@ -23,12 +24,16 @@ export async function saveCv(
   await prisma.cv.upsert({
     where: { id: CV_ID },
     create: {
+      ...readEnglishFields(formData, ["title", "subtitle"]),
+      descriptionEn: optionalHtml(formData, "descriptionEn"),
       id: CV_ID,
       title,
       subtitle: subtitle || null,
       description: description || null,
     },
     update: {
+      ...readEnglishFields(formData, ["title", "subtitle"]),
+      descriptionEn: optionalHtml(formData, "descriptionEn"),
       title,
       subtitle: subtitle || null,
       description: description || null,

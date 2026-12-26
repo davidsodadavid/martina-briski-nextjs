@@ -1,5 +1,7 @@
 "use client";
 
+import { useDict } from "@/components/LocaleProvider";
+
 import { useRef, useState } from "react";
 
 type Testimonial = {
@@ -15,6 +17,7 @@ export default function AboutTestimonialsCarousel({
   testimonials: Testimonial[];
 }) {
   const [i, setI] = useState(0);
+  const t = useDict().pages.testimonials;
   const total = testimonials.length;
   const current = testimonials[i];
   const sectionRef = useRef<HTMLElement>(null);
@@ -41,13 +44,13 @@ export default function AboutTestimonialsCarousel({
           className="text-[clamp(26px,3.4vw,44px)] tracking-[0.02em]"
           style={{ fontFamily: "var(--font-marcellus), serif" }}
         >
-          Iskustva polaznika
+          {t.title}
         </h2>
         <span
           className="text-xs tracking-[0.24em] text-[var(--nav-highlight)] uppercase"
           style={{ fontFamily: "var(--font-jost), sans-serif" }}
         >
-          — ono što ljudi kažu
+          — {t.subtitle}
         </span>
       </div>
 
@@ -109,7 +112,7 @@ export default function AboutTestimonialsCarousel({
             <button
               type="button"
               onClick={() => goAndScrollTop(i - 1)}
-              aria-label="Prethodno"
+              aria-label={t.previous}
               className="flex h-[46px] w-[46px] items-center justify-center rounded-full border border-[var(--nav-overlay-text)]/40 text-lg hover:border-[var(--nav-highlight)] hover:text-[var(--nav-highlight)]"
             >
               ←
@@ -117,7 +120,7 @@ export default function AboutTestimonialsCarousel({
             <button
               type="button"
               onClick={() => goAndScrollTop(i + 1)}
-              aria-label="Sljedeće"
+              aria-label={t.next}
               className="flex h-[46px] w-[46px] items-center justify-center rounded-full border border-[var(--nav-overlay-text)]/40 text-lg hover:border-[var(--nav-highlight)] hover:text-[var(--nav-highlight)]"
             >
               →

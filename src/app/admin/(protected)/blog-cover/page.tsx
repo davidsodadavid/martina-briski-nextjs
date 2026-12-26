@@ -22,8 +22,11 @@ export default async function AdminBlogSettingsPage() {
       <BlogSettingsForm
         initialCoverImage={settings?.coverImage ?? null}
         initialDescription={settings?.description ?? null}
+        initialDescriptionEn={settings?.descriptionEn ?? null}
         initialPhotoCredit={settings?.photoCredit ?? null}
+        initialPhotoCreditEn={settings?.photoCreditEn ?? null}
         initialLabel={settings?.label ?? null}
+        initialLabelEn={settings?.labelEn ?? null}
         mediaLibrary={mediaLibrary}
       />
     </>

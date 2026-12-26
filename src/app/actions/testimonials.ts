@@ -1,5 +1,6 @@
 "use server";
 
+import { readEnglishFields } from "@/lib/localized";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -26,7 +27,12 @@ export async function createTestimonial(
   }
 
   await prisma.testimonial.create({
-    data: { authorName, title: title || null, description },
+    data: {
+      authorName,
+      title: title || null,
+      description,
+      ...readEnglishFields(formData, ["title", "description"]),
+    },
   });
 
   revalidatePath("/admin/testimonials");
@@ -52,7 +58,12 @@ export async function updateTestimonial(
 
   await prisma.testimonial.update({
     where: { id },
-    data: { authorName, title: title || null, description },
+    data: {
+      authorName,
+      title: title || null,
+      description,
+      ...readEnglishFields(formData, ["title", "description"]),
+    },
   });
 
   revalidatePath("/admin/testimonials");

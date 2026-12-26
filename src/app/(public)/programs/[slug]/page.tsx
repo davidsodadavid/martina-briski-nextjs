@@ -1,10 +1,12 @@
+import { getDictionary, getLocale } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { pageMetadata, toDescription } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { parseSteps } from "@/lib/program";
+import { parseSteps, localizeSteps } from "@/lib/program";
+import { localize } from "@/lib/localized";
 import ProgramPathSteps from "@/components/ProgramPathSteps";
 import ProgramGallerySlider from "@/components/ProgramGallerySlider";
 import { getAltMap } from "@/lib/mediaAlt";
@@ -15,8 +17,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const program = await prisma.program.findUnique({ where: { slug } });
-  if (!program || !program.published) return {};
+  const raw = await prisma.program.findUnique({ where: { slug } });
+  if (!raw || !raw.published) return {};
+  const program = localize(raw, await getLocale(), ["name", "description", "metaDescription"]);
   return pageMetadata({
     title: program.name,
     description: program.metaDescription || toDescription(program.description),
@@ -31,13 +34,16 @@ export default async function ProgramPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const program = await prisma.program.findUnique({ where: { slug } });
+  const raw = await prisma.program.findUnique({ where: { slug } });
 
-  if (!program || !program.published) {
+  if (!raw || !raw.published) {
     notFound();
   }
 
-  const steps = parseSteps(program.steps).filter((s) => s.title);
+  const locale = await getLocale();
+  const program = localize(raw, locale, ["name", "description", "tags"]);
+  const steps = localizeSteps(parseSteps(program.steps), locale).filter((s) => s.title);
+  const t = (await getDictionary(locale)).pages.program;
   const altMap = await getAltMap([
     program.thumbnail,
     ...program.galleryImages,
@@ -132,17 +138,16 @@ export default async function ProgramPage({
             className="mx-auto mb-4 max-w-[24ch] text-[clamp(24px,3vw,34px)] font-normal"
             style={{ fontFamily: "var(--font-marcellus), serif" }}
           >
-            Zanima te ovaj program?
+            {t.ctaTitle}
           </h2>
           <p className="mx-auto mb-8 max-w-[52ch] text-[15px] leading-[1.7] text-[var(--text-muted)]">
-            Javi mi se ako imaš pitanje, želiš se prijaviti ili saznati više
-            detalja o održavanju programa.
+            {t.ctaText}
           </p>
           <Link
             href={`/contact?program=${encodeURIComponent(program.slug)}`}
             className="inline-flex items-center gap-2 rounded-lg bg-[var(--nav-highlight)] px-[30px] py-[15px] text-xs font-medium tracking-[0.2em] text-[var(--nav-dark-text)] uppercase hover:bg-[var(--nav-highlight-dark)]"
           >
-            Javi se
+            {t.ctaButton}
           </Link>
         </section>
       </div>

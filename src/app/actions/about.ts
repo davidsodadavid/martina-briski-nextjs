@@ -1,5 +1,7 @@
 "use server";
 
+import { optionalText } from "@/lib/localized";
+import { readStepTexts } from "@/lib/stepTexts";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
@@ -10,9 +12,7 @@ export type AboutFormState = { error?: string; success?: boolean };
 
 function readSteps(formData: FormData): AboutStep[] {
   return Array.from({ length: ABOUT_STEP_COUNT }, (_, i) => ({
-    title: String(formData.get(`step-${i}-title`) || "").trim(),
-    subtitle: String(formData.get(`step-${i}-subtitle`) || "").trim(),
-    description: String(formData.get(`step-${i}-description`) || "").trim(),
+    ...readStepTexts(formData, `step-${i}`),
     image: String(formData.get(`step-${i}-image`) || "").trim(),
   }));
 }
@@ -47,6 +47,7 @@ export async function saveAbout(
     create: {
       id: ABOUT_ID,
       name,
+      nameEn: optionalText(formData, "nameEn"),
       thumbnail: thumbnail || null,
       steps,
       pdfUrl: pdfUrl || null,
@@ -54,6 +55,7 @@ export async function saveAbout(
     },
     update: {
       name,
+      nameEn: optionalText(formData, "nameEn"),
       thumbnail: thumbnail || null,
       steps,
       pdfUrl: pdfUrl || null,

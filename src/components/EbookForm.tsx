@@ -1,16 +1,23 @@
 "use client";
 
+import { LocalizedTextField } from "@/components/LocalizedFields";
+import { LangTabs } from "@/components/LangTabs";
 import { useActionState, useRef, useState } from "react";
 import ThumbnailPicker from "@/components/ThumbnailPicker";
 import SeoFields from "@/components/SeoFields";
 import type { EbookFormState } from "@/app/actions/ebooks";
 
-type MediaItem = { id: string; url: string; filename: string; alt: string | null };
+type MediaItem = {
+  id: string;
+  url: string;
+  filename: string;
+  alt: string | null;
+};
 
 type EbookFormProps = {
   action: (
     state: EbookFormState,
-    formData: FormData
+    formData: FormData,
   ) => Promise<EbookFormState>;
   submitLabel: string;
   initialEbook?: {
@@ -21,6 +28,10 @@ type EbookFormProps = {
     description: string | null;
     longDescription: string | null;
     pdfFilename: string;
+    titleEn?: string | null;
+    descriptionEn?: string | null;
+    longDescriptionEn?: string | null;
+    metaDescriptionEn?: string | null;
   };
   mediaLibrary: MediaItem[];
 };
@@ -34,7 +45,7 @@ export default function EbookForm({
   const [state, formAction, pending] = useActionState(action, {});
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState<string | null>(
-    initialEbook?.pdfFilename ?? null
+    initialEbook?.pdfFilename ?? null,
   );
 
   return (
@@ -42,101 +53,86 @@ export default function EbookForm({
       action={formAction}
       className="flex flex-col gap-5 rounded-md bg-[var(--color-stone)] p-6"
     >
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Title
-        </label>
-        <input
-          type="text"
+      <LangTabs>
+        <LocalizedTextField
+          label="Title"
           name="title"
           required
-          defaultValue={initialEbook?.title}
-          className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+          hrValue={initialEbook?.title}
+          enValue={initialEbook?.titleEn}
         />
-      </div>
 
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Thumbnail
-        </label>
-        <ThumbnailPicker
-          name="thumbnail"
-          initialUrl={initialEbook?.thumbnail}
-          mediaLibrary={mediaLibrary}
-        />
-      </div>
+        <div>
+          <label className="mb-1 block text-sm font-medium text-neutral-700">
+            Thumbnail
+          </label>
+          <ThumbnailPicker
+            name="thumbnail"
+            initialUrl={initialEbook?.thumbnail}
+            mediaLibrary={mediaLibrary}
+          />
+        </div>
 
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Description (optional)
-        </label>
-        <p className="mb-1 text-xs text-neutral-500">
-          Short blurb shown on the /free-content card.
-        </p>
-        <textarea
+        <LocalizedTextField
+          label="Description (optional)"
           name="description"
           rows={3}
-          defaultValue={initialEbook?.description ?? ""}
-          className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+          hint="Short blurb shown on the /free-content card."
+          hrValue={initialEbook?.description}
+          enValue={initialEbook?.descriptionEn}
         />
-      </div>
 
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Longer description (optional)
-        </label>
-        <p className="mb-1 text-xs text-neutral-500">
-          Shown on the PDF&apos;s own page. Falls back to the short
-          description above when left empty.
-        </p>
-        <textarea
+        <LocalizedTextField
+          label="Longer description (optional)"
           name="longDescription"
           rows={6}
-          defaultValue={initialEbook?.longDescription ?? ""}
-          className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+          hint="Shown on the PDF's own page. Falls back to the short description when left empty."
+          hrValue={initialEbook?.longDescription}
+          enValue={initialEbook?.longDescriptionEn}
         />
-      </div>
 
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          PDF file
-        </label>
-        <input
-          ref={fileInputRef}
-          type="file"
-          name="pdf"
-          accept="application/pdf"
-          onChange={(e) =>
-            setFileName(
-              e.target.files?.[0]?.name ?? initialEbook?.pdfFilename ?? null
-            )
-          }
-          className="hidden"
-        />
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="rounded-md bg-[var(--brand-yellow)] px-3 py-1.5 text-sm font-medium text-[var(--brand-text)] hover:bg-[var(--brand-yellow-dark)]"
-          >
-            {initialEbook ? "Replace PDF" : "Choose PDF"}
-          </button>
-          {fileName && (
-            <span className="text-sm text-neutral-600">{fileName}</span>
+        <div>
+          <label className="mb-1 block text-sm font-medium text-neutral-700">
+            PDF file
+          </label>
+          <input
+            ref={fileInputRef}
+            type="file"
+            name="pdf"
+            accept="application/pdf"
+            onChange={(e) =>
+              setFileName(
+                e.target.files?.[0]?.name ?? initialEbook?.pdfFilename ?? null,
+              )
+            }
+            className="hidden"
+          />
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="rounded-md bg-[var(--brand-yellow)] px-3 py-1.5 text-sm font-medium text-[var(--brand-text)] hover:bg-[var(--brand-yellow-dark)]"
+            >
+              {initialEbook ? "Replace PDF" : "Choose PDF"}
+            </button>
+            {fileName && (
+              <span className="text-sm text-neutral-600">{fileName}</span>
+            )}
+          </div>
+          {initialEbook && (
+            <p className="mt-1 text-xs text-neutral-500">
+              Leave empty to keep the current PDF.
+            </p>
           )}
         </div>
-        {initialEbook && (
-          <p className="mt-1 text-xs text-neutral-500">
-            Leave empty to keep the current PDF.
-          </p>
-        )}
-      </div>
 
-      <SeoFields
-        initialMetaDescription={initialEbook?.metaDescription}
-        initialOgImage={initialEbook?.ogImage}
-        mediaLibrary={mediaLibrary}
-      />
+        <SeoFields
+          initialMetaDescription={initialEbook?.metaDescription}
+          initialMetaDescriptionEn={initialEbook?.metaDescriptionEn}
+          initialOgImage={initialEbook?.ogImage}
+          mediaLibrary={mediaLibrary}
+        />
+      </LangTabs>
 
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
 

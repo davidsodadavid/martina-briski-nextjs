@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { getLocale } from "@/lib/i18n";
+import { localize } from "@/lib/localized";
 import Logo from "@/components/Logo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import FooterReveal from "@/components/FooterReveal";
@@ -33,7 +35,8 @@ const WAVE_TILE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="400" heigh
 const WAVE_TILE_DATA_URL = `data:image/svg+xml;base64,${Buffer.from(WAVE_TILE_SVG).toString("base64")}`;
 
 export default async function SiteFooter({ dict }: { dict: Dictionary }) {
-  const [programs, ebooks] = await Promise.all([
+  const locale = await getLocale();
+  const [rawPrograms, rawEbooks] = await Promise.all([
     prisma.program.findMany({
       where: { published: true },
       orderBy: { createdAt: "desc" },
@@ -43,6 +46,8 @@ export default async function SiteFooter({ dict }: { dict: Dictionary }) {
       orderBy: { createdAt: "desc" },
     }),
   ]);
+  const programs = rawPrograms.map((p) => localize(p, locale, ["name"]));
+  const ebooks = rawEbooks.map((e) => localize(e, locale, ["title"]));
 
   return (
     <footer

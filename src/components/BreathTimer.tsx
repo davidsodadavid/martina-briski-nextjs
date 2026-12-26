@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useDict } from '@/components/LocaleProvider';
 
 /**
  * Full-screen plank / breath timer. A pair of thin wavy lines rise from the
@@ -33,8 +34,14 @@ export default function BreathTimer({
   pulseColor = '#D3F9B5',
   lines = 2,
   nextHref = '/calendar',
-  label = 'plank',
+  label,
 }: BreathTimerProps) {
+  const t = useDict().pages.breathTimer;
+  // Read inside the animation loop without restarting it on a locale change.
+  const doneTextRef = useRef(t.done);
+  useEffect(() => {
+    doneTextRef.current = t.done;
+  }, [t.done]);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const secsRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -153,7 +160,7 @@ export default function BreathTimer({
           wasDoneRef.current = true;
           secEl.style.transition = 'none';
           secEl.style.opacity = '0';
-          secEl.textContent = 'bravo!';
+          secEl.textContent = doneTextRef.current;
           requestAnimationFrame(() => {
             secEl.style.transition = 'opacity .6s ease';
             secEl.style.opacity = '1';
@@ -198,15 +205,15 @@ export default function BreathTimer({
             textDecoration: 'underline',
           }}
         >
-          vježbe
+          {t.practice}
         </a>
         <span style={{ fontWeight: 500, fontSize: 12, letterSpacing: '0.34em', textTransform: 'uppercase', color: '#FFFFFF' }}>
           {' '}
-          &middot; {label}
+          &middot; {label ?? t.label}
         </span>
         <span style={{ fontWeight: 500, fontSize: 12, letterSpacing: '0.34em', textTransform: 'uppercase', color: 'var(--nav-highlight)' }}>
           {' '}
-          &middot; {duration} sekundi
+          &middot; {duration} {t.seconds}
         </span>
       </div>
 
@@ -254,7 +261,7 @@ export default function BreathTimer({
               cursor: 'pointer',
             }}
           >
-            {done ? 'ponovi' : 'započni'}
+            {done ? t.again : t.start}
           </button>
 
           <a
@@ -283,7 +290,7 @@ export default function BreathTimer({
               boxSizing: 'border-box',
             }}
           >
-            sljedeći korak
+            {t.next}
           </a>
         </div>
       </div>

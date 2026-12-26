@@ -1,5 +1,6 @@
 "use server";
 
+import { readStepTexts } from "@/lib/stepTexts";
 import { readSeoFields } from "@/lib/seoFields";
 import path from "path";
 import { revalidatePath } from "next/cache";
@@ -8,6 +9,7 @@ import slugify from "slugify";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { PROGRAM_STEP_COUNT, type ProgramStep } from "@/lib/program";
+import { optionalText } from "@/lib/localized";
 import { ALLOWED_PDF_TYPE, MAX_PDF_BYTES, MAX_PDF_MB } from "@/lib/uploads";
 import { uploadToR2, deleteFromR2 } from "@/lib/r2";
 
@@ -29,19 +31,25 @@ async function uniqueSlug(name: string, ignoreId?: string) {
 
 function readSteps(formData: FormData): ProgramStep[] {
   return Array.from({ length: PROGRAM_STEP_COUNT }, (_, i) => ({
-    title: String(formData.get(`step-${i}-title`) || "").trim(),
-    subtitle: String(formData.get(`step-${i}-subtitle`) || "").trim(),
-    description: String(formData.get(`step-${i}-description`) || "").trim(),
+    ...readStepTexts(formData, `step-${i}`),
     image: String(formData.get(`step-${i}-image`) || "").trim(),
   }));
 }
 
-function readTags(formData: FormData): string[] {
-  const raw = String(formData.get("tags") || "");
+function readTags(formData: FormData, name = "tags"): string[] {
+  const raw = String(formData.get(name) || "");
   return raw
     .split(",")
     .map((t) => t.trim())
     .filter(Boolean);
+}
+
+function readEnglish(formData: FormData) {
+  return {
+    nameEn: optionalText(formData, "nameEn"),
+    descriptionEn: optionalText(formData, "descriptionEn"),
+    tagsEn: readTags(formData, "tagsEn"),
+  };
 }
 
 function readGalleryImages(formData: FormData): string[] {
@@ -110,6 +118,7 @@ export async function createProgram(
       slug,
       thumbnail: thumbnail || null,
       ...readSeoFields(formData),
+      ...readEnglish(formData),
       description: description || null,
       tags,
       galleryImages,
@@ -176,6 +185,7 @@ export async function updateProgram(
       slug,
       thumbnail: thumbnail || null,
       ...readSeoFields(formData),
+      ...readEnglish(formData),
       description: description || null,
       tags,
       galleryImages,

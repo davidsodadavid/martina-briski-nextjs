@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { programName } from "@/lib/program";
+import { localize } from "@/lib/localized";
 import { staticPageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
@@ -11,12 +13,6 @@ import { getAltMap } from "@/lib/mediaAlt";
 
 const DEFAULT_STUDIO_PHOTO =
   "https://pub-1144190a4cb1457da1471034790b3b55.r2.dev/media/Fotke gradske -14.jpg";
-const DEFAULT_LABEL = "Kontakt";
-const DEFAULT_HEADING = "Piši mi!";
-const DEFAULT_TEXT =
-  "Ako imaš pitanje, želiš više detalja o programima ili te zanima suradnja — ispuni formu ili piši direktno na";
-const DEFAULT_NOTE =
-  "Na poruke se trudim odgovoriti unutar 72 sata. Ako u tom periodu ne dobiješ odgovor, velike su šanse da nisam primila tvoju poruku ili e-mail i molim te da ga pošalješ ponovno.";
 const DEFAULT_EMAIL = "info@martina-briski.com";
 const DEFAULT_MAP_ADDRESS = "Ilica 42, Zagreb";
 
@@ -31,7 +27,7 @@ export default async function ContactPage({
 }) {
   const { program: programParam } = await searchParams;
   const programSlug = typeof programParam === "string" ? programParam : null;
-  const [locale, settings, program] = await Promise.all([
+  const [locale, rawSettings, rawProgram] = await Promise.all([
     getLocale(),
     prisma.contactSettings.findUnique({ where: { id: CONTACT_SETTINGS_ID } }),
     // "Javi se" on a program page links here with ?program=<slug>, so the
@@ -39,18 +35,25 @@ export default async function ContactPage({
     programSlug
       ? prisma.program.findFirst({
           where: { slug: programSlug, published: true },
-          select: { slug: true, name: true },
+          select: { slug: true, name: true, nameEn: true },
         })
       : null,
   ]);
-  const dict = getDictionary(locale);
+  const dict = await getDictionary(locale);
+  const t = dict.pages.contact;
+  const settings =
+    rawSettings && localize(rawSettings, locale, ["label", "heading", "text", "note"]);
+  const program = rawProgram && {
+    slug: rawProgram.slug,
+    name: programName(rawProgram, locale),
+  };
 
   const heroPhoto = settings?.heroPhoto || DEFAULT_STUDIO_PHOTO;
   const altMap = await getAltMap([heroPhoto]);
-  const label = settings?.label || DEFAULT_LABEL;
-  const heading = settings?.heading || DEFAULT_HEADING;
-  const text = settings?.text || DEFAULT_TEXT;
-  const note = settings?.note || DEFAULT_NOTE;
+  const label = settings?.label || t.label;
+  const heading = settings?.heading || t.heading;
+  const text = settings?.text || t.text;
+  const note = settings?.note || t.note;
   const email = settings?.email || DEFAULT_EMAIL;
   const mapAddress = settings?.mapAddress || DEFAULT_MAP_ADDRESS;
 

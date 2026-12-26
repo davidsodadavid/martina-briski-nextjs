@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import slugify from "slugify";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
+import { optionalText, optionalHtml } from "@/lib/localized";
 
 export type PostFormState = { error?: string };
 
@@ -32,6 +33,14 @@ function readPostFields(formData: FormData) {
   return { title, slug, thumbnail, content, categoryId, metaDescription };
 }
 
+function readEnglish(formData: FormData) {
+  return {
+    titleEn: optionalText(formData, "titleEn"),
+    contentEn: optionalHtml(formData, "contentEn"),
+    metaDescriptionEn: optionalText(formData, "metaDescriptionEn"),
+  };
+}
+
 export async function createPost(
   _prevState: PostFormState,
   formData: FormData
@@ -54,6 +63,7 @@ export async function createPost(
       content,
       categoryId: categoryId || null,
       metaDescription: metaDescription || null,
+      ...readEnglish(formData),
     },
   });
 
@@ -91,6 +101,7 @@ export async function updatePost(
       content,
       categoryId: categoryId || null,
       metaDescription: metaDescription || null,
+      ...readEnglish(formData),
     },
   });
 

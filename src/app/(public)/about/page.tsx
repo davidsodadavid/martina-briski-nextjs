@@ -1,3 +1,6 @@
+import { getDictionary, getLocale } from "@/lib/i18n";
+import { localizeStepTexts } from "@/lib/stepTexts";
+import { localize } from "@/lib/localized";
 import type { Metadata } from "next";
 import { staticPageMetadata } from "@/lib/seo";
 import Image from "next/image";
@@ -14,7 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const [about, programs, testimonials] = await Promise.all([
+  const locale = await getLocale();
+  const [about, rawPrograms, rawTestimonials] = await Promise.all([
     prisma.about.findUnique({ where: { id: ABOUT_ID } }),
     prisma.program.findMany({
       where: { published: true },
@@ -31,7 +35,12 @@ export default async function AboutPage() {
     notFound();
   }
 
-  const [intro, ...sections] = parseSteps(about.steps);
+  const [intro, ...sections] = localizeStepTexts(parseSteps(about.steps), locale);
+  const programs = rawPrograms.map((p) => localize(p, locale, ["name"]));
+  const testimonials = rawTestimonials.map((x) =>
+    localize(x, locale, ["title", "description"])
+  );
+  const t = (await getDictionary(locale)).pages.about;
   const marqueeWords = intro.subtitle
     .split(",")
     .map((w) => w.trim())
@@ -161,7 +170,7 @@ export default async function AboutPage() {
                 className="mt-5 inline-block text-sm font-medium tracking-[0.06em] text-[var(--nav-bg)] underline underline-offset-4 hover:opacity-70"
                 style={{ fontFamily: "var(--font-jost), sans-serif" }}
               >
-                Moj pristup i stručni put
+                {t.approachLink}
               </a>
             )}
           </div>
@@ -234,13 +243,13 @@ export default async function AboutPage() {
               className="mb-4 text-xs tracking-[0.28em] text-[var(--nav-bg)] uppercase"
               style={{ fontFamily: "var(--font-jost), sans-serif" }}
             >
-              Istraži programe
+              {t.programsLabel}
             </div>
             <h2
               className="max-w-[16ch] text-[clamp(24px,3vw,34px)] leading-[1.1] font-normal"
               style={{ fontFamily: "var(--font-marcellus), serif" }}
             >
-              Saznaj više o programima i odaberi ono što ti najviše odgovara.
+              {t.programsTitle}
             </h2>
           </div>
 
@@ -294,14 +303,13 @@ export default async function AboutPage() {
               className="mb-4 text-xs tracking-[0.28em] uppercase opacity-70"
               style={{ fontFamily: "var(--font-jost), sans-serif" }}
             >
-              Želiš upoznati moj put podučavanja?
+              {t.cvLabel}
             </div>
             <h2
               className="mb-8 text-[clamp(24px,3vw,34px)] leading-[1.2] font-normal"
               style={{ fontFamily: "var(--font-marcellus), serif" }}
             >
-              Ovdje možeš vidjeti edukacije, učitelje i iskustva koji su
-              oblikovali moj pristup praksi i podučavanju.
+              {t.cvTitle}
             </h2>
             <a
               href={about.pdfUrl}
@@ -310,7 +318,7 @@ export default async function AboutPage() {
               className="inline-block rounded-lg bg-[var(--nav-highlight)] px-[26px] py-3.5 text-xs font-medium tracking-[0.24em] text-[var(--nav-dark-text)] uppercase transition-colors duration-[250ms] hover:bg-[var(--nav-highlight-dark)]"
               style={{ fontFamily: "var(--font-jost), sans-serif" }}
             >
-              Upoznaj moj stručni put
+              {t.cvButton}
             </a>
           </div>
         </section>

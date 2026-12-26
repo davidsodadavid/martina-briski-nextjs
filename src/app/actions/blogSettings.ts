@@ -1,5 +1,6 @@
 "use server";
 
+import { readEnglishFields } from "@/lib/localized";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
@@ -21,6 +22,7 @@ export async function saveBlogSettings(
   await prisma.blogSettings.upsert({
     where: { id: BLOG_SETTINGS_ID },
     create: {
+      ...readEnglishFields(formData, ["label", "description", "photoCredit"]),
       id: BLOG_SETTINGS_ID,
       coverImage: coverImage || null,
       description: description || null,
@@ -28,6 +30,7 @@ export async function saveBlogSettings(
       label: label || null,
     },
     update: {
+      ...readEnglishFields(formData, ["label", "description", "photoCredit"]),
       coverImage: coverImage || null,
       description: description || null,
       photoCredit: photoCredit || null,

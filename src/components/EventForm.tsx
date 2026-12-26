@@ -1,18 +1,27 @@
 "use client";
 
+import {
+  LocalizedTextField,
+  LocalizedRichTextField,
+} from "@/components/LocalizedFields";
+import { LangTabs } from "@/components/LangTabs";
 import { useActionState } from "react";
-import RichTextEditor from "@/components/RichTextEditor";
 import ThumbnailPicker from "@/components/ThumbnailPicker";
 import SeoFields from "@/components/SeoFields";
 import type { EventFormState } from "@/app/actions/events";
 import { toDatetimeLocalValue } from "@/lib/eventTime";
 
-type MediaItem = { id: string; url: string; filename: string; alt: string | null };
+type MediaItem = {
+  id: string;
+  url: string;
+  filename: string;
+  alt: string | null;
+};
 
 type EventFormProps = {
   action: (
     state: EventFormState,
-    formData: FormData
+    formData: FormData,
   ) => Promise<EventFormState>;
   submitLabel: string;
   initialEvent?: {
@@ -25,6 +34,11 @@ type EventFormProps = {
     location: string | null;
     description: string;
     price: string | null;
+    titleEn?: string | null;
+    locationEn?: string | null;
+    priceEn?: string | null;
+    descriptionEn?: string | null;
+    metaDescriptionEn?: string | null;
   };
   mediaLibrary: MediaItem[];
 };
@@ -42,107 +56,91 @@ export default function EventForm({
       action={formAction}
       className="flex flex-col gap-5 rounded-md bg-[var(--color-stone)] p-6"
     >
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Title
-        </label>
-        <input
-          type="text"
+      <LangTabs>
+        <LocalizedTextField
+          label="Title"
           name="title"
           required
-          defaultValue={initialEvent?.title}
-          className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+          hrValue={initialEvent?.title}
+          enValue={initialEvent?.titleEn}
         />
-      </div>
 
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Thumbnail
-        </label>
-        <ThumbnailPicker
-          name="thumbnail"
-          initialUrl={initialEvent?.thumbnail}
+        <div>
+          <label className="mb-1 block text-sm font-medium text-neutral-700">
+            Thumbnail
+          </label>
+          <ThumbnailPicker
+            name="thumbnail"
+            initialUrl={initialEvent?.thumbnail}
+            mediaLibrary={mediaLibrary}
+          />
+        </div>
+
+        <div className="flex gap-4">
+          <div>
+            <label className="mb-1 block text-sm font-medium text-neutral-700">
+              Start date &amp; time
+            </label>
+            <input
+              type="datetime-local"
+              name="date"
+              required
+              defaultValue={
+                initialEvent
+                  ? toDatetimeLocalValue(initialEvent.date)
+                  : undefined
+              }
+              className="rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-sm font-medium text-neutral-700">
+              End date &amp; time (optional)
+            </label>
+            <input
+              type="datetime-local"
+              name="endTime"
+              defaultValue={
+                initialEvent?.endTime
+                  ? toDatetimeLocalValue(initialEvent.endTime)
+                  : undefined
+              }
+              className="rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div className="flex gap-4">
+          <LocalizedTextField
+            label="Location (optional)"
+            name="location"
+            hrValue={initialEvent?.location}
+            enValue={initialEvent?.locationEn}
+          />
+
+          <LocalizedTextField
+            label="Price (optional)"
+            name="price"
+            hrValue={initialEvent?.price}
+            enValue={initialEvent?.priceEn}
+          />
+        </div>
+
+        <LocalizedRichTextField
+          label="Description"
+          name="description"
+          hrValue={initialEvent?.description}
+          enValue={initialEvent?.descriptionEn}
+        />
+
+        <SeoFields
+          initialMetaDescription={initialEvent?.metaDescription}
+          initialMetaDescriptionEn={initialEvent?.metaDescriptionEn}
+          initialOgImage={initialEvent?.ogImage}
           mediaLibrary={mediaLibrary}
         />
-      </div>
-
-      <div className="flex gap-4">
-        <div>
-          <label className="mb-1 block text-sm font-medium text-neutral-700">
-            Start date &amp; time
-          </label>
-          <input
-            type="datetime-local"
-            name="date"
-            required
-            defaultValue={
-              initialEvent
-                ? toDatetimeLocalValue(initialEvent.date)
-                : undefined
-            }
-            className="rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
-          />
-        </div>
-
-        <div>
-          <label className="mb-1 block text-sm font-medium text-neutral-700">
-            End date &amp; time (optional)
-          </label>
-          <input
-            type="datetime-local"
-            name="endTime"
-            defaultValue={
-              initialEvent?.endTime
-                ? toDatetimeLocalValue(initialEvent.endTime)
-                : undefined
-            }
-            className="rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
-          />
-        </div>
-      </div>
-
-      <div className="flex gap-4">
-        <div>
-          <label className="mb-1 block text-sm font-medium text-neutral-700">
-            Location (optional)
-          </label>
-          <input
-            type="text"
-            name="location"
-            defaultValue={initialEvent?.location ?? ""}
-            className="rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
-          />
-        </div>
-
-        <div>
-          <label className="mb-1 block text-sm font-medium text-neutral-700">
-            Price (optional)
-          </label>
-          <input
-            type="text"
-            name="price"
-            placeholder="e.g. 15 €"
-            defaultValue={initialEvent?.price ?? ""}
-            className="rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
-          />
-        </div>
-      </div>
-
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Description
-        </label>
-        <RichTextEditor
-          name="description"
-          initialContent={initialEvent?.description}
-        />
-      </div>
-
-      <SeoFields
-        initialMetaDescription={initialEvent?.metaDescription}
-        initialOgImage={initialEvent?.ogImage}
-        mediaLibrary={mediaLibrary}
-      />
+      </LangTabs>
 
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useEffect } from "react";
+import { useDict } from "@/components/LocaleProvider";
 
 /**
  * Events list (paginated, "load more") + a month calendar below it.
@@ -25,21 +26,6 @@ export interface EventItem {
   href: string;
 }
 
-const MONTHS = [
-  "Siječanj",
-  "Veljača",
-  "Ožujak",
-  "Travanj",
-  "Svibanj",
-  "Lipanj",
-  "Srpanj",
-  "Kolovoz",
-  "Rujan",
-  "Listopad",
-  "Studeni",
-  "Prosinac",
-];
-const WEEKDAYS = ["Pon", "Uto", "Sri", "Čet", "Pet", "Sub", "Ned"];
 const PAGE_SIZE = 3;
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -70,6 +56,10 @@ export default function EventsCalendar({
   initialYear,
   initialMonth,
 }: EventsCalendarProps) {
+  const t = useDict().pages.events;
+  const splitList = (list: string) => list.split(",").map((x) => x.trim());
+  const MONTHS = splitList(t.months);
+  const WEEKDAYS = splitList(t.weekdays);
   const now = new Date();
   const [viewYear, setViewYear] = useState(initialYear ?? now.getFullYear());
   const [viewMonth, setViewMonth] = useState(initialMonth ?? now.getMonth());
@@ -149,7 +139,7 @@ export default function EventsCalendar({
     let endMonthLabel = "";
     if (isMultiDay) {
       const days = datesOf(ev).length;
-      durationLabel = `${days} dana`;
+      durationLabel = `${days} ${t.days}`;
       const [, em, ed] = (ev.dateEnd as string).split("-").map(Number);
       endDay = pad(ed);
       endMonthLabel = MONTHS[em - 1].slice(0, 3);
@@ -289,7 +279,7 @@ export default function EventsCalendar({
                   color: "var(--nav-dark-text)",
                 }}
               >
-                Prikaži sve ×
+                {t.showAll} ×
               </a>
             )}
             <a
@@ -308,7 +298,7 @@ export default function EventsCalendar({
                 padding: "10px 18px",
               }}
             >
-              Pogledaj kalendar ↓
+              {t.viewCalendar} ↓
             </a>
           </div>
         </div>
@@ -470,7 +460,7 @@ export default function EventsCalendar({
                     textDecoration: "none",
                   }}
                 >
-                  Prijavi se
+                  {t.apply}
                 </a>
               </div>
             </div>
@@ -486,7 +476,7 @@ export default function EventsCalendar({
                 fontSize: 15,
               }}
             >
-              Nema događanja na ovaj datum.
+              {t.noEventsOnDate}
             </div>
           )}
 
@@ -507,7 +497,7 @@ export default function EventsCalendar({
                 cursor: "pointer",
               }}
             >
-              Učitaj više
+              {t.loadMore}
             </button>
           )}
         </div>
@@ -541,7 +531,7 @@ export default function EventsCalendar({
           <div style={{ display: "flex", gap: 10 }}>
             <button
               onClick={() => changeMonth(-1)}
-              aria-label="prethodni mjesec"
+              aria-label={t.prevMonth}
               style={{
                 width: 44,
                 height: 44,
@@ -559,7 +549,7 @@ export default function EventsCalendar({
             </button>
             <button
               onClick={() => changeMonth(1)}
-              aria-label="sljedeći mjesec"
+              aria-label={t.nextMonth}
               style={{
                 width: 44,
                 height: 44,

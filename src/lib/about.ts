@@ -1,35 +1,28 @@
+import {
+  emptyStepTexts,
+  parseStepTexts,
+  type StepTexts,
+} from "@/lib/stepTexts";
+
 export const ABOUT_ID = "about";
 export const ABOUT_STEP_COUNT = 4;
 
-export type AboutStep = {
-  title: string;
-  subtitle: string;
-  description: string;
-  image: string;
-};
+export type AboutStep = StepTexts & { image: string };
 
 export function emptySteps(): AboutStep[] {
   return Array.from({ length: ABOUT_STEP_COUNT }, () => ({
-    title: "",
-    subtitle: "",
-    description: "",
+    ...emptyStepTexts(),
     image: "",
   }));
 }
 
 export function parseSteps(value: unknown): AboutStep[] {
-  if (!Array.isArray(value)) return emptySteps();
+  const list = Array.isArray(value) ? value : [];
   return Array.from({ length: ABOUT_STEP_COUNT }, (_, i) => {
-    const step = value[i];
-    if (!step || typeof step !== "object") {
-      return { title: "", subtitle: "", description: "", image: "" };
-    }
-    const s = step as Record<string, unknown>;
+    const step = list[i] as Record<string, unknown> | undefined;
     return {
-      title: typeof s.title === "string" ? s.title : "",
-      subtitle: typeof s.subtitle === "string" ? s.subtitle : "",
-      description: typeof s.description === "string" ? s.description : "",
-      image: typeof s.image === "string" ? s.image : "",
+      ...parseStepTexts(step),
+      image: typeof step?.image === "string" ? step.image : "",
     };
   });
 }

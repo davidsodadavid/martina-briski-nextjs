@@ -1,3 +1,5 @@
+import { getDictionary, getLocale } from "@/lib/i18n";
+import { localize } from "@/lib/localized";
 import type { Metadata } from "next";
 import { pageMetadata, toDescription } from "@/lib/seo";
 import Link from "next/link";
@@ -15,7 +17,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = await prisma.product.findUnique({ where: { slug } });
+  const raw = await prisma.product.findUnique({ where: { slug } });
+  const product = raw && localize(raw, await getLocale(), ["name", "description", "metaDescription"]);
   if (!product || !product.published) return {};
   return pageMetadata({
     title: product.name,
@@ -31,7 +34,8 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [product, allProducts] = await Promise.all([
+  const locale = await getLocale();
+  const [rawProduct, allProducts] = await Promise.all([
     prisma.product.findUnique({ where: { slug } }),
     prisma.product.findMany({
       where: { published: true },
@@ -39,9 +43,10 @@ export default async function ProductPage({
     }),
   ]);
 
-  if (!product || !product.published) {
+  if (!rawProduct || !rawProduct.published) {
     notFound();
   }
+  const product = localize(rawProduct, locale, ["name", "description"]);
 
   const gallery = Array.isArray(product.gallery)
     ? (product.gallery.filter((g) => typeof g === "string") as string[])
@@ -50,7 +55,11 @@ export default async function ProductPage({
     ? [product.thumbnail, ...gallery.filter((g) => g !== product.thumbnail)]
     : gallery;
 
-  const related = allProducts.filter((p) => p.id !== product.id).slice(0, 3);
+  const related = allProducts
+    .filter((p) => p.id !== product.id)
+    .slice(0, 3)
+    .map((p) => localize(p, locale, ["name", "description"]));
+  const t = (await getDictionary(locale)).pages.shop;
   const altMap = await getAltMap([
     ...images,
     ...related.map((p) => p.thumbnail),
@@ -65,7 +74,7 @@ export default async function ProductPage({
             href="/shop"
             className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-[var(--nav-bg)] uppercase hover:underline"
           >
-            ← Natrag u trgovinu
+            ← {t.back}
           </Link>
         </section>
 
@@ -79,7 +88,7 @@ export default async function ProductPage({
                 className="mb-3 text-xs tracking-[0.24em] text-[var(--nav-dark-text)] uppercase"
                 style={{ fontFamily: "var(--font-jost), sans-serif" }}
               >
-                Iz trgovine
+                {t.fromShop}
               </div>
               <h1
                 className="text-[clamp(28px,4vw,46px)] leading-[1.15] font-normal"
@@ -121,7 +130,7 @@ export default async function ProductPage({
               className="mb-6 text-[clamp(24px,3vw,34px)] font-normal"
               style={{ fontFamily: "var(--font-marcellus), serif" }}
             >
-              Moglo bi ti se svidjeti
+              {t.related}
             </h2>
             <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
               {related.map((prod) => (

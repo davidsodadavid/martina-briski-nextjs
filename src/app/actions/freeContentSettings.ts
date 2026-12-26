@@ -1,5 +1,6 @@
 "use server";
 
+import { readEnglishFields } from "@/lib/localized";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
@@ -20,12 +21,14 @@ export async function saveFreeContentSettings(
   await prisma.freeContentSettings.upsert({
     where: { id: FREE_CONTENT_SETTINGS_ID },
     create: {
+      ...readEnglishFields(formData, ["label", "description"]),
       id: FREE_CONTENT_SETTINGS_ID,
       coverImage: coverImage || null,
       description: description || null,
       label: label || null,
     },
     update: {
+      ...readEnglishFields(formData, ["label", "description"]),
       coverImage: coverImage || null,
       description: description || null,
       label: label || null,

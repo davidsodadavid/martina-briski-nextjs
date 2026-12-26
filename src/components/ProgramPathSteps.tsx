@@ -1,5 +1,7 @@
 "use client";
 
+import { useDict } from "@/components/LocaleProvider";
+
 import { useState } from "react";
 import type { ProgramStep } from "@/lib/program";
 
@@ -11,6 +13,7 @@ import type { ProgramStep } from "@/lib/program";
  */
 export default function ProgramPathSteps({ steps }: { steps: ProgramStep[] }) {
   const [active, setActive] = useState(0);
+  const t = useDict().pages.program;
   const fillPct = steps.length > 1 ? (active / (steps.length - 1)) * 100 : 0;
   const dash = 960;
   const dashoffset = dash - (fillPct / 100) * dash;
@@ -32,7 +35,7 @@ export default function ProgramPathSteps({ steps }: { steps: ProgramStep[] }) {
         className="mb-10 text-[clamp(24px,3vw,30px)] font-normal"
         style={{ fontFamily: "var(--font-marcellus), serif" }}
       >
-        Kako izgleda program
+        {t.stepsTitle}
       </h2>
 
       {/* Desktop: horizontal row */}

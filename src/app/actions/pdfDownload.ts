@@ -53,7 +53,7 @@ export async function requestPdfDownload(
   _prevState: PdfDownloadState,
   formData: FormData
 ): Promise<PdfDownloadState> {
-  const t = getDictionary(await getLocale()).forms;
+  const t = (await getDictionary(await getLocale())).forms;
   const firstName = String(formData.get("firstName") || "").trim();
   const lastName = String(formData.get("lastName") || "").trim();
   const email = String(formData.get("email") || "")

@@ -37,6 +37,10 @@ export default async function EditProgramPage({
           galleryImages: program.galleryImages,
           pdfFilename: program.pdfFilename,
           steps: parseSteps(program.steps),
+          nameEn: program.nameEn,
+          descriptionEn: program.descriptionEn,
+          tagsEn: program.tagsEn,
+          metaDescriptionEn: program.metaDescriptionEn,
         }}
         mediaLibrary={mediaLibrary}
       />

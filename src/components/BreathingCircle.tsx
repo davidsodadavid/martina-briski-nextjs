@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useDict } from "@/components/LocaleProvider";
 
-const INTRO_LINES = ["TVOJ DAH", "TVOJ RITAM", "TVOJ PROSTOR"];
 
 const INTRO_LINE_FADE_MS = 1200;
 // The intro plays during the very first "inhale" phase and gets wiped the
@@ -87,7 +87,7 @@ export default function BreathingCircle({
   background = "#5F6D6A",
   ink = "#F1F1F1",
   accent = "#D3F9B5",
-  label = "disanje",
+  label,
   showLabel = true,
   labelRevealDelayMs = 0,
   sizeScale = 1,
@@ -98,6 +98,13 @@ export default function BreathingCircle({
   mobileAlign = "center",
   showIntro = true,
 }: BreathingCircleProps) {
+  const t = useDict().pages.breathingCircle;
+  // The animation loop reads these through a ref so a text change doesn't
+  // restart it.
+  const textsRef = useRef(t);
+  useEffect(() => {
+    textsRef.current = t;
+  }, [t]);
   const pathRef = useRef<SVGPathElement>(null);
   const phaseRef = useRef<SVGTextElement>(null);
   const startRef = useRef(0);
@@ -187,9 +194,9 @@ export default function BreathingCircle({
 
         const nextText =
           phase === "inhale"
-            ? "udah"
+            ? textsRef.current.inhale
             : phase === "exhale"
-              ? "izdah"
+              ? textsRef.current.exhale
               : "";
         const el = phaseRef.current;
         if (el) {
@@ -206,6 +213,8 @@ export default function BreathingCircle({
               // your rhythm, your space") instead of the regular one-word
               // phase label, each line fading in one after another
               introActiveRef.current = true;
+              const { introLine1, introLine2, introLine3 } = textsRef.current;
+              const INTRO_LINES = [introLine1, introLine2, introLine3];
               const introDurationMs =
                 (INTRO_LINES.length - 1) * INTRO_LINE_STAGGER_MS +
                 INTRO_LINE_FADE_MS;
@@ -365,7 +374,7 @@ export default function BreathingCircle({
               textDecoration: "underline",
             }}
           >
-            vježbe
+            {t.practice}
           </a>
           <span
             style={{
@@ -377,7 +386,7 @@ export default function BreathingCircle({
             }}
           >
             {" "}
-            &middot; {label}
+            &middot; {label ?? t.label}
           </span>
           <span
             style={{
@@ -389,7 +398,7 @@ export default function BreathingCircle({
             }}
           >
             {" "}
-            &middot; {inhaleSeconds}s udah / {exhaleSeconds}s izdah
+            &middot; {inhaleSeconds}s {t.inhale} / {exhaleSeconds}s {t.exhale}
           </span>
         </div>
       )}

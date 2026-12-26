@@ -1,5 +1,6 @@
 "use server";
 
+import { optionalText, optionalHtml } from "@/lib/localized";
 import { readSeoFields } from "@/lib/seoFields";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -67,6 +68,10 @@ export async function createEvent(
       location: location || null,
       description,
       price: price || null,
+      titleEn: optionalText(formData, "titleEn"),
+      locationEn: optionalText(formData, "locationEn"),
+      priceEn: optionalText(formData, "priceEn"),
+      descriptionEn: optionalHtml(formData, "descriptionEn"),
     },
   });
 
@@ -116,6 +121,10 @@ export async function updateEvent(
       location: location || null,
       description,
       price: price || null,
+      titleEn: optionalText(formData, "titleEn"),
+      locationEn: optionalText(formData, "locationEn"),
+      priceEn: optionalText(formData, "priceEn"),
+      descriptionEn: optionalHtml(formData, "descriptionEn"),
     },
   });
 

@@ -38,6 +38,9 @@ export default async function EditProductPage({
           description: product.description,
           price: product.price,
           discountPrice: product.discountPrice,
+          nameEn: product.nameEn,
+          descriptionEn: product.descriptionEn,
+          metaDescriptionEn: product.metaDescriptionEn,
         }}
         mediaLibrary={mediaLibrary}
       />

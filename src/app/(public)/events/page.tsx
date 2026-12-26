@@ -1,3 +1,5 @@
+import { getDictionary, getLocale } from "@/lib/i18n";
+import { localize } from "@/lib/localized";
 import type { Metadata } from "next";
 import { staticPageMetadata } from "@/lib/seo";
 import { prisma } from "@/lib/prisma";
@@ -14,10 +16,14 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function EventsPage() {
-  const events = await prisma.event.findMany({
-    where: { published: true },
-    orderBy: { date: "asc" },
-  });
+  const locale = await getLocale();
+  const t = (await getDictionary(locale)).pages.events;
+  const events = (
+    await prisma.event.findMany({
+      where: { published: true },
+      orderBy: { date: "asc" },
+    })
+  ).map((e) => localize(e, locale, ["title", "location", "description", "price"]));
 
   const items: EventItem[] = events.map((event) => {
     const startStr = toDateStr(event.date);
@@ -52,19 +58,19 @@ export default async function EventsPage() {
             className="mb-6 text-xs tracking-[0.28em] text-[var(--nav-dark-text)] uppercase"
             style={{ fontFamily: "var(--font-jost), sans-serif" }}
           >
-            Događanja i termini
+            {t.label}
           </div>
           <h1
             className="max-w-[18ch] text-[clamp(32px,4.6vw,60px)] leading-[1.1] font-normal"
             style={{ fontFamily: "var(--font-marcellus), serif" }}
           >
-            Pronađi praksu koja ti odgovara
+            {t.title}
           </h1>
         </section>
 
         {items.length === 0 ? (
           <div className="py-16 text-center text-[var(--nav-dark-text)]/70">
-            Trenutno nema događanja.
+            {t.empty}
           </div>
         ) : (
           <EventsCalendar events={items} />

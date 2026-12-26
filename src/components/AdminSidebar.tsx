@@ -16,6 +16,7 @@ const LINKS = [
   { href: "/admin/shop", label: "Shop" },
   { href: "/admin/ebooks", label: "Free content" },
   { href: "/admin/testimonials", label: "Testimonials" },
+  { href: "/admin/texts", label: "Site texts" },
   { href: "/admin/seo", label: "SEO" },
   { href: "/admin/colors", label: "Colors" },
   { href: "/admin/media", label: "Media" },

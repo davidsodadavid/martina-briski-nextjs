@@ -16,9 +16,13 @@ export default async function AdminContactSettingsPage() {
       <ContactSettingsForm
         initialHeroPhoto={settings?.heroPhoto ?? null}
         initialLabel={settings?.label ?? null}
+        initialLabelEn={settings?.labelEn ?? null}
         initialHeading={settings?.heading ?? null}
+        initialHeadingEn={settings?.headingEn ?? null}
         initialText={settings?.text ?? null}
+        initialTextEn={settings?.textEn ?? null}
         initialNote={settings?.note ?? null}
+        initialNoteEn={settings?.noteEn ?? null}
         initialEmail={settings?.email ?? null}
         initialMapAddress={settings?.mapAddress ?? null}
         mediaLibrary={mediaLibrary}

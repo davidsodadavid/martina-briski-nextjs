@@ -1,3 +1,5 @@
+import { getDictionary, getLocale } from "@/lib/i18n";
+import { localize } from "@/lib/localized";
 import { JsonLd, eventSchema } from "@/lib/structuredData";
 import type { Metadata } from "next";
 import { pageMetadata, toDescription } from "@/lib/seo";
@@ -16,8 +18,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const event = await prisma.event.findUnique({ where: { slug } });
-  if (!event || !event.published) return {};
+  const raw = await prisma.event.findUnique({ where: { slug } });
+  if (!raw || !raw.published) return {};
+  const event = localize(raw, await getLocale(), ["title", "description", "metaDescription"]);
   return pageMetadata({
     title: event.title,
     description: event.metaDescription || toDescription(event.description),
@@ -32,13 +35,20 @@ export default async function EventPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const event = await prisma.event.findUnique({ where: { slug } });
+  const raw = await prisma.event.findUnique({ where: { slug } });
 
-  if (!event || !event.published) {
+  if (!raw || !raw.published) {
     notFound();
   }
+  const event = localize(raw, await getLocale(), [
+    "title",
+    "description",
+    "location",
+    "price",
+  ]);
 
   const altMap = await getAltMap([event.thumbnail]);
+  const t = (await getDictionary(await getLocale())).pages.events;
 
   return (
     <main className="w-full flex-1 bg-[var(--nav-overlay-text)] text-[var(--nav-dark-text)]">
@@ -48,7 +58,7 @@ export default async function EventPage({
           href="/events"
           className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-[var(--nav-dark-text)]/60 uppercase hover:text-[var(--nav-dark-text)]"
         >
-          ← Sva događanja
+          ← {t.allEvents}
         </Link>
 
         <div className="mt-7">
@@ -94,7 +104,7 @@ export default async function EventPage({
             className="mb-5 text-xl"
             style={{ fontFamily: "var(--font-marcellus), serif" }}
           >
-            Prijavi se na ovo događanje
+            {t.applyTitle}
           </h2>
           <EventApplyForm eventId={event.id} />
         </div>

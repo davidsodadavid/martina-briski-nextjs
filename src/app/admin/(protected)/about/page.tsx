@@ -16,6 +16,7 @@ export default async function AdminAboutPage() {
       <AboutForm
         initialAbout={{
           name: about?.name ?? "O meni",
+          nameEn: about?.nameEn ?? null,
           thumbnail: about?.thumbnail ?? null,
           steps: about ? parseSteps(about.steps) : emptySteps(),
           pdfUrl: about?.pdfUrl ?? null,

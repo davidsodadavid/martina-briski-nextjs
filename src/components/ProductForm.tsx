@@ -1,18 +1,27 @@
 "use client";
 
+import {
+  LocalizedTextField,
+  LocalizedRichTextField,
+} from "@/components/LocalizedFields";
+import { LangTabs } from "@/components/LangTabs";
 import { useActionState } from "react";
-import RichTextEditor from "@/components/RichTextEditor";
 import ThumbnailPicker from "@/components/ThumbnailPicker";
 import SeoFields from "@/components/SeoFields";
 import GalleryPicker from "@/components/GalleryPicker";
 import type { ProductFormState } from "@/app/actions/products";
 
-type MediaItem = { id: string; url: string; filename: string; alt: string | null };
+type MediaItem = {
+  id: string;
+  url: string;
+  filename: string;
+  alt: string | null;
+};
 
 type ProductFormProps = {
   action: (
     state: ProductFormState,
-    formData: FormData
+    formData: FormData,
   ) => Promise<ProductFormState>;
   submitLabel: string;
   initialProduct?: {
@@ -24,6 +33,9 @@ type ProductFormProps = {
     description: string;
     price: number;
     discountPrice: number | null;
+    nameEn?: string | null;
+    descriptionEn?: string | null;
+    metaDescriptionEn?: string | null;
   };
   mediaLibrary: MediaItem[];
 };
@@ -41,87 +53,82 @@ export default function ProductForm({
       action={formAction}
       className="flex flex-col gap-5 rounded-md bg-[var(--color-stone)] p-6"
     >
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Name
-        </label>
-        <input
-          type="text"
+      <LangTabs>
+        <LocalizedTextField
+          label="Name"
           name="name"
           required
-          defaultValue={initialProduct?.name}
-          className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+          hrValue={initialProduct?.name}
+          enValue={initialProduct?.nameEn}
         />
-      </div>
 
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Thumbnail
-        </label>
-        <ThumbnailPicker
-          name="thumbnail"
-          initialUrl={initialProduct?.thumbnail}
-          mediaLibrary={mediaLibrary}
-        />
-      </div>
-
-      <div className="flex gap-4">
         <div>
           <label className="mb-1 block text-sm font-medium text-neutral-700">
-            Price
+            Thumbnail
           </label>
-          <input
-            type="number"
-            name="price"
-            step="0.01"
-            min="0"
-            required
-            defaultValue={initialProduct?.price}
-            className="w-32 rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+          <ThumbnailPicker
+            name="thumbnail"
+            initialUrl={initialProduct?.thumbnail}
+            mediaLibrary={mediaLibrary}
           />
+        </div>
+
+        <div className="flex gap-4">
+          <div>
+            <label className="mb-1 block text-sm font-medium text-neutral-700">
+              Price
+            </label>
+            <input
+              type="number"
+              name="price"
+              step="0.01"
+              min="0"
+              required
+              defaultValue={initialProduct?.price}
+              className="w-32 rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-sm font-medium text-neutral-700">
+              Discount price (optional)
+            </label>
+            <input
+              type="number"
+              name="discountPrice"
+              step="0.01"
+              min="0"
+              defaultValue={initialProduct?.discountPrice ?? ""}
+              className="w-32 rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+            />
+          </div>
         </div>
 
         <div>
           <label className="mb-1 block text-sm font-medium text-neutral-700">
-            Discount price (optional)
+            Gallery (optional)
           </label>
-          <input
-            type="number"
-            name="discountPrice"
-            step="0.01"
-            min="0"
-            defaultValue={initialProduct?.discountPrice ?? ""}
-            className="w-32 rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+          <GalleryPicker
+            name="gallery"
+            initialUrls={initialProduct?.gallery ?? []}
+            mediaLibrary={mediaLibrary}
           />
         </div>
-      </div>
 
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Gallery (optional)
-        </label>
-        <GalleryPicker
-          name="gallery"
-          initialUrls={initialProduct?.gallery ?? []}
-          mediaLibrary={mediaLibrary}
-        />
-      </div>
-
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Description
-        </label>
-        <RichTextEditor
+        <LocalizedRichTextField
+          label="Description"
           name="description"
-          initialContent={initialProduct?.description}
+          hrValue={initialProduct?.description}
+          enValue={initialProduct?.descriptionEn}
         />
-      </div>
 
-      <SeoFields
-        initialMetaDescription={initialProduct?.metaDescription}
-        initialOgImage={initialProduct?.ogImage}
-        mediaLibrary={mediaLibrary}
-      />
+        <SeoFields
+          initialMetaDescription={initialProduct?.metaDescription}
+          initialMetaDescriptionEn={initialProduct?.metaDescriptionEn}
+          initialOgImage={initialProduct?.ogImage}
+          mediaLibrary={mediaLibrary}
+        />
+      </LangTabs>
 
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
 

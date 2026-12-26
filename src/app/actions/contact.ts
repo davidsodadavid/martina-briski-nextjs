@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { newsletterLine } from "@/lib/adminMessage";
 import { queueNotificationEmail } from "@/lib/notifyEmail";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getDefaultDictionary, getLocale } from "@/lib/i18n";
 import { subscribeToNewsletter } from "@/lib/newsletter";
 import { requireAdmin } from "@/lib/auth";
 import { verifyTurnstile } from "@/lib/turnstile";
@@ -17,7 +17,7 @@ export async function submitContactMessage(
   _prevState: ContactFormState,
   formData: FormData
 ): Promise<ContactFormState> {
-  const t = getDictionary(await getLocale()).forms;
+  const t = (await getDictionary(await getLocale())).forms;
   const name = String(formData.get("name") || "").trim();
   const email = String(formData.get("email") || "")
     .trim()
@@ -51,7 +51,7 @@ export async function submitContactMessage(
   const newsletter = formData.get("newsletter") === "on";
   // Only accept the dropdown's own topics, so the stored topic (and the
   // notification email subject) can't be arbitrary text.
-  const topics: readonly string[] = getDictionary("hr").forms.contact.topics.map(
+  const topics: readonly string[] = getDefaultDictionary("hr").forms.contact.topics.map(
     (t) => t.value
   );
   const data = {

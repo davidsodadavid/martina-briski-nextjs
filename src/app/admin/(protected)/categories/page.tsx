@@ -15,11 +15,16 @@ export default async function AdminCategoriesPage() {
           ← Blog
         </Link>
       </div>
-      <h1 className="mb-6 text-xl font-semibold text-white">Categories</h1>
+      <h1 className="mb-2 text-xl font-semibold text-white">Categories</h1>
+      <p className="mb-6 text-sm text-white/80">
+        Croatian name, and optionally the English one (empty → the Croatian name
+        shows on the English site).
+      </p>
       <CategoriesManager
         categories={categories.map((c) => ({
           id: c.id,
           label: c.label,
+          labelEn: c.labelEn,
           postCount: c._count.posts,
         }))}
       />

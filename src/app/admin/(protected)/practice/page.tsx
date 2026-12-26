@@ -13,6 +13,7 @@ export default async function AdminPracticePage() {
       <PracticeForm
         initialPractice={{
           name: practice?.name ?? "Practice",
+          nameEn: practice?.nameEn ?? null,
           items: practice ? parseItems(practice.items) : emptyItems(),
         }}
       />

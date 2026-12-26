@@ -1,5 +1,6 @@
 "use server";
 
+import { optionalText } from "@/lib/localized";
 import { readSeoFields } from "@/lib/seoFields";
 import path from "path";
 import { revalidatePath } from "next/cache";
@@ -30,7 +31,7 @@ export async function requestEbookDownload(
   _prevState: EbookDownloadState,
   formData: FormData
 ): Promise<EbookDownloadState> {
-  const t = getDictionary(await getLocale()).forms;
+  const t = (await getDictionary(await getLocale())).forms;
   const firstName = String(formData.get("firstName") || "").trim();
   const lastName = String(formData.get("lastName") || "").trim();
   const email = String(formData.get("email") || "")
@@ -145,6 +146,9 @@ export async function createEbook(
       ...readSeoFields(formData),
       description: description || null,
       longDescription: longDescription || null,
+      titleEn: optionalText(formData, "titleEn"),
+      descriptionEn: optionalText(formData, "descriptionEn"),
+      longDescriptionEn: optionalText(formData, "longDescriptionEn"),
       pdfUrl,
       pdfFilename: file.name,
     },
@@ -205,6 +209,9 @@ export async function updateEbook(
       ...readSeoFields(formData),
       description: description || null,
       longDescription: longDescription || null,
+      titleEn: optionalText(formData, "titleEn"),
+      descriptionEn: optionalText(formData, "descriptionEn"),
+      longDescriptionEn: optionalText(formData, "longDescriptionEn"),
       pdfUrl,
       pdfFilename,
     },

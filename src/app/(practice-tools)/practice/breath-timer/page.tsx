@@ -1,4 +1,4 @@
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDefaultDictionary, getLocale } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { staticPageMetadata } from "@/lib/seo";
 import BreathTimer from "@/components/BreathTimer";
@@ -9,7 +9,7 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BreathTimerPage() {
-  const { title } = getDictionary(await getLocale()).seo.breathTimer;
+  const { title } = getDefaultDictionary(await getLocale()).seo.breathTimer;
   const theme = await getSiteTheme();
   return (
     <main className="relative w-full flex-1">
@@ -18,7 +18,6 @@ export default async function BreathTimerPage() {
         duration={60}
         fillTo={theme.green}
         pulseColor={theme.accent}
-        label="plank"
         nextHref="/practice"
       />
     </main>

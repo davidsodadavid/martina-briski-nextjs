@@ -22,7 +22,7 @@ export async function subscribe(
     .trim()
     .toLowerCase();
 
-  const dict = getDictionary(await getLocale());
+  const dict = await getDictionary(await getLocale());
 
   if (!firstName || !lastName) {
     return { error: dict.forms.nameRequired };

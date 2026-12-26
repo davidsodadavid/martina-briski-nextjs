@@ -194,6 +194,107 @@ const en: Dictionary = {
         "Nine minutes of guided relaxation (shavasana) with Martina Briški. Free audio practice for the end of the day or after training.",
     },
   },
+  pages: {
+    practice: {
+      title:
+        "Find your rhythm and feel how the breath shapes your strength and presence.",
+      text: "Two breathing exercises are in front of you. The first guides you through a rhythm of inhaling and exhaling, with an animation that helps you sync up. The second, a plank with counted breaths, builds your strength and focus. Choose your exercise and begin.",
+      backToIntro: "← Back to intro",
+      infoAbout: "About the exercise:",
+    },
+    breathingCircle: {
+      practice: "exercises",
+      label: "breathing",
+      inhale: "inhale",
+      exhale: "exhale",
+      introLine1: "YOUR BREATH",
+      introLine2: "YOUR RHYTHM",
+      introLine3: "YOUR SPACE",
+    },
+    breathTimer: {
+      practice: "exercises",
+      label: "plank",
+      seconds: "seconds",
+      start: "start",
+      again: "again",
+      done: "well done!",
+      next: "next step",
+    },
+    audioPractice: {
+      title: "Relaxation",
+      subtitle: "9 min · guided practice",
+    },
+    events: {
+      label: "Events and dates",
+      title: "Find the practice that suits you",
+      empty: "There are no events at the moment.",
+      viewCalendar: "View calendar",
+      showAll: "Show all",
+      apply: "Sign up",
+      noEventsOnDate: "No events on this date.",
+      loadMore: "Load more",
+      days: "days",
+      prevMonth: "previous month",
+      nextMonth: "next month",
+      months:
+        "January, February, March, April, May, June, July, August, September, October, November, December",
+      weekdays: "Mon, Tue, Wed, Thu, Fri, Sat, Sun",
+      allEvents: "All events",
+      applyTitle: "Sign up for this event",
+    },
+    program: {
+      stepsTitle: "What the program looks like",
+      ctaTitle: "Interested in this program?",
+      ctaText:
+        "Get in touch if you have a question, want to sign up or would like more details about how the program runs.",
+      ctaButton: "Get in touch",
+    },
+    about: {
+      approachLink: "My approach and professional path",
+      programsLabel: "Explore programs",
+      programsTitle:
+        "Learn more about the programs and choose what suits you best.",
+      cvLabel: "Want to know my teaching path?",
+      cvTitle:
+        "Here you can see the trainings, teachers and experiences that shaped my approach to practice and teaching.",
+      cvButton: "See my professional path",
+    },
+    testimonials: {
+      title: "Participant experiences",
+      subtitle: "what people say",
+      previous: "Previous",
+      next: "Next",
+    },
+    blogPost: {
+      back: "All posts",
+      authorRole: "Yoga and breathwork teacher",
+      related: "More to read",
+    },
+    shop: {
+      label: "Shop",
+      defaultTitle: "Gear for your practice",
+      empty: "There are no products at the moment.",
+      view: "View",
+      back: "Back to the shop",
+      fromShop: "From the shop",
+      related: "You might also like",
+    },
+    contact: {
+      label: "Contact",
+      heading: "Write to me!",
+      text: "If you have a question, would like more details about the programs or are interested in working together — fill in the form or write directly to",
+      note: "I try to reply to messages within 72 hours. If you don't hear back in that time, chances are I didn't receive your message or e-mail, so please send it again.",
+    },
+    freeContent: {
+      label: "Free content",
+      title: "Guides and materials for your practice",
+      defaultText:
+        "Download free PDF guides — for breathing, home practice and getting started with yoga.",
+      empty: "No content is available at the moment.",
+      more: "Learn more",
+      back: "All free content",
+    },
+  },
   homepage: {
     goToPractice: "Try an exercise",
     viewEvents: "See events",

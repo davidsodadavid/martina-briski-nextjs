@@ -1,3 +1,5 @@
+import { getDictionary, getLocale } from "@/lib/i18n";
+import { localize } from "@/lib/localized";
 import type { Metadata } from "next";
 import { staticPageMetadata } from "@/lib/seo";
 import Link from "next/link";
@@ -12,14 +14,18 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ShopPage() {
-  const [products, settings] = await Promise.all([
+  const locale = await getLocale();
+  const t = (await getDictionary(locale)).pages.shop;
+  const [rawProducts, rawSettings] = await Promise.all([
     prisma.product.findMany({
       where: { published: true },
       orderBy: { createdAt: "desc" },
     }),
     prisma.shopSettings.findUnique({ where: { id: SHOP_SETTINGS_ID } }),
   ]);
-  const title = settings?.title || "Oprema za tvoju praksu";
+  const products = rawProducts.map((p) => localize(p, locale, ["name", "description"]));
+  const settings = rawSettings && localize(rawSettings, locale, ["title", "description"]);
+  const title = settings?.title || t.defaultTitle;
   const description = settings?.description;
   const altMap = await getAltMap(products.map((p) => p.thumbnail));
 
@@ -32,7 +38,7 @@ export default async function ShopPage() {
             className="mb-6 text-xs tracking-[0.28em] text-[var(--nav-dark-text)] uppercase"
             style={{ fontFamily: "var(--font-jost), sans-serif" }}
           >
-            Trgovina
+            {t.label}
           </div>
           <h1
             className="max-w-[20ch] text-[clamp(32px,4.6vw,60px)] leading-[1.1] font-normal"
@@ -49,7 +55,7 @@ export default async function ShopPage() {
 
         {products.length === 0 ? (
           <div className="py-16 text-center text-[var(--nav-dark-text)]/70">
-            Trenutno nema proizvoda.
+            {t.empty}
           </div>
         ) : (
           <section className="grid grid-cols-1 gap-[18px] py-16 sm:grid-cols-2 md:py-24 lg:grid-cols-4">
@@ -103,7 +109,7 @@ export default async function ShopPage() {
                       href={`/shop/${product.slug}`}
                       className="inline-flex items-center rounded-lg bg-[var(--nav-highlight)] px-4 py-2.5 text-[11px] font-medium tracking-[0.14em] text-[var(--nav-dark-text)] uppercase hover:bg-[var(--nav-highlight-dark)]"
                     >
-                      Pogledaj
+                      {t.view}
                     </Link>
                   </div>
                 </div>

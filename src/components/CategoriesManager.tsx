@@ -8,7 +8,12 @@ import {
   type CategoryFormState,
 } from "@/app/actions/categories";
 
-type CategoryItem = { id: string; label: string; postCount: number };
+type CategoryItem = {
+  id: string;
+  label: string;
+  labelEn: string | null;
+  postCount: number;
+};
 
 const initialState: CategoryFormState = {};
 
@@ -52,12 +57,20 @@ function NewCategoryForm() {
       className="flex items-start gap-3 rounded-md bg-[var(--color-stone)] p-4"
     >
       <div className="flex-1">
-        <input
-          type="text"
-          name="label"
-          placeholder="New category name"
-          className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
-        />
+        <div className="flex gap-2">
+          <input
+            type="text"
+            name="label"
+            placeholder="New category name (HR)"
+            className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+          />
+          <input
+            type="text"
+            name="labelEn"
+            placeholder="English name (optional)"
+            className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+          />
+        </div>
         {state.error && (
           <p className="mt-1 text-sm text-red-600">{state.error}</p>
         )}
@@ -94,12 +107,23 @@ function CategoryRow({ category }: { category: CategoryItem }) {
     <li className="flex items-center gap-3 rounded-md border border-neutral-200 bg-[var(--color-stone)] p-4">
       <form action={formAction} className="flex flex-1 items-start gap-3">
         <div className="flex-1">
-          <input
-            type="text"
-            name="label"
-            defaultValue={category.label}
-            className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
-          />
+          <div className="flex gap-2">
+            <input
+              type="text"
+              name="label"
+              aria-label="Name (HR)"
+              defaultValue={category.label}
+              className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+            />
+            <input
+              type="text"
+              name="labelEn"
+              aria-label="Name (English)"
+              placeholder={`EN: ${category.label}`}
+              defaultValue={category.labelEn ?? ""}
+              className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+            />
+          </div>
           {state.error && (
             <p className="mt-1 text-sm text-red-600">{state.error}</p>
           )}

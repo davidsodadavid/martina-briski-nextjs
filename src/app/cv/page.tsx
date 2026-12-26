@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { localize } from "@/lib/localized";
+import { getLocale } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
 import { CV_ID } from "@/lib/cv";
 
@@ -17,7 +19,8 @@ export const metadata: Metadata = {
 };
 
 export default async function CvPage() {
-  const cv = await prisma.cv.findUnique({ where: { id: CV_ID } });
+  const raw = await prisma.cv.findUnique({ where: { id: CV_ID } });
+  const cv = raw && localize(raw, await getLocale(), ["title", "subtitle", "description"]);
 
   const title = cv?.title ?? "Martina Briški";
   const subtitle = cv?.subtitle ?? "";

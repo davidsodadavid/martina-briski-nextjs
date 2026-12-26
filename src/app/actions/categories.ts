@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
+import { optionalText } from "@/lib/localized";
 
 export type CategoryFormState = { error?: string; success?: boolean };
 
@@ -23,7 +24,9 @@ export async function createCategory(
     return { error: "Naziv kategorije je obavezan" };
   }
 
-  await prisma.category.create({ data: { label } });
+  await prisma.category.create({
+    data: { label, labelEn: optionalText(formData, "labelEn") },
+  });
   revalidateAll();
   return { success: true };
 }
@@ -40,7 +43,10 @@ export async function renameCategory(
     return { error: "Naziv kategorije je obavezan" };
   }
 
-  await prisma.category.update({ where: { id }, data: { label } });
+  await prisma.category.update({
+    where: { id },
+    data: { label, labelEn: optionalText(formData, "labelEn") },
+  });
   revalidateAll();
   return { success: true };
 }

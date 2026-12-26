@@ -27,7 +27,9 @@ export default async function AdminFreeContentSettingsPage() {
       <FreeContentSettingsForm
         initialCoverImage={settings?.coverImage ?? null}
         initialDescription={settings?.description ?? null}
+        initialDescriptionEn={settings?.descriptionEn ?? null}
         initialLabel={settings?.label ?? null}
+        initialLabelEn={settings?.labelEn ?? null}
         mediaLibrary={mediaLibrary}
       />
     </>

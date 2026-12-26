@@ -1,20 +1,25 @@
 "use client";
 
-import { useActionState, useState } from "react";
-import RichTextEditor from "@/components/RichTextEditor";
+import { useActionState } from "react";
+import { LangTabs } from "@/components/LangTabs";
+import {
+  LocalizedTextField,
+  LocalizedRichTextField,
+  LocalizedMetaDescription,
+} from "@/components/LocalizedFields";
 import ThumbnailPicker from "@/components/ThumbnailPicker";
 import type { PostFormState } from "@/app/actions/posts";
 
-const META_DESCRIPTION_MAX = 160;
-
-type MediaItem = { id: string; url: string; filename: string; alt: string | null };
+type MediaItem = {
+  id: string;
+  url: string;
+  filename: string;
+  alt: string | null;
+};
 type CategoryItem = { id: string; label: string };
 
 type PostFormProps = {
-  action: (
-    state: PostFormState,
-    formData: FormData
-  ) => Promise<PostFormState>;
+  action: (state: PostFormState, formData: FormData) => Promise<PostFormState>;
   submitLabel: string;
   initialPost?: {
     title: string;
@@ -23,6 +28,9 @@ type PostFormProps = {
     content: string;
     categoryId: string | null;
     metaDescription: string | null;
+    titleEn?: string | null;
+    contentEn?: string | null;
+    metaDescriptionEn?: string | null;
   };
   mediaLibrary: MediaItem[];
   categories: CategoryItem[];
@@ -36,107 +44,79 @@ export default function PostForm({
   categories,
 }: PostFormProps) {
   const [state, formAction, pending] = useActionState(action, {});
-  const [metaDescription, setMetaDescription] = useState(
-    initialPost?.metaDescription ?? ""
-  );
 
   return (
     <form
       action={formAction}
       className="flex flex-col gap-5 rounded-md bg-[var(--color-stone)] p-6"
     >
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Title
-        </label>
-        <input
-          type="text"
+      <LangTabs>
+        <LocalizedTextField
+          label="Title"
           name="title"
           required
-          defaultValue={initialPost?.title}
-          className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+          hrValue={initialPost?.title}
+          enValue={initialPost?.titleEn}
         />
-      </div>
 
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          URL slug (optional)
-        </label>
-        <p className="mb-2 text-xs text-neutral-500">
-          The post&apos;s URL is /blog/&lt;slug&gt;. Leave blank to
-          auto-generate from the title.
-        </p>
-        <input
-          type="text"
-          name="slug"
-          defaultValue={initialPost?.slug}
-          placeholder="npr. kako-ostati-dosljedan-u-praksi"
-          className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+        <div>
+          <label className="mb-1 block text-sm font-medium text-neutral-700">
+            URL slug (optional)
+          </label>
+          <p className="mb-2 text-xs text-neutral-500">
+            The post&apos;s URL is /blog/&lt;slug&gt;. Leave blank to
+            auto-generate from the title.
+          </p>
+          <input
+            type="text"
+            name="slug"
+            defaultValue={initialPost?.slug}
+            placeholder="npr. kako-ostati-dosljedan-u-praksi"
+            className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+          />
+        </div>
+
+        <LocalizedMetaDescription
+          hrValue={initialPost?.metaDescription}
+          enValue={initialPost?.metaDescriptionEn}
         />
-      </div>
 
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Meta description (optional)
-        </label>
-        <p className="mb-2 text-xs text-neutral-500">
-          Shown in Google search results and social previews. Aim for under{" "}
-          {META_DESCRIPTION_MAX} characters.
-        </p>
-        <textarea
-          name="metaDescription"
-          rows={2}
-          value={metaDescription}
-          onChange={(e) => setMetaDescription(e.target.value)}
-          maxLength={META_DESCRIPTION_MAX}
-          className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+        <div>
+          <label className="mb-1 block text-sm font-medium text-neutral-700">
+            Thumbnail
+          </label>
+          <ThumbnailPicker
+            name="thumbnail"
+            initialUrl={initialPost?.thumbnail}
+            mediaLibrary={mediaLibrary}
+          />
+        </div>
+
+        <div>
+          <label className="mb-1 block text-sm font-medium text-neutral-700">
+            Category
+          </label>
+          <select
+            name="categoryId"
+            defaultValue={initialPost?.categoryId ?? ""}
+            className="rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
+          >
+            <option value="">— None —</option>
+            {categories.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <LocalizedRichTextField
+          label="Content"
+          name="content"
+          hrValue={initialPost?.content}
+          enValue={initialPost?.contentEn}
         />
-        <p
-          className={`mt-1 text-right text-xs ${
-            metaDescription.length >= META_DESCRIPTION_MAX
-              ? "text-red-600"
-              : "text-neutral-400"
-          }`}
-        >
-          {metaDescription.length} / {META_DESCRIPTION_MAX}
-        </p>
-      </div>
-
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Thumbnail
-        </label>
-        <ThumbnailPicker
-          name="thumbnail"
-          initialUrl={initialPost?.thumbnail}
-          mediaLibrary={mediaLibrary}
-        />
-      </div>
-
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Category
-        </label>
-        <select
-          name="categoryId"
-          defaultValue={initialPost?.categoryId ?? ""}
-          className="rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none"
-        >
-          <option value="">— None —</option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.label}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">
-          Content
-        </label>
-        <RichTextEditor name="content" initialContent={initialPost?.content} />
-      </div>
+      </LangTabs>
 
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
 
