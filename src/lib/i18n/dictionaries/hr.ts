@@ -99,7 +99,7 @@ const hr = {
       intro: "Unesi podatke za preuzimanje",
       firstName: "Ime",
       lastName: "Prezime",
-      submit: "Otključaj preuzimanje",
+      submit: "Preuzmi besplatan vodič",
       download: "Preuzmi PDF ↓",
     },
     event: {
@@ -194,7 +194,8 @@ const hr = {
     },
   },
   homepage: {
-    goToPractice: "Idi na vježbe",
+    goToPractice: "Isprobaj vježbu",
+    viewEvents: "Pogledaj događanja",
   },
 };
 

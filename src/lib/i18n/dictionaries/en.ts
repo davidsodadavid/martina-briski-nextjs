@@ -100,7 +100,7 @@ const en: Dictionary = {
       intro: "Enter your details to download",
       firstName: "First name",
       lastName: "Last name",
-      submit: "Unlock download",
+      submit: "Download the free guide",
       download: "Download PDF ↓",
     },
     event: {
@@ -195,7 +195,8 @@ const en: Dictionary = {
     },
   },
   homepage: {
-    goToPractice: "Go to exercises",
+    goToPractice: "Try an exercise",
+    viewEvents: "See events",
   },
 };
 
