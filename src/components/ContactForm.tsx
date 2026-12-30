@@ -20,7 +20,7 @@ const labelCapClassName =
 export default function ContactForm({
   program = null,
 }: {
-  /** Set when the visitor came from a program's "Javi se" button. */
+  /** Set when the visitor came from a program's "Piši mi" button. */
   program?: { slug: string; name: string } | null;
 }) {
   const t = useDict().forms;

@@ -9,7 +9,7 @@ const hr = {
     freeContent: "Besplatan sadržaj",
     menu: "Izbornik",
     close: "Zatvori",
-    cta: "Javi se",
+    cta: "Piši mi",
     contact: "Kontakt",
     openSubmenu: "Otvori podizbornik",
     closeSubmenu: "Zatvori podizbornik",
@@ -245,8 +245,8 @@ const hr = {
       stepsTitle: "Kako izgleda program",
       ctaTitle: "Zanima te ovaj program?",
       ctaText:
-        "Javi mi se ako imaš pitanje, želiš se prijaviti ili saznati više detalja o održavanju programa.",
-      ctaButton: "Javi se",
+        "Piši mi ako imaš pitanje, želiš se prijaviti ili saznati kada se program održava.",
+      ctaButton: "Piši mi",
     },
     about: {
       approachLink: "Moj pristup i stručni put",

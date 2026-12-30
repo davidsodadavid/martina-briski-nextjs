@@ -11,7 +11,7 @@ const en: Dictionary = {
     freeContent: "Free content",
     menu: "Menu",
     close: "Close",
-    cta: "Get in touch",
+    cta: "Write to me",
     contact: "Contact",
     openSubmenu: "Open submenu",
     closeSubmenu: "Close submenu",
@@ -246,8 +246,8 @@ const en: Dictionary = {
       stepsTitle: "What the program looks like",
       ctaTitle: "Interested in this program?",
       ctaText:
-        "Get in touch if you have a question, want to sign up or would like more details about how the program runs.",
-      ctaButton: "Get in touch",
+        "Write to me if you have a question, want to sign up or find out when the program runs.",
+      ctaButton: "Write to me",
     },
     about: {
       approachLink: "My approach and professional path",
