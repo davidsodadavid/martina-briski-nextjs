@@ -7,6 +7,7 @@ const en: Dictionary = {
     programs: "Programs",
     practice: "Practice",
     events: "Events",
+    b2b: "B2B",
     shop: "Shop",
     freeContent: "Free content",
     menu: "Menu",
@@ -168,6 +169,11 @@ const en: Dictionary = {
       description:
         "Online mentoring packages and yoga practice props — chosen to support your everyday practice.",
     },
+    b2b: {
+      title: "B2B — breathwork and yoga for companies",
+      description:
+        "Breathwork workshops, yoga for employees and team building programs with Martina Briški. See the Book with the offer and price list for companies.",
+    },
     practice: {
       title: "Breathing exercises",
       description:
@@ -278,6 +284,34 @@ const en: Dictionary = {
       back: "Back to the shop",
       fromShop: "From the shop",
       related: "You might also like",
+    },
+    b2b: {
+      label: "B2B",
+      title: "Breathwork and yoga for your team",
+      intro:
+        "Breathwork workshops, yoga and programs for companies that want a calmer, more focused and healthier team. Tailored to your space, schedule and people — in the office, online or at a team building.",
+      openBook: "Open the Book",
+      talk: "Let's talk about working together",
+      offersTitle: "What I offer companies",
+      offer1Title: "Breathwork workshops",
+      offer1Text:
+        "Short, practical breathing workshops for less stress and better focus. No prior experience or special equipment needed.",
+      offer2Title: "Yoga for employees",
+      offer2Text:
+        "Regular classes at your premises or online, adapted to all levels — from complete beginners to experienced practitioners.",
+      offer3Title: "Team building and retreats",
+      offer3Text:
+        "One-day or multi-day programs of movement, breath and rest that connect a team in a different way.",
+      stepsTitle: "How we work together",
+      step1Title: "Getting to know you",
+      step1Text: "A short conversation about your team, needs and goals.",
+      step2Title: "Proposal",
+      step2Text: "A program, schedule and price tailored to your company.",
+      step3Title: "Delivery",
+      step3Text: "Workshops or classes in person or online, with follow-up and adjustments.",
+      ctaTitle: "Interested in working together?",
+      ctaText:
+        "Open the Book with the full offer and price list, or send me a message — I reply within 1–2 days.",
     },
     contact: {
       label: "Contact",

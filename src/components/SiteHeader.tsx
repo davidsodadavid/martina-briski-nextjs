@@ -268,7 +268,7 @@ export default function SiteHeader({
   // dark-green one, so the header gets the same light treatment: cream bg,
   // green logo/icon, reverting to dark whenever the menu opens or the
   // footer is reached
-  const CREAM_PAGES = ["/about", "/free-content", "/events", "/blog", "/shop"];
+  const CREAM_PAGES = ["/about", "/free-content", "/events", "/blog", "/shop", "/b2b"];
   const isCreamPage =
     CREAM_PAGES.includes(pathname) ||
     pathname.startsWith("/blog/") ||
@@ -300,6 +300,7 @@ export default function SiteHeader({
       })),
     },
     { label: dict.nav.events, href: "/events" },
+    { label: dict.nav.b2b, href: "/b2b" },
     { label: dict.nav.shop, href: "/shop" },
     { label: dict.nav.freeContent, href: "/free-content" },
   ];

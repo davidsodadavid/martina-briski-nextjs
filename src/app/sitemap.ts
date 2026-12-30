@@ -21,6 +21,7 @@ const STATIC_ROUTES: {
   { path: "/practice/breathing-circle", changeFrequency: "yearly", priority: 0.4 },
   { path: "/practice/breath-timer", changeFrequency: "yearly", priority: 0.4 },
   { path: "/practice/audio-practice", changeFrequency: "yearly", priority: 0.4 },
+  { path: "/b2b", changeFrequency: "monthly", priority: 0.6 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.6 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
 ];

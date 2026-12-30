@@ -124,6 +124,9 @@ export default async function SiteFooter({ dict }: { dict: Dictionary }) {
           </div>
           <div className="flex items-center gap-5 text-xs tracking-[0.06em] opacity-70">
             <span>© Martina Briški {new Date().getFullYear()}</span>
+            <Link href="/b2b" className="hover:opacity-100">
+              {dict.nav.b2b}
+            </Link>
             <Link href="/privacy" className="hover:opacity-100">
               {dict.footer.privacy}
             </Link>

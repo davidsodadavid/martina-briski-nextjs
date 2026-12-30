@@ -23,9 +23,9 @@ export function generateMetadata(): Promise<Metadata> {
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ program?: string | string[] }>;
+  searchParams: Promise<{ program?: string | string[]; topic?: string | string[] }>;
 }) {
-  const { program: programParam } = await searchParams;
+  const { program: programParam, topic: topicParam } = await searchParams;
   const programSlug = typeof programParam === "string" ? programParam : null;
   const [locale, rawSettings, rawProgram] = await Promise.all([
     getLocale(),
@@ -41,6 +41,11 @@ export default async function ContactPage({
   ]);
   const dict = await getDictionary(locale);
   const t = dict.pages.contact;
+  // "Razgovarajmo o suradnji" on /b2b links here with ?topic=Suradnja; only
+  // the dropdown's own topics are accepted.
+  const initialTopic = dict.forms.contact.topics.find(
+    (topic) => topic.value === topicParam
+  )?.value;
   const settings =
     rawSettings && localize(rawSettings, locale, ["label", "heading", "text", "note"]);
   const program = rawProgram && {
@@ -113,7 +118,7 @@ export default async function ContactPage({
 
           {/* Form */}
           <section className="flex flex-col gap-8 py-16 md:gap-14 md:py-24">
-            <ContactForm program={program} />
+            <ContactForm program={program} initialTopic={initialTopic} />
           </section>
 
           {/* Map */}

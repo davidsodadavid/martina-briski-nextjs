@@ -5,6 +5,7 @@ const hr = {
     programs: "Programi",
     practice: "Vježbe",
     events: "Događanja",
+    b2b: "B2B",
     shop: "Trgovina",
     freeContent: "Besplatan sadržaj",
     menu: "Izbornik",
@@ -167,6 +168,11 @@ const hr = {
       description:
         "Online mentorski paketi i pomagala za praksu joge — odabrano za podršku tvojoj svakodnevnoj praksi.",
     },
+    b2b: {
+      title: "B2B suradnja — disanje i joga za tvrtke",
+      description:
+        "Radionice disanja, joga za zaposlene i team building programi s Martinom Briški. Pogledajte Book s ponudom i cjenikom za tvrtke.",
+    },
     practice: {
       title: "Vježbe disanja",
       description:
@@ -277,6 +283,34 @@ const hr = {
       back: "Natrag u trgovinu",
       fromShop: "Iz trgovine",
       related: "Moglo bi ti se svidjeti",
+    },
+    b2b: {
+      label: "B2B",
+      title: "Disanje i joga za vaš tim",
+      intro:
+        "Radionice disanja, joga i programi za tvrtke koje žele mirniji, fokusiraniji i zdraviji tim. Prilagođeno vašem prostoru, rasporedu i ljudima — u uredu, online ili na team buildingu.",
+      openBook: "Otvori Book",
+      talk: "Razgovarajmo o suradnji",
+      offersTitle: "Što nudim tvrtkama",
+      offer1Title: "Radionice disanja",
+      offer1Text:
+        "Kratke, praktične radionice o disanju za manje stresa i bolji fokus. Bez prethodnog iskustva i bez posebne opreme.",
+      offer2Title: "Joga za zaposlene",
+      offer2Text:
+        "Redoviti satovi u vašem prostoru ili online, prilagođeni svim razinama — od potpunih početnika do onih s iskustvom.",
+      offer3Title: "Team building i retreati",
+      offer3Text:
+        "Jednodnevni ili višednevni programi pokreta, daha i odmora koji tim povezuju na drugačiji način.",
+      stepsTitle: "Kako izgleda suradnja",
+      step1Title: "Upoznavanje",
+      step1Text: "Kratak razgovor o vašem timu, potrebama i ciljevima.",
+      step2Title: "Prijedlog",
+      step2Text: "Program, termini i cijena po mjeri vaše tvrtke.",
+      step3Title: "Provedba",
+      step3Text: "Radionice ili satovi uživo ili online, uz praćenje i prilagodbe.",
+      ctaTitle: "Zanima vas suradnja?",
+      ctaText:
+        "Otvorite Book s cijelom ponudom i cjenikom ili mi pošaljite upit — odgovaram u roku 1–2 dana.",
     },
     contact: {
       label: "Kontakt",

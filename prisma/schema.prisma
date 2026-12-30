@@ -385,3 +385,46 @@ model SiteText {
   en        String?
   updatedAt DateTime @updatedAt
 }
+
+// Singleton settings for the public /b2b page (offer for companies) — same
+// id-default pattern as FreeContentSettings/ShopSettings. Every text field
+// is optional: empty → the dictionary default (pages.b2b) is shown.
+model B2bSettings {
+  id             String   @id @default("b2b")
+  heroImage      String?
+  label          String?
+  title          String?
+  intro          String?
+  // Section headings and button labels.
+  offersTitle    String?
+  stepsTitle     String?
+  bookButton     String?
+  talkButton     String?
+  // "What I offer companies" cards and "How we work together" steps: always
+  // exactly 3 entries each, { title, text, titleEn, textEn } (all strings,
+  // may be empty → dictionary default for that card/step).
+  offers         Json?
+  steps          Json?
+  // Optional longer rich-text section ("More about working together").
+  body           String?
+  ctaTitle       String?
+  ctaText        String?
+  // The "Book": a PDF offer/price list for companies, opened in a new tab.
+  bookUrl        String?
+  bookFilename   String?
+  // Optional separate English Book; empty → the Croatian one is used.
+  bookUrlEn      String?
+  bookFilenameEn String?
+  updatedAt      DateTime @updatedAt
+  // English versions — empty → the Croatian text shows on the English site.
+  labelEn        String?
+  titleEn        String?
+  introEn        String?
+  bodyEn         String?
+  ctaTitleEn     String?
+  ctaTextEn      String?
+  offersTitleEn  String?
+  stepsTitleEn   String?
+  bookButtonEn   String?
+  talkButtonEn   String?
+}

@@ -19,9 +19,12 @@ const labelCapClassName =
 
 export default function ContactForm({
   program = null,
+  initialTopic,
 }: {
   /** Set when the visitor came from a program's "Piši mi" button. */
   program?: { slug: string; name: string } | null;
+  /** Preselected dropdown topic, e.g. "Suradnja" from the B2B page. */
+  initialTopic?: string;
 }) {
   const t = useDict().forms;
   const [state, formAction, pending] = useActionState(
@@ -82,7 +85,11 @@ export default function ContactForm({
             />
           </>
         ) : (
-          <select name="topic" className={`${inputClassName} appearance-none`}>
+          <select
+            name="topic"
+            defaultValue={initialTopic}
+            className={`${inputClassName} appearance-none`}
+          >
             {t.contact.topics.map((topic) => (
               <option key={topic.value} value={topic.value}>
                 {topic.label}
