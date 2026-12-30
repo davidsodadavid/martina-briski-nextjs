@@ -106,7 +106,10 @@ model About {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   // English versions — empty → the Croatian text shows on the English site.
-  nameEn      String?
+  nameEn        String?
+  // Optional English PDF; empty → the English site links the Croatian one.
+  pdfUrlEn      String?
+  pdfFilenameEn String?
 }
 
 model Event {
@@ -220,6 +223,9 @@ model Ebook {
   descriptionEn     String?
   longDescriptionEn String?
   metaDescriptionEn String?
+  // Optional English PDF; empty → the English site gets the Croatian one.
+  pdfUrlEn          String?
+  pdfFilenameEn     String?
 }
 
 // One row per person who unlocked a PDF download on the /free-content pages.

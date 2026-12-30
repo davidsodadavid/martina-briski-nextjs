@@ -24,6 +24,8 @@ type AboutFormProps = {
     steps: AboutStep[];
     pdfUrl: string | null;
     pdfFilename: string | null;
+    pdfUrlEn: string | null;
+    pdfFilenameEn: string | null;
   };
   mediaLibrary: MediaItem[];
   pdfLibrary: PdfItem[];
@@ -62,22 +64,44 @@ export default function AboutForm({
           />
         </div>
 
-        <div>
-          <label className="mb-1 block text-sm font-medium text-neutral-700">
-            PDF (optional)
-          </label>
-          <p className="mb-2 text-xs text-neutral-500">
-            Linked from the public about page as &quot;Pročitaj više&quot; —
-            near the top and again as a section near the bottom.
-          </p>
-          <PdfPicker
-            urlFieldName="pdfUrl"
-            filenameFieldName="pdfFilename"
-            initialUrl={initialAbout.pdfUrl}
-            initialFilename={initialAbout.pdfFilename}
-            pdfLibrary={pdfLibrary}
-          />
-        </div>
+        <Localized
+          hr={
+            <div>
+              <label className="mb-1 block text-sm font-medium text-neutral-700">
+                PDF (optional)
+              </label>
+              <p className="mb-2 text-xs text-neutral-500">
+                Linked from the public about page as &quot;Pročitaj više&quot; —
+                near the top and again as a section near the bottom.
+              </p>
+              <PdfPicker
+                urlFieldName="pdfUrl"
+                filenameFieldName="pdfFilename"
+                initialUrl={initialAbout.pdfUrl}
+                initialFilename={initialAbout.pdfFilename}
+                pdfLibrary={pdfLibrary}
+              />
+            </div>
+          }
+          en={
+            <div>
+              <label className="mb-1 block text-sm font-medium text-neutral-700">
+                PDF (optional) <EnLabel />
+              </label>
+              <p className="mb-2 text-xs text-neutral-500">
+                Linked on the English about page. Without it, the English page
+                links the Croatian PDF.
+              </p>
+              <PdfPicker
+                urlFieldName="pdfUrlEn"
+                filenameFieldName="pdfFilenameEn"
+                initialUrl={initialAbout.pdfUrlEn}
+                initialFilename={initialAbout.pdfFilenameEn}
+                pdfLibrary={pdfLibrary}
+              />
+            </div>
+          }
+        />
 
         <div className="flex flex-col gap-4">
           {Array.from({ length: ABOUT_STEP_COUNT }, (_, i) => {

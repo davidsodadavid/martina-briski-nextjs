@@ -19,7 +19,7 @@ function readSteps(formData: FormData): AboutStep[] {
 
 export async function saveAbout(
   _prevState: AboutFormState,
-  formData: FormData
+  formData: FormData,
 ): Promise<AboutFormState> {
   await requireAdmin();
 
@@ -37,6 +37,13 @@ export async function saveAbout(
   const pdfUrl = String(formData.get("pdfUrl") || "").trim();
   const pdfFilename = String(formData.get("pdfFilename") || "").trim();
 
+  // English PDF is only a link to a file; never deleted here, since the
+  // same file may also be the Croatian PDF or in the PDF library.
+  const pdfUrlEn = optionalText(formData, "pdfUrlEn");
+  const pdfFilenameEn = pdfUrlEn
+    ? optionalText(formData, "pdfFilenameEn")
+    : null;
+
   const existing = await prisma.about.findUnique({ where: { id: ABOUT_ID } });
   if (existing?.pdfUrl && existing.pdfUrl !== pdfUrl) {
     await deleteFromR2(existing.pdfUrl);
@@ -52,6 +59,8 @@ export async function saveAbout(
       steps,
       pdfUrl: pdfUrl || null,
       pdfFilename: pdfFilename || null,
+      pdfUrlEn,
+      pdfFilenameEn,
     },
     update: {
       name,
@@ -60,6 +69,8 @@ export async function saveAbout(
       steps,
       pdfUrl: pdfUrl || null,
       pdfFilename: pdfFilename || null,
+      pdfUrlEn,
+      pdfFilenameEn,
     },
   });
 

@@ -21,6 +21,8 @@ export default async function AdminAboutPage() {
           steps: about ? parseSteps(about.steps) : emptySteps(),
           pdfUrl: about?.pdfUrl ?? null,
           pdfFilename: about?.pdfFilename ?? null,
+          pdfUrlEn: about?.pdfUrlEn ?? null,
+          pdfFilenameEn: about?.pdfFilenameEn ?? null,
         }}
         mediaLibrary={mediaLibrary}
         pdfLibrary={pdfLibrary}

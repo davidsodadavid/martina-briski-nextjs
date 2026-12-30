@@ -29,9 +29,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export async function requestEbookDownload(
   ebookId: string,
   _prevState: EbookDownloadState,
-  formData: FormData
+  formData: FormData,
 ): Promise<EbookDownloadState> {
-  const t = (await getDictionary(await getLocale())).forms;
+  const locale = await getLocale();
+  const t = (await getDictionary(locale)).forms;
   const firstName = String(formData.get("firstName") || "").trim();
   const lastName = String(formData.get("lastName") || "").trim();
   const email = String(formData.get("email") || "")
@@ -67,7 +68,10 @@ export async function requestEbookDownload(
     name,
     email,
     topic: `Besplatni sadržaj: ${ebook.title}`,
-    lines: [`Preuzeo/la besplatni PDF „${ebook.title}“.`, newsletterLine(newsletter)],
+    lines: [
+      `Preuzeo/la besplatni PDF „${ebook.title}“.`,
+      newsletterLine(newsletter),
+    ],
   });
 
   // GDPR: only add to the newsletter list if the visitor ticked the opt-in
@@ -80,7 +84,15 @@ export async function requestEbookDownload(
   revalidatePath("/admin/messages");
   revalidatePath("/admin/subscribers");
 
-  return { success: true, pdfUrl: ebook.pdfUrl, pdfFilename: ebook.pdfFilename };
+  // The English site gets the English PDF when there is one.
+  const english = locale === "en" && ebook.pdfUrlEn;
+  return {
+    success: true,
+    pdfUrl: english ? ebook.pdfUrlEn! : ebook.pdfUrl,
+    pdfFilename: english
+      ? (ebook.pdfFilenameEn ?? ebook.pdfFilename)
+      : ebook.pdfFilename,
+  };
 }
 
 async function uniqueSlug(title: string, ignoreId?: string) {
@@ -105,13 +117,23 @@ async function savePdfFile(file: File) {
     `pdfs/${filename}`,
     buffer,
     "application/pdf",
-    `attachment; filename="${encodeURIComponent(file.name)}"`
+    `attachment; filename="${encodeURIComponent(file.name)}"`,
   );
+}
+
+/** Validates an uploaded PDF: null when none was chosen, a message when
+ * it's not acceptable. */
+function checkPdf(file: FormDataEntryValue | null): File | null | string {
+  if (!(file instanceof File) || file.size === 0) return null;
+  if (file.type !== ALLOWED_PDF_TYPE) return "Only PDF files are allowed";
+  if (file.size > MAX_PDF_BYTES)
+    return `PDF must be smaller than ${MAX_PDF_MB}MB`;
+  return file;
 }
 
 export async function createEbook(
   _prevState: EbookFormState,
-  formData: FormData
+  formData: FormData,
 ): Promise<EbookFormState> {
   await requireAdmin();
 
@@ -135,7 +157,11 @@ export async function createEbook(
     return { error: `PDF must be smaller than ${MAX_PDF_MB}MB` };
   }
 
+  const fileEn = checkPdf(formData.get("pdfEn"));
+  if (typeof fileEn === "string") return { error: fileEn };
+
   const pdfUrl = await savePdfFile(file);
+  const pdfUrlEn = fileEn ? await savePdfFile(fileEn) : null;
   const slug = await uniqueSlug(title);
 
   await prisma.ebook.create({
@@ -151,6 +177,8 @@ export async function createEbook(
       longDescriptionEn: optionalText(formData, "longDescriptionEn"),
       pdfUrl,
       pdfFilename: file.name,
+      pdfUrlEn,
+      pdfFilenameEn: fileEn ? fileEn.name : null,
     },
   });
 
@@ -162,7 +190,7 @@ export async function createEbook(
 export async function updateEbook(
   id: string,
   _prevState: EbookFormState,
-  formData: FormData
+  formData: FormData,
 ): Promise<EbookFormState> {
   await requireAdmin();
 
@@ -179,6 +207,10 @@ export async function updateEbook(
   if (!existing) {
     return { error: "Book not found" };
   }
+  // Checked before any upload, so a bad English file can't leave the
+  // Croatian PDF replaced while the save fails.
+  const fileEn = checkPdf(formData.get("pdfEn"));
+  if (typeof fileEn === "string") return { error: fileEn };
 
   let pdfUrl = existing.pdfUrl;
   let pdfFilename = existing.pdfFilename;
@@ -195,6 +227,20 @@ export async function updateEbook(
     await deleteFromR2(existing.pdfUrl);
     pdfUrl = newPdfUrl;
     pdfFilename = file.name;
+  }
+
+  // English PDF: a new upload replaces it, "remove" clears it, else kept.
+  let pdfUrlEn = existing.pdfUrlEn;
+  let pdfFilenameEn = existing.pdfFilenameEn;
+  if (fileEn) {
+    pdfUrlEn = await savePdfFile(fileEn);
+    pdfFilenameEn = fileEn.name;
+  } else if (formData.get("pdfEnRemove") === "on") {
+    pdfUrlEn = null;
+    pdfFilenameEn = null;
+  }
+  if (existing.pdfUrlEn && existing.pdfUrlEn !== pdfUrlEn) {
+    await deleteFromR2(existing.pdfUrlEn);
   }
 
   const slug =
@@ -214,6 +260,8 @@ export async function updateEbook(
       longDescriptionEn: optionalText(formData, "longDescriptionEn"),
       pdfUrl,
       pdfFilename,
+      pdfUrlEn,
+      pdfFilenameEn,
     },
   });
 
@@ -227,6 +275,7 @@ export async function deleteEbook(id: string) {
   await requireAdmin();
   const ebook = await prisma.ebook.delete({ where: { id } });
   await deleteFromR2(ebook.pdfUrl);
+  if (ebook.pdfUrlEn) await deleteFromR2(ebook.pdfUrlEn);
   revalidatePath("/free-content");
   revalidatePath("/admin/ebooks");
 }

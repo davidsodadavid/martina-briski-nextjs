@@ -1,7 +1,7 @@
 "use client";
 
 import { LocalizedTextField } from "@/components/LocalizedFields";
-import { LangTabs } from "@/components/LangTabs";
+import { LangTabs, Localized, EnLabel } from "@/components/LangTabs";
 import { useActionState, useRef, useState } from "react";
 import ThumbnailPicker from "@/components/ThumbnailPicker";
 import SeoFields from "@/components/SeoFields";
@@ -32,6 +32,8 @@ type EbookFormProps = {
     descriptionEn?: string | null;
     longDescriptionEn?: string | null;
     metaDescriptionEn?: string | null;
+    pdfUrlEn?: string | null;
+    pdfFilenameEn?: string | null;
   };
   mediaLibrary: MediaItem[];
 };
@@ -47,6 +49,8 @@ export default function EbookForm({
   const [fileName, setFileName] = useState<string | null>(
     initialEbook?.pdfFilename ?? null,
   );
+  const fileInputEnRef = useRef<HTMLInputElement>(null);
+  const [fileNameEn, setFileNameEn] = useState<string | null>(null);
 
   return (
     <form
@@ -91,40 +95,87 @@ export default function EbookForm({
           enValue={initialEbook?.longDescriptionEn}
         />
 
-        <div>
-          <label className="mb-1 block text-sm font-medium text-neutral-700">
-            PDF file
-          </label>
-          <input
-            ref={fileInputRef}
-            type="file"
-            name="pdf"
-            accept="application/pdf"
-            onChange={(e) =>
-              setFileName(
-                e.target.files?.[0]?.name ?? initialEbook?.pdfFilename ?? null,
-              )
-            }
-            className="hidden"
-          />
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="rounded-md bg-[var(--brand-yellow)] px-3 py-1.5 text-sm font-medium text-[var(--brand-text)] hover:bg-[var(--brand-yellow-dark)]"
-            >
-              {initialEbook ? "Replace PDF" : "Choose PDF"}
-            </button>
-            {fileName && (
-              <span className="text-sm text-neutral-600">{fileName}</span>
-            )}
-          </div>
-          {initialEbook && (
-            <p className="mt-1 text-xs text-neutral-500">
-              Leave empty to keep the current PDF.
-            </p>
-          )}
-        </div>
+        <Localized
+          hr={
+            <div>
+              <label className="mb-1 block text-sm font-medium text-neutral-700">
+                PDF file
+              </label>
+              <input
+                ref={fileInputRef}
+                type="file"
+                name="pdf"
+                accept="application/pdf"
+                onChange={(e) =>
+                  setFileName(
+                    e.target.files?.[0]?.name ??
+                      initialEbook?.pdfFilename ??
+                      null,
+                  )
+                }
+                className="hidden"
+              />
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="rounded-md bg-[var(--brand-yellow)] px-3 py-1.5 text-sm font-medium text-[var(--brand-text)] hover:bg-[var(--brand-yellow-dark)]"
+                >
+                  {initialEbook ? "Replace PDF" : "Choose PDF"}
+                </button>
+                {fileName && (
+                  <span className="text-sm text-neutral-600">{fileName}</span>
+                )}
+              </div>
+              {initialEbook && (
+                <p className="mt-1 text-xs text-neutral-500">
+                  Leave empty to keep the current PDF.
+                </p>
+              )}
+            </div>
+          }
+          en={
+            <div>
+              <label className="mb-1 block text-sm font-medium text-neutral-700">
+                PDF file (optional) <EnLabel />
+              </label>
+              <input
+                ref={fileInputEnRef}
+                type="file"
+                name="pdfEn"
+                accept="application/pdf"
+                onChange={(e) =>
+                  setFileNameEn(e.target.files?.[0]?.name ?? null)
+                }
+                className="hidden"
+              />
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => fileInputEnRef.current?.click()}
+                  className="rounded-md bg-[var(--brand-yellow)] px-3 py-1.5 text-sm font-medium text-[var(--brand-text)] hover:bg-[var(--brand-yellow-dark)]"
+                >
+                  {initialEbook?.pdfUrlEn ? "Replace PDF" : "Choose PDF"}
+                </button>
+                {(fileNameEn ?? initialEbook?.pdfFilenameEn) && (
+                  <span className="text-sm text-neutral-600">
+                    {fileNameEn ?? initialEbook?.pdfFilenameEn}
+                  </span>
+                )}
+              </div>
+              {initialEbook?.pdfUrlEn && !fileNameEn && (
+                <label className="mt-2 flex items-center gap-2 text-xs text-neutral-600">
+                  <input type="checkbox" name="pdfEnRemove" />
+                  Remove the English PDF
+                </label>
+              )}
+              <p className="mt-1 text-xs text-neutral-500">
+                Given on the English site. Without it, the English site gives
+                the Croatian PDF.
+              </p>
+            </div>
+          }
+        />
 
         <SeoFields
           initialMetaDescription={initialEbook?.metaDescription}
