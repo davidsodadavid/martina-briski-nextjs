@@ -14,8 +14,12 @@ import {
   parseB2bCards,
 } from "@/lib/b2b";
 
-export function generateMetadata(): Promise<Metadata> {
-  return staticPageMetadata("b2b", "/b2b");
+export async function generateMetadata(): Promise<Metadata> {
+  // Share image: Admin → SEO wins, otherwise the B2B cover photo.
+  const settings = await prisma.b2bSettings
+    .findUnique({ where: { id: B2B_SETTINGS_ID }, select: { heroImage: true } })
+    .catch(() => null);
+  return staticPageMetadata("b2b", "/b2b", { image: settings?.heroImage });
 }
 
 const primaryButton =

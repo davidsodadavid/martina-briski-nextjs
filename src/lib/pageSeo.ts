@@ -10,6 +10,7 @@ export const PAGE_SEO_PAGES = [
   { key: "shop", label: "Shop", path: "/shop" },
   { key: "practice", label: "Practice", path: "/practice" },
   { key: "contact", label: "Contact", path: "/contact" },
+  { key: "b2b", label: "B2B", path: "/b2b" },
   { key: "breathingCircle", label: "Practice — breathing circle", path: "/practice/breathing-circle" },
   { key: "breathTimer", label: "Practice — plank timer", path: "/practice/breath-timer" },
   { key: "audioPractice", label: "Practice — relaxation audio", path: "/practice/audio-practice" },
